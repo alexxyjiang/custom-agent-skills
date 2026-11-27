@@ -1,0 +1,19 @@
+{
+  "author": {
+    "name": "alexxyjiang (Alex Jiang)",
+    "email": "alexxyjiang@gmail.com"
+  },
+  "name": "crispe-mermaid-author-plugin",
+  "description": "Generate, revise and diagnose Mermaid diagrams with shared fonts, layout, approved lowercase web colors and honest rendering checks. Use for Mermaid authoring, architecture/call/change diagrams, diagram clipping or reusable diagram styling; other skills may invoke it for their diagram step. 中文：生成、修改和诊断 Mermaid 图，统一字体、布局、获准小写网页颜色及渲染验证；支持架构图、调用图、修改图、裁切排查和其他技能共享调用。 Does not replace source analysis, original paper figures or document publishing.",
+  "keywords": [
+    "crispe",
+    "mermaid",
+    "diagrams",
+    "shared-style",
+    "architecture",
+    "code-diagrams",
+    "rendering",
+    "bilingual"
+  ],
+  "version": "1.0.0"
+}

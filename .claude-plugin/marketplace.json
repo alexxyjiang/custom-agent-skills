@@ -44,6 +44,11 @@
       "name": "crispe-deep-paper-reading-plugin",
       "source": "./plugins/crispe-deep-paper-reading-plugin",
       "description": "Bilingual paper-reading suite: bounded research, evidence-linked analysis, html-slides/reveal.js authoring with Prism code and KaTeX, and validated PDF export. 双语论文精读套件：有界研究、证据分析、外部html-slides驱动的Reveal网页及PDF导出。"
+    },
+    {
+      "name": "crispe-mermaid-author-plugin",
+      "source": "./plugins/crispe-mermaid-author-plugin",
+      "description": "Generate, revise and diagnose Mermaid diagrams with shared fonts, layout, approved lowercase web colors and honest rendering checks. Use for Mermaid authoring, architecture/call/change diagrams, diagram clipping or reusable diagram styling; other skills may invoke it for their diagram step. 中文：生成、修改和诊断 Mermaid 图，统一字体、布局、获准小写网页颜色及渲染验证；支持架构图、调用图、修改图、裁切排查和其他技能共享调用。 Does not replace source analysis, original paper figures or document publishing."
     }
   ]
 }
