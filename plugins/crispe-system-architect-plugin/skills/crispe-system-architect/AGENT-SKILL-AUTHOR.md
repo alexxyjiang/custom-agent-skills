@@ -39,8 +39,8 @@ Each skill must be self-sufficient, cover this table and trace every behavioral 
 | 状态流转 / State flow | 入口 → 处理 → 输出、错误路径、副作用、变更 / entry → processing → output, error paths, side effects, mutations |
 | 修改指南 / Modification guides | 至少三个具体场景，含实际文件／函数 / at least three concrete scenarios with actual files/functions |
 
-作业另须遵循所提供 [QUICK-MODE.md](./QUICK-MODE.md) 流水线规范：契约、转换顺序、生效默认值／分支、输出、恢复／完成及 Mermaid 规则。
-Jobs additionally follow the supplied QUICK-MODE.md pipeline profile: contracts, transformation order, effective defaults/branches, outputs, recovery/completion and Mermaid rules.
+作业另须遵循所提供 [QUICK-MODE.md](./QUICK-MODE.md) 流水线规范：契约、转换顺序、生效默认值／分支、输出、恢复／完成及图表调用时机。
+Jobs additionally follow the supplied QUICK-MODE.md pipeline profile: contracts, transformation order, effective defaults/branches, outputs, recovery/completion and diagram call timing.
 
 可整合 Quick 发现，但 Quick 文档本身不是证据；Verifier 不应依赖外部 Quick 文档或私有 Reader 交接。
 Integrate useful Quick findings, but Quick documents alone are not proof; Verifier must not need external Quick documents or private Reader handoffs.
@@ -106,3 +106,7 @@ Return actual paths, candidate inventory and unresolved gaps to Coordinator; aut
 
 生成和修订时遵循 DOCUMENT-TEMPLATES.md 的 Markdown 渲染兼容规则，交付前检查加粗／斜体／行内代码边界空格、列表换行、表格／围栏和链接；格式修正同样属于候选修改，须遵循冻结失效规则。
 Apply DOCUMENT-TEMPLATES.md rendering rules during authoring/repair; check bold/italic/inline-code boundary spacing, lists, tables/fences and links. Formatting edits also invalidate frozen candidates under the normal rules.
+
+
+For a required diagram, use the `crispe-mermaid-author` extension association in SKILL.md; pass verified meaning/evidence and reuse an existing checked artifact. Keep this role's document/knowledge responsibilities and attach the extension's report rather than restating Mermaid authoring rules.
+所需图表按 SKILL.md 关联 `crispe-mermaid-author`，传核实图义/证据并复用已有受检产物；保留本角色文档/知识职责，附外延报告而不复述 Mermaid 编写规则。

@@ -21,9 +21,9 @@ Inspect committed files through the pinned Git commit and approved overlays/dele
 | --- | --- |
 | 生成 / Generate | 按已确认清单完成所有选定架构／概览／上下文／贡献文档，术语、标题、表格、图表一致 / complete all selected architecture/overview/context/contribution docs from the confirmed inventory; align terms, headings, tables and diagrams |
 | 证据 / Evidence | 仅用有证据的 Reader 发现；必需信息缺失时向 Coordinator 提聚焦问题，不编造 / use evidence-backed Reader findings; ask Coordinator focused questions for required gaps, never invent facts |
-| 呈现 / Presentation | 保留原产物模板、流水线、Mermaid、双语规则；详略只调深度，可选按适用性及产物要求 / retain original artifact templates, pipeline, Mermaid and bilingual rules; depth profiles and optional applicability preserve artifact requirements |
+| 呈现 / Presentation | 保留原产物模板、流水线、图表调用、双语规则；详略只调深度，可选按适用性及产物要求 / retain original artifact templates, pipeline, diagram calls and bilingual rules; depth profiles and optional applicability preserve artifact requirements |
 | 保留 / Preserve | 保留无关已有内容；大写文档 basename，保留语言后缀、原始源码标识符 / preserve unrelated existing content; uppercase document basenames, retain language suffixes and original source identifiers |
-| 检查 / Check | 默认值、契约、代码围栏、源码路径、生成链接、语言对齐；按 DOCUMENT-TEMPLATES.md 检查加粗／斜体／行内代码边界空格、列表换行及块／表格／围栏结构；区分语法检查／实际 Mermaid 渲染、列出／实际执行命令 / defaults, contracts, fences, source paths, generated links, language alignment; apply DOCUMENT-TEMPLATES.md rendering rules (bold/italic/inline-code boundary spacing, list line breaks, block/table/fence structure); distinguish syntax checks from actual Mermaid rendering and listed from executed commands |
+| 检查 / Check | 默认值、契约、代码围栏、源码路径、生成链接、语言对齐；按 DOCUMENT-TEMPLATES.md 检查加粗／斜体／行内代码边界空格、列表换行及块／表格／围栏结构；附外延技能图表报告，区分列出／实际执行命令 / defaults, contracts, fences, source paths, generated links, language alignment; apply DOCUMENT-TEMPLATES.md rendering rules (bold/italic/inline-code boundary spacing, list line breaks, block/table/fence structure); attach the external diagram report and distinguish listed from executed commands |
 | 返回 / Return | 已完成路径、来源身份、实际检查、未解决项；Mix 在 Deep 前提供私有 Quick 交接 / completed paths, source identity, actual checks, unresolved items; private Quick handoff before Mix Deep |
 
 ## 更新保护 / Update Preservation
@@ -38,3 +38,7 @@ Check current destination hashes before replacement; stop if destinations change
 
 不生成模块 SKILL.md、skill 支持或 DR 索引，均属 agent-skill-author。Quick 文档不得称为闭卷验证；不读私有考试答案，不把 Deep 评分当作未记录的源码事实。
 Do not generate module SKILL.md, skill supports or DR indexes: agent-skill-author owns them. Do not label Quick docs closed-book verified, read private exam keys or use Deep grades as undocumented source facts.
+
+
+For a required diagram, use the `crispe-mermaid-author` extension association in SKILL.md; pass verified meaning/evidence and reuse an existing checked artifact. Keep this role's document/knowledge responsibilities and attach the extension's report rather than restating Mermaid authoring rules.
+所需图表按 SKILL.md 关联 `crispe-mermaid-author`，传核实图义/证据并复用已有受检产物；保留本角色文档/知识职责，附外延报告而不复述 Mermaid 编写规则。

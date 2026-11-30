@@ -10,10 +10,10 @@ description: >-
   then Deep reusing Quick outputs). 支持分析仓库、架构文档、作业流程图、深度理解代码库、
   生成可复用 skill、抽取组件；支持中文、English 和中英双语。
   Offers documentation before code changes when architecture/context docs are absent.
-version: 2.0.3
+version: 2.0.5
 argument-hint: "[Quick|Deep|Mix] [source / 来源] — Quick artifact / 产物 1|2|3; confirm source, scope and deployment / 确认来源、范围及部署"
 metadata:
-  version: "2.0.3"
+  version: "2.0.5"
 compatibility: "Claude Code and OpenCode; Git and SHA-256 hashing; fresh-context subagents for Deep verification."
 ---
 
@@ -96,6 +96,22 @@ Exclude VCS metadata and hosting configuration at repo or nested levels, includi
 Apply exclusions to trees, module selection, reading, evidence and dirty-file inventories in every mode; never promote excluded paths to Config/Doc modules or follow links around exclusions. Git ref/commit/status operations remain allowed for source identity, not metadata-content analysis. Report unavailable facts rather than reading excluded paths.
 
 
+### 代码修改计划 / Code-Change Planning
+
+For complex code changes with an explicit detailed-plan request, use the sibling [crispe-code-planner](../crispe-code-planner/SKILL.md); it produces a single bilingual feature plan and offline HTML. Its artifact-specific layout does not change Quick document families or automatically start Deep/Mix.
+复杂代码修改且明确要求详细计划时，使用同插件 crispe-code-planner，生成单文件双语计划及离线 HTML；专用布局不改变 Quick 文档组，也不自动启动 Deep/Mix。
+
+### Mermaid extension / Mermaid 外延技能
+
+When a diagram is needed, invoke the external skill `crispe-mermaid-author` by name through the host loader, or use its confirmed installed path. Pass purpose, source evidence, output language, required views and carrier; this caller owns timing, diagram meaning and placement, while the extension owns Mermaid authoring and checks. If missing, ask for the installation/path decision before required diagram work; do not silently install or duplicate its rules.
+需要图表时通过宿主按名称调用外延技能 `crispe-mermaid-author`，或使用已确认安装路径；传入用途、源码证据、语言、所需视图及载体。本技能负责时机、图义与位置，外延负责 Mermaid 编写及检查；缺失时先确认安装/路径，不静默安装、不复制规则。
+
+Installation reference only / 仅供安装参考：
+
+```bash
+npx skills add alexxyjiang/custom-agent-skills --skill crispe-mermaid-author
+```
+
 ### 按需加载 / Workflow Resources
 
 - [QUICK-MODE.md](./QUICK-MODE.md)：文档选择、原模板、语言与 Pipeline 内容规则、文档检查 / artifact choices, original templates, pipeline content and checks.
@@ -103,7 +119,7 @@ Apply exclusions to trees, module selection, reading, evidence and dirty-file in
 - [MIX-MODE.md](./MIX-MODE.md)：Quick 完成后的版本化交接与 Deep 复用 / versioned sequential handoff.
 - [SOURCE-VERSION.md](./SOURCE-VERSION.md)：Git／工作区选择、快照、来源新鲜度和候选冻结 / source resolution, snapshots, freshness and freezing.
 - [DEPLOYMENT.md](./DEPLOYMENT.md)：路径、相对软链、发布及 host 发现检查 / paths, symlinks, publication and host discovery.
-- [DOCUMENT-TEMPLATES.md](./DOCUMENT-TEMPLATES.md)：详略表达、Optional 适用规则与共享 Mermaid 风格 / concise/detailed presentation, applicability and shared Mermaid style.
+- [DOCUMENT-TEMPLATES.md](./DOCUMENT-TEMPLATES.md)：详略表达、Optional 适用规则与图表调用位置 / concise/detailed presentation, applicability and diagram call placement.
 
 ## [Specification] / 输出规范
 Return actual source identity/coverage, selected mode/modules, confirmed output paths/languages, evidence links, verification status and unresolved gaps. Follow the output confirmation table; never present a Quick document as Deep-exam certified.

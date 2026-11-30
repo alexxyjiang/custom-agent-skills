@@ -186,13 +186,7 @@ One template per artifact; paired headings/prompts below are instructional. For 
 
 ## Core Request/Data Flow / 主请求与数据流程
 ### [API or Job Group / API 或作业分组]
-```mermaid
-flowchart TD
-    Input["Input / 输入"] --> Entry["Entry point / 入口"]
-    Entry --> Validate["Normalize and validate / 标准化与校验"]
-    Validate --> Process["Service, workflow or worker / 服务、工作流或工作进程"]
-    Process --> Output["Output model or storage / 输出模型或存储"]
-```
+[Mermaid diagram placeholder: pass verified stages/decisions, language and carrier to crispe-mermaid-author. / Mermaid 图占位：向 crispe-mermaid-author 传已核实阶段/决策、语言及载体。]
 [Replace with actual stages/decisions and numbered steps citing `path: function/class`. One named subsection per materially different API/job flow; distinguish auth, errors and response building. / 按实际阶段/决策替换，附编号步骤及源码指向；实质不同的 API/作业流程各具名，区分鉴权、错误与响应构建。]
 
 ## Capabilities, Workflows or Core Components / 能力、工作流或核心组件
@@ -270,13 +264,13 @@ Apply to Spark, ETL, batch inference, streaming, ingestion and other pipelines. 
 
 #### Diagram rules / 图表规则
 
-1. Use fenced `mermaid`, `flowchart TD` for stages/branches, `flowchart LR` for module/deployment relationships, stable ASCII IDs and quoted localized labels. State once that rendering needs a Mermaid-capable Markdown viewer. / 阶段/分支用 TD，模块/部署关系用 LR，使用稳定 ASCII ID 与加引号的本地化标签，统一说明渲染需 Mermaid 查看器。 Apply [DOCUMENT-TEMPLATES.md shared Mermaid style](./DOCUMENT-TEMPLATES.md#mermaid-生成风格--mermaid-authoring-style) to every diagram. / 所有图统一应用共享 Mermaid 风格。
+1. Invoke the `crispe-mermaid-author` extension declared in SKILL.md for the required views; pass verified flow facts and document language/carrier. / 所需视图调用 SKILL.md 声明的外延，传已核实流程事实与文档语言/载体。
 2. Begin with one actual end-to-end chart: sources → normalization/quality gates → joins/selection/sampling → intermediate storage/workers → persisted outputs/validation/completion metadata. / 先绘制一张实际端到端图，涵盖来源、标准化/质量、关联/选择/采样、中间存储/工作进程及持久化输出/验证/完成元数据。
 3. Add focused charts only for materially distinct algorithm/event decisions, restore/carry-forward, independent auxiliary jobs, module collaboration or deployment/submission; no fixed diagram quota or duplication. / 仅为实质不同的算法/事件决策、恢复/结转、独立辅助作业、模块协作或部署/提交补图，不定配额、不重复主图。
-4. Use decision diamonds with outcomes, result-changing error/drop branches and clearly optional vs required inputs/checkpoints. Explain loops/thresholds with **effective defaults and nearby override mechanisms**. / 用菱形及结果标签表示决策，展示改变结果的错误/丢弃分支，区分可选与必需输入/检查点；用**实际默认值及附近覆盖机制**解释循环/阈值。
+4. Provide decision outcomes, result-changing error/drop branches and clearly optional vs required inputs/checkpoints. Explain loops/thresholds with **effective defaults and nearby override mechanisms**. / 提供决策结果，展示改变结果的错误/丢弃分支，区分可选与必需输入/检查点；用**实际默认值及附近覆盖机制**解释循环/阈值。
 5. Separate logical data flow from **actual physical topology**: driver/executor/process boundaries, shuffle/partition/sort, persistent cache vs temporary persistence, broadcast/collect and state bounds. Do not imply sorted output or global atomicity without evidence. / 区分逻辑流与**实际物理拓扑**：driver/executor/进程边界、shuffle/分区/排序、持久缓存与临时持久化、广播/收集及状态边界；无证据不暗示输出有序或全局原子性。
 6. Follow important charts with numbered implementation steps and `path: function/class` evidence. Diagrams summarize behavior; tables specify fields/contracts. / 重要图后附编号实现步骤及源码证据；图概括行为，表提供字段/契约。
-7. Plain-text arrow chains may supplement Mermaid or serve as requested fallback. Report fence/syntax/parser/render checks honestly; syntax-only checks are not rendering. / 纯文本箭头链可补充或按要求替代 Mermaid；如实区分围栏、语法、解析器与渲染检查。
+7. Retain the extension’s actual diagram check report with the document handoff. / 文档交接保留外延技能的实际图表检查报告。
 
 #### Exact detail contract / 精确细节契约
 
@@ -292,19 +286,9 @@ Apply to Spark, ETL, batch inference, streaming, ingestion and other pipelines. 
 | Source truth / 源码事实 | Compare README examples/defaults to parser/config/source, cite both sides of concrete mismatches, distinguish historical validation from current executed checks. / 对照解析器/配置/源码核验 README 示例/默认值，不一致引用双方，区分历史验证与本轮实际检查。 |
 | Scope / 范围 | Active vs present/unwired features; auxiliary jobs/submission/deployment and actual collaboration where applicable. Reuse methods across engines, deriving every dimension/cap/threshold/constant from the target repo. / 启用与存在/未接入功能，适用的辅助作业/提交/部署及实际协作；跨引擎复用方法，所有维度/上限/阈值/常量来自目标仓库。 |
 
-**Paired presentation example only; localize labels per body and inspect the target before asserting any stage. / 仅为配对呈现示例；各正文按语言本地化，断言阶段前须检查目标。**
+**Pipeline diagram input placeholder; derive stages from inspected target source. / 流水线图输入占位，阶段须来自已检查目标源码。**
 
-```mermaid
-flowchart TD
-    Events["Activity Parquet / 行为 Parquet"] --> Clean["Normalize; drop invalid events / 标准化并丢弃无效事件"]
-    Catalog["Item vectors / 商品向量"] --> Join["Join by item_id / 按 item_id 关联"]
-    Clean --> Join
-    Join --> Cache["Prepared cache + manifest / 准备缓存及清单"]
-    Cache --> Replay["Partition/sort by user; replay / 按用户分区排序并回放"]
-    Previous["Optional previous checkpoint / 可选前序检查点"] --> Replay
-    Replay --> States["User states + checkpoint / 用户状态及检查点"]
-    States --> Summary["Validate counts; completion summary / 校验计数并写完成汇总"]
-```
+[Mermaid diagram placeholder: pass verified stages/decisions, language and carrier to crispe-mermaid-author. / Mermaid 图占位：向 crispe-mermaid-author 传已核实阶段/决策、语言及载体。]
 
 ### CLAUDE.md template / AI 上下文模板
 
@@ -416,7 +400,7 @@ Adapted from [Contributor Covenant][homepage], version 1.4, available at [http:/
 - **Evidence first:** trace actual entry → service/task/capability → output before summarizing; cite explicit rules and API/workflow mismatches, not design intent. Distinguish registered, wired and exposed independently. / **证据优先：**概括前追踪实际入口到服务/任务/能力再到输出；显式规则及 API/工作流差异引用来源，不记录臆测意图，分别区分注册、接入和暴露。
 - **Focused questions:** ask one independent question and wait; ask proactively once when root docs are absent before code work, and respect skip immediately. Never invent builds, tests, environment, CI or services. / **聚焦询问：**一次一问并等待，代码工作前无根文档只主动询问一次，跳过立即尊重；不编造构建、测试、环境、CI 或服务。
 - **Format and preservation:** follow the confirmed artifact families/root paths, preserve unrelated destination content and original variants, use uppercase document basenames, actual structure links and synchronized terms/examples/check status. / **格式与保留：**遵循确认产物组/根路径，保留无关目标内容与原变体，基础名称大写，结构链接真实，术语/示例/检查状态同步。
-- **Contract verification:** recheck every default, unit, transform order, dedup/sample rule, branch, schema, checkpoint/recovery and completion claim against locked source. Confirm diagram topology, referenced paths, fences and links; validate Mermaid with an available parser/renderer and report the actual level. / **契约核验：**对照锁定源码复查默认值、单位、转换顺序、去重/采样、分支、模式、检查点/恢复及完成论断；核对图拓扑、路径、围栏和链接，已有解析器/渲染器则使用并报告真实级别。
+- **Contract verification:** recheck every default, unit, transform order, dedup/sample rule, branch, schema, checkpoint/recovery and completion claim against locked source. Confirm diagram topology, referenced paths, fences and links; attach the external skill’s diagram validation report. / **契约核验：**对照锁定源码复查默认值、单位、转换顺序、去重/采样、分支、模式、检查点/恢复及完成论断；核对图拓扑、路径、围栏和链接，附外延技能图表验证报告。
 - **Safe replacement:** verify source freshness, preservation snapshots and destination prewrite hashes; stop on changed inputs/destinations. Reconcile the exact confirmed inventory after writing, including reciprocal language links and essential CLAUDE loading context. / **安全替换：**核对来源新鲜度、保留快照及写前目标哈希，输入/目标变化则停止；写后逐项核对确认清单、语言互链和 CLAUDE 必要加载上下文。
 - **Honest validation:** documentation-only work uses focused document checks; do not run remote deployment or expensive jobs just to describe them. List repository test/run commands separately from checks actually executed; unexecuted tutorials and historical results are not current validation. / **如实验证：**纯文档采用聚焦检查，不仅为描述而运行远程部署/昂贵作业；区分仓库运行/测试命令与实际检查，未执行教程和历史结果不是本轮验证。
 - **Skill maintenance:** when editing skill metadata, keep standard YAML valid (quote/fold colon-bearing descriptions), validate `name` and nonempty string `description` (1–1024 characters), resource links and host skill discovery when available. A permissive loader fallback does not prove YAML validity. / **技能维护：**编辑元数据时保持标准 YAML 有效，含冒号 description 用引号/折叠形式，验证 name、非空 description 长度、资源链接及可用宿主发现；宽松加载回退不代表 YAML 有效。

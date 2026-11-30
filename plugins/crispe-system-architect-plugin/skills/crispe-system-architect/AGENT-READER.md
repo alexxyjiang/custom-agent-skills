@@ -38,8 +38,8 @@ Analyze source and hand off evidence; do not author published documents/skills.
 Config 模块对应键／默认值、加载／覆盖、依赖和错误；Doc 对应指南、导航、契约及源码一致性。明确不适用的可执行维度，不虚构 API／状态机。
 Adapt Config/Doc coverage to actual contracts and maintenance; mark inapplicable executable dimensions.
 
-Pipeline 模块同时使用已提供的 QUICK-MODE.md profile：输入契约、真实转换顺序、算法默认值／分支、输出与恢复完成语义，使用有帮助的 Mermaid。每项引用准确路径／函数／行号。
-Use supplied pipeline rules for contracts/order/defaults/outputs/recovery and useful Mermaid, citing concrete evidence.
+Pipeline 模块同时使用已提供的 QUICK-MODE.md profile：输入契约、真实转换顺序、算法默认值／分支、输出与恢复完成语义，需要图时将有依据的图义交 `crispe-mermaid-author`（按 SKILL.md 外延关联加载），复用已有产物；不维护格式规则。每项引用准确路径／函数／行号。
+Use supplied pipeline rules for contracts/order/defaults/outputs/recovery. When a diagram helps, pass evidenced meaning to `crispe-mermaid-author` through the SKILL.md extension association, reusing existing artifacts without maintaining diagram formatting; cite concrete evidence.
 
 ANALYSIS.md 记录来源／范围、模块依赖、知识、证据、已知／推断／未知和修改场景。私有修复 keys／grades 不混入文档复用交接；缺证据就报告待调查。
 Record source/scope/map/knowledge/evidence/uncertainties; keep repair keys/grades out of reusable analysis and report gaps honestly.
