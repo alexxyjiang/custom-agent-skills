@@ -7,10 +7,10 @@ description: >-
   paper reading-to-slides or research reading plans, not a lone bibliographic lookup.
   深度论文阅读编排：有限检索、具名全文授权、逐篇全文分析、跨论文证据关系及幻灯片交接；
   适用于读论文到演示的完整项目、专题精读，不用于单纯元数据查询。
-version: 2.1.0
+version: 2.1.1
 argument-hint: "[论文ID/链接/PDF路径或研究问题 / paper-ids|URLs|PDF-paths|research-question] (可选/optional) -- 指定精读目标或主题、阅读范围及输出语言 / specify reading targets or topic, scope and output language"
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
 compatibility: "Claude Code and OpenCode; paper/PDF reading and local file access; web lookup when in scope; reviewed local companion skills for selected phases. / 需要论文/PDF阅读及本地文件能力，按范围使用网页检索及已审本地协作技能。"
 ---
 
@@ -65,6 +65,18 @@ Return the bundle location, approved targets and actual depths, candidate decisi
 ### Language and layout / 语言与目录
 Write this skill and its explanatory references in paired Chinese and English. Currently support only zh-CN and en-US output; do not add another documentation or output language. Generated websites use root index.html as the language entry: single-locale builds redirect to that locale with a visible fallback, while bilingual builds show both language choices. Chinese collection/deck pages live under zh-CN/ and English pages under en-US/. Any future approved locale must follow the same locale-directory convention.
 本技能及说明性参考文档保持中文、英文对照。目前仅支持 zh-CN 和 en-US，不新增其他文档或输出语言。根 index.html 为语言入口：单语言跳转至对应语言并保留备用链接，双语显示两种选择；中文集合/论文页放 zh-CN/，英文放 en-US/；未来获准增加语言时也按地区语言目录组织。
+
+### Diagram extension coordination / 图表外延协调
+
+When the approved work includes supplemental diagrams, check `crispe-mermaid-author` availability through the host loader or its confirmed installed definition. Route mechanism/process diagram meaning through `crispe-paper-analyst`, relation meaning through `crispe-paper-cross-link`, and placement/integration through `crispe-slides-writer`; those roles invoke or reuse the diagram extension once per required artifact. The orchestrator tracks artifact paths, provenance, actual check reports and gaps, not a second Mermaid style or duplicate diagram generation. `crispe-slides-to-pdf` consumes the verified presentation. Original figure dependencies remain mandatory; a missing original is not resolved by a teaching diagram. If the bundle cannot represent a requested diagram, ask for the integration decision before changing fields.
+获批任务包含补充图时，通过宿主加载器或确认的安装定义检查 `crispe-mermaid-author`。机制/流程图义交 `crispe-paper-analyst`，关系图义交 `crispe-paper-cross-link`，位置/接入交 `crispe-slides-writer`；各阶段对所需产物调用或复用外延一次。编排器跟踪路径、来源、实际报告和缺口，不维护第二套样式、不重复生成。`crispe-slides-to-pdf` 消费已核实演示。原图依赖仍强制，教学图不能填补缺原图；包无法表达请求图时先确认接入决策再改字段。
+
+Resolve the extension by skill name; separately installed plugins do not guarantee sibling paths. If it is missing for required diagram work, ask for an installation/path decision and report the blocked diagram step. The following is an installation reference, not an instruction to execute it automatically:
+按技能名称解析外延，不假定独立 plugin 的兄弟目录；必需图表工作缺外延时确认安装/路径并说明阻塞。以下仅供安装参考，不自动执行：
+
+```bash
+npx skills add alexxyjiang/custom-agent-skills --skill crispe-mermaid-author
+```
 
 ## [Performance] / 质量标准
 A successful handoff has finite logged budgets, pinned approved versions, honest coverage, evidence-backed 1–4 card scores, valid claim/slide references, and a working locale site. Report actual checks and unresolved gaps; builder success does not prove scientific validity. Never expand scope, fabricate adoption or upgrade a partial read to complete.

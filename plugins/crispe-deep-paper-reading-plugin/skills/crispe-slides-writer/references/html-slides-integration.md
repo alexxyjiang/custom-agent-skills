@@ -36,3 +36,9 @@ Orchestrator → writer → html-slides, once per site. Supply approved versions
 ## Compatibility and cleanup / 兼容与清理
 The assembler keeps the v1 project contract/CLI, plus optional --html-slides for an explicitly resolved external definition. General reveal.js tutorial prose belongs externally, not duplicated in this plugin. The old custom stage scaler and slide visibility implementation are replaced; unused Tomorrow theme/reset distribution are removed. Tests query actual section.slide, never Reveal-generated slide-background divs. Existing #slide-id entry links and cross-paper identities remain stable. Do not remove specialized tools until corresponding output regressions pass.
 装配保留v1项目/CLI，可用可选参数显式外部路径。通用Reveal教程归外部不复制；旧缩放/显隐替换，未用主题资源删除。测试查真实section而非背景div；旧锚点/论文身份保留，专门工具仅替代回归通过才移除。
+
+
+## Supplemental diagram handoff / 补充图表交接
+
+For Mermaid teaching diagrams, follow the `crispe-mermaid-author` association in the writer's SKILL.md. `crispe-paper-analyst`/`crispe-paper-cross-link` supply verified meaning and upstream artifacts; the writer reuses or calls the diagram skill, then supplies the artifact and actual check report to `html-slides` for presentation integration. Diagram formatting belongs to `crispe-mermaid-author`, not html-slides defaults or this adapter. Confirm the supported artifact route before modifying the current raster-original project contract; do not put a generated diagram in original-evidence fields. Missing optional diagram work does not invalidate an otherwise completed original-only deck; required diagram work keeps its own explicit gap. `crispe-slides-to-pdf` preserves the completed diagram and routes defects back through the writer.
+Mermaid 教学图遵循 writer SKILL.md 对 `crispe-mermaid-author` 的关联；分析/互链提供核实图义和上游产物，writer 复用或调用公共技能后，将产物/实际报告交 `html-slides` 集成。格式归公共技能，不套 html-slides 默认值或在适配器复写。修改当前栅格原图项目约定前先确认接入方式，不写入原证据字段；可选图缺失不否定已完成纯原图 deck，必需图单独记缺口。PDF 保留完成图，缺陷经 writer 回传。

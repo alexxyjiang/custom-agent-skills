@@ -56,3 +56,9 @@ For left/right image-text modes, stack the related originals vertically inside t
 ### Co-locate grouped explanations / 多图说明同页
 When related originals share a slide, place their shared context and per-figure explanations together in figure_notes, stacking short cards in the available text region. Use the existing blank space before adding a separate text-only continuation. Split only if complete artwork and readable prose cannot fit without scrolling; old removed slide ids may be retained as aliases on the merged target.
 关联图表同页时，将共同背景和各图说明合入figure_notes，在可用文字区叠放短卡片；先利用留白，不额外创建只有说明的续页。完整图与可读文字确实无法无滚动适配才拆页；被合并旧页id可在目标aliases中保留跳转。
+
+
+## Supplemental diagram association / 补充图表关联
+
+For new Mermaid teaching diagrams use `crispe-mermaid-author` as declared in the writer's SKILL.md; keep output identity/checks separate from original paper assets. The writer confirms integration before editing the current raster-original bundle contract. Existing original extraction, captions and completeness checks continue to apply to original evidence, not generated replacements.
+新增 Mermaid 教学图按 writer SKILL.md 关联 `crispe-mermaid-author`，产物身份/检查与论文原资产分开。writer 在改当前栅格原图包约定前确认接入方式。既有原图提取、图注和完整性继续适用于原证据，不用生成图替代。

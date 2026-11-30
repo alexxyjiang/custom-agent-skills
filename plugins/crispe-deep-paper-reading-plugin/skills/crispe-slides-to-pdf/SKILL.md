@@ -5,10 +5,10 @@ description: >-
   formulas, code and original figures. Use for export slides to PDF, print reading deck,
   save presentation as PDF, 导出论文slides为PDF、打印精读网页、生成演示PDF。
   Does not read papers or redesign slide content / 不负责论文阅读或重新设计内容。
-version: 2.1.0
+version: 2.1.1
 argument-hint: "[deck.html|URL] --output <file.pdf> (可选/optional) -- 指定论文演示网页和PDF输出 / identify the paper deck and PDF output"
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
 compatibility: "Claude Code and OpenCode; Python 3.9+, Playwright, pypdf and an installed sandbox-capable Chrome/Chromium; verified self-contained HTML deck. / 需要Python 3.9+、Playwright、pypdf、支持沙箱的已安装Chrome/Chromium及已核实自包含HTML演示。"
 ---
 
@@ -63,6 +63,18 @@ Deliver the PDF, its .export.json report, source HTML path/URL, locale, actual s
 
 Manual fallback: open the concrete deck with ?print-pdf, use Ctrl/Cmd+P in Chrome, choose Save as PDF, Landscape, no margins and background graphics enabled. Explain that interactivity/animation becomes static. Speaker notes are excluded by default; separate-page notes or fragment-per-page modes require an explicit request and a fresh page-count check.
 手动回退：具体页加打印参数，Chrome打印保存PDF、横向、无边距、背景图形开启；交互动画变静态。默认不导讲者备注，备注单页或步骤分页须明确要求并重验页数。
+
+### Diagram extension handoff / 图表外延交接
+
+Export existing verified diagrams without regenerating them or changing their style. For a Mermaid-specific clipping/label/rendering defect, return the exact diagram/slide identity and export evidence to `crispe-slides-writer`, which coordinates `crispe-mermaid-author` for diagram repair and `html-slides` for presentation integration. If a direct diagram diagnostic is explicitly requested, load `crispe-mermaid-author` by name through the host or a confirmed installed path; do not redesign the deck or create a second formatting policy in this export skill. Re-export only after the corrected HTML passes the appropriate checks. Ordinary export of a completed deck does not require installing the diagram extension.
+导出既有已核实图，不重新生成或改样式。Mermaid 裁切/标签/渲染缺陷带准确图/页身份和导出证据交回 `crispe-slides-writer`，由其协调 `crispe-mermaid-author` 修图、`html-slides` 集成。明确要求直接图诊断时按宿主名称或确认路径加载公共技能；不在 PDF 技能重新设计或维护第二套格式。修正 HTML 通过检查后再导出；普通已完成 deck 导出无需安装外延。
+
+Resolve the extension by skill name; separately installed plugins do not guarantee sibling paths. If it is missing for required diagram work, ask for an installation/path decision and report the blocked diagram step. The following is an installation reference, not an instruction to execute it automatically:
+按技能名称解析外延，不假定独立 plugin 的兄弟目录；必需图表工作缺外延时确认安装/路径并说明阻塞。以下仅供安装参考，不自动执行：
+
+```bash
+npx skills add alexxyjiang/custom-agent-skills --skill crispe-mermaid-author
+```
 
 ## [Performance] / 质量标准
 A pass means actual PDF bytes exist, page count equals the chosen slide policy, pages keep 16:9, text is searchable, assets/formulas/code are visible and print layout checks pass. Never use pdfMaxPagesPerSlide=1 to hide content overflow. If code exceeds a page, request a writer-generated continuation; if any check fails retain the evidence and report failure rather than label it exported successfully. Use existing browser paths portably where possible and report actual dependency limits.

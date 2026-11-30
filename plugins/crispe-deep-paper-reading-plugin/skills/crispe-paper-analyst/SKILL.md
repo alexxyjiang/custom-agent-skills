@@ -11,10 +11,10 @@ description: >-
   full texts. 窄范围事实查询不触发 / Exclude narrow factual lookups.
   Opt-in worked examples and teaching code/functions; structured orchestrator handoff.
   按需提供具体示例、教学代码/函数与面向编排器的结构化交接。
-version: 2.1.0
+version: 2.1.1
 argument-hint: "[PDF路径/pdf-path|arxiv-id|arxiv-url] (可选/optional) -- 指定论文；省略时询问或解析下一篇 / identify paper or resolve next paper"
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
 compatibility: "Claude Code and OpenCode; PDF reading and local file access; HTTP retrieval for requested papers; optional reviewed local research companions. / 需要PDF阅读及本地文件能力，可获取用户指定论文，按需使用已审本地研究技能。"
 ---
 
@@ -285,6 +285,18 @@ For each visual dependency, record the shared experiment/question and what each 
 
 When dispatched as a parallel paper worker, stay within the assigned paper/version and budget, write only assigned report/assets and the paper-object fragment, and return actual usage/read gaps. Do not edit the shared project or dispatch further agents; the coordinator merges results.
 作为并行逐篇worker时仅处理分配论文版本/额度，只写指定报告资源及paper片段，返回实际用量/覆盖缺口；不改共享项目或嵌套派发，合并交主控。
+
+### Diagram extension / 图表外延关联
+
+When the user requests an additional mechanism/process teaching diagram, or the analysis needs one to explain verified behavior, invoke `crispe-mermaid-author` by name through the host loader or a confirmed installed path. Pass diagram purpose, exact-version evidence/locators, verified steps, uncertainty and output language; retain the resulting artifact and actual check report for `crispe-slides-writer`. The analyst owns meaning/evidence and diagram timing, not Mermaid formatting. A generated teaching diagram does not replace a required original figure or become empirical evidence. If presentation integration is needed, the writer confirms the supported artifact route before editing the bundle; do not invent fields or label generated art as an original.
+用户要求额外机制/流程教学图，或分析需要图解释已核实行为时，通过宿主名称或已确认安装路径调用 `crispe-mermaid-author`。传用途、固定版本证据/定位、真实步骤、不确定性及语言；产物及实际检查报告交 `crispe-slides-writer`。分析师负责图义/证据及时机，不维护 Mermaid 格式。教学图不替代必需原图、不成为实验证据；需呈现集成时 writer 先确认支持的接入方式，不虚构字段、不冒充原图。
+
+Resolve the extension by skill name; separately installed plugins do not guarantee sibling paths. If it is missing for required diagram work, ask for an installation/path decision and report the blocked diagram step. The following is an installation reference, not an instruction to execute it automatically:
+按技能名称解析外延，不假定独立 plugin 的兄弟目录；必需图表工作缺外延时确认安装/路径并说明阻塞。以下仅供安装参考，不自动执行：
+
+```bash
+npx skills add alexxyjiang/custom-agent-skills --skill crispe-mermaid-author
+```
 
 ## [Specification] / 输出规范
 

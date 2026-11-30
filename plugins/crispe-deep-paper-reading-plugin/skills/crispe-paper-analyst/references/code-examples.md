@@ -125,3 +125,7 @@ Figure handoffs must include the complete original caption, not only a translate
 
 For slide publication, deliver artwork-only images with complete labels/panels/notes and preserve the original caption separately as provenance. The writer displays one page-language caption, preserving full original caption text only in provenance rather than a second visible caption. Do not include production-process statements in reader-facing explanations.
 发布交接提供图表本体，保留完整标签/面板/表注，原图注另存溯源。writer仅展示页面语言的一份图注，完整原图注存溯源而非第二份可见文字；面向读者的解释不写制作过程自述。
+
+
+Supplemental Mermaid teaching diagrams use the `crispe-mermaid-author` extension declared in SKILL.md. Pass verified semantics/locators and keep the generated artifact/check report distinct from original-figure entries; `crispe-slides-writer` confirms presentation integration.
+补充 Mermaid 教学图使用 SKILL.md 声明的 `crispe-mermaid-author`，传核实语义/定位；生成产物/报告与原图条目分开，呈现接入交 `crispe-slides-writer` 确认。

@@ -7,6 +7,7 @@
 | New deck or layout change / 新deck或版式变化 | contract + design; adaptive/figure guidance only for affected visuals / 契约与设计，涉及图才加载图参考 |
 | Formula or walkthrough repair / 公式或步骤修复 | affected slide/example + design's matching section / 改页或示例与设计对应章节 |
 | External authoring setup / 外部写作配置 | html-slides integration, once per revision / 集成参考每版本一次 |
+| Supplemental mechanism/process/relation diagram / 补充机制/流程/关系图 | crispe-mermaid-author by name + existing artifact/check report; writer SKILL.md association and html-slides integration for embedding, contract only if fields change / 按名称加载公共技能及已有产物/报告；嵌入读 writer 外延关联与 HTML 集成，字段变化才读契约 |
 | PDF requested / 请求PDF | PDF skill after HTML verifies / HTML验过再读PDF技能 |
 
 Use existing structured claims/visuals/reports. Read original paper passages only for missing/conflicting evidence; do not repeat scientific reading for a presentation-only change. Keep Chinese/English requirements paired but hand off ids, paths and gaps rather than repeat every rule.

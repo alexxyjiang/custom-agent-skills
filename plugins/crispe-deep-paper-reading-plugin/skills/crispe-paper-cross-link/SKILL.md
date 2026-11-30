@@ -6,10 +6,10 @@ description: >-
   contradicting/similar/independent-replication distinctions, and linked reading decks.
   为论文建立带版本定位证据的类型关系与幻灯片导航；适用于主张图、跨论文比较、引用/扩展/
   支持/矛盾/相似/独立重复验证区分和互链阅读演示。不负责整站 HTML 或自动全文追引。
-version: 2.1.0
+version: 2.1.1
 argument-hint: "[project.<locale>.json路径 / project.<locale>.json-path] (可选/optional) -- 指定已有论文分析项目，核验跨论文证据关系并生成页面连接 / identify an analyzed-paper project to verify evidence relationships and create slide links"
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
 compatibility: "Claude Code and OpenCode; local JSON/report read/write access; optional scoped scholarly lookup and reviewed local companions. / 需要本地JSON及报告读写，按需使用限定学术检索和已审本地协作技能。"
 ---
 
@@ -63,6 +63,18 @@ Write this skill and its explanatory references in paired Chinese and English. C
 
 Local paper locators are static source markers in presentation; cross-slide, other-paper and third-party references remain links. Preserve their exact provenance and endpoint identities so the writer can classify them; link text is italic, underlined and RoyalBlue #4169e1.
 当前论文定位呈现为静态引用标记，跨slide/其他论文/第三方引用仍为链接；保留精确来源和端点身份供writer分类，文字统一斜体/下划线/皇家蓝#4169e1。
+
+### Diagram extension / 图表外延关联
+
+When a claim/paper-relation diagram is requested or useful for the selected comparison, invoke `crispe-mermaid-author` through the host by name or a confirmed installed path. Supply only reviewed endpoint identities, directed relation types, evidence locators and verified/provisional/unresolved states; visible uncertainty and reverse-navigation distinctions remain this skill's responsibility. Hand diagram artifacts and actual check reports to `crispe-slides-writer`, which owns presentation integration. Do not duplicate diagram generation in the writer, invent unsupported graph edges or maintain Mermaid formatting here. Keep the typed JSON relations authoritative; a diagram is their presentation, not additional evidence or an automatic new schema field.
+用户要求主张/论文关系图，或所选比较需要图时，按宿主名称或确认路径调用 `crispe-mermaid-author`；只传已复核双端身份、有方向关系类型、定位及核实/暂定/未解决状态。不确定性文字和反向导航区别由本技能负责。图产物及实际报告交 `crispe-slides-writer` 集成，不在 writer 重复生成、不造关系、不维护 Mermaid 格式。类型 JSON 关系仍为权威，图只是呈现，不是新增证据或自动新增字段。
+
+Resolve the extension by skill name; separately installed plugins do not guarantee sibling paths. If it is missing for required diagram work, ask for an installation/path decision and report the blocked diagram step. The following is an installation reference, not an instruction to execute it automatically:
+按技能名称解析外延，不假定独立 plugin 的兄弟目录；必需图表工作缺外延时确认安装/路径并说明阻塞。以下仅供安装参考，不自动执行：
+
+```bash
+npx skills add alexxyjiang/custom-agent-skills --skill crispe-mermaid-author
+```
 
 ## [Performance] / 质量标准
 Do not rewrite the analyst's full-reading obligation. If partial sources support only a citation or similarity observation, keep that narrow edge and disclose coverage; do not imply full scientific validation. An empty relation set is better than invented connections.

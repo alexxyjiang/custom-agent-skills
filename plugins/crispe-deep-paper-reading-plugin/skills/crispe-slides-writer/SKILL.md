@@ -6,10 +6,10 @@ description: >-
   turn this analysis into slides, or match a supplied reading template. 生成论文精读幻灯片、论文阅读网页、
   把分析做成 slides、按模板生成论文网页；支持中文与英文。 Consumes analysis; does not replace full-paper reading.
   消费已完成的分析，不代替全文阅读；普通 UI 开发、单纯论文总结或 PPT 转换不触发。
-version: 2.1.0
+version: 2.1.1
 argument-hint: "[project.<locale>.json路径 / project.<locale>.json-path] (可选/optional) -- 指定论文分析项目；可附模板路径、输出目录及中英文要求 / specify an analyzed-paper project, optional template path, output directory and Chinese/English preference"
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
 compatibility: "Claude Code and OpenCode; Python 3.9+ for the stdlib builder; reviewed local html-slides definition for generation; Chrome/Chromium and Playwright for browser checks. / 标准库构建器需Python 3.9+，生成需已审本地html-slides定义，浏览器检查需Chrome/Chromium及Playwright。"
 ---
 
@@ -64,6 +64,21 @@ Maintain paired Chinese/English skill/reference prose and exactly zh-CN/en-US pr
 
 The [design reference](references/design.md) owns exact palette/fonts, caption/locator treatment, headings and attribution. Preserve these on existing decks; load the detailed rules only for changes affecting them. The contract owns metadata shape; do not repeat it in handoffs.
 设计参考统一管理色表/字体、图注定位、标题和署名；既有deck保留，仅相关改动加载细则。契约管理元数据结构，交接不重复整份契约。
+
+### Diagram extension / 图表外延关联
+
+For a requested/needed supplemental mechanism, process or relationship diagram, invoke `crispe-mermaid-author` by name through the host or a confirmed installed path, supplying verified analyst/cross-link content, language, intended slide purpose and output carrier. Reuse upstream artifacts and their exact check reports before generating again. `crispe-slides-writer` owns placement and integration, `html-slides` owns Reveal authoring knowledge, and `crispe-mermaid-author` owns Mermaid source/style/rendering checks. Pass diagram artifacts to html-slides without restating diagram formatting rules.
+需要补充机制/流程/关系图时，通过宿主名称或确认路径调用 `crispe-mermaid-author`，传已核实分析/关系内容、语言、目标页用途及载体；优先复用上游产物及准确检查报告。writer 负责位置/集成，`html-slides` 提供 Reveal 写作知识，`crispe-mermaid-author` 负责 Mermaid 源码/样式/渲染检查；交产物给 html-slides，不复述格式规则。
+
+The current bundle builder accepts raster original figures and has no dedicated Mermaid/SVG teaching-diagram field. Before embedding a newly generated diagram, confirm the supported artifact/integration route with the user; preserve original-figure dependency gates and never insert generated art into original-evidence fields or silently extend the schema. Diagram generation and paper-evidence validation are separate. Hand completed HTML to `crispe-slides-to-pdf`; pass required diagram fixes back to the diagram extension.
+当前包构建器接受栅格原图，无专用 Mermaid/SVG 教学图字段。嵌入新增图前先与用户确认受支持产物/接入方式；保留原图依赖门槛，不把生成图写入原证据字段、不静默扩 schema。图生成与论文证据核查分开。完成 HTML 交 `crispe-slides-to-pdf`，必要图表修复交回外延技能。
+
+Resolve the extension by skill name; separately installed plugins do not guarantee sibling paths. If it is missing for required diagram work, ask for an installation/path decision and report the blocked diagram step. The following is an installation reference, not an instruction to execute it automatically:
+按技能名称解析外延，不假定独立 plugin 的兄弟目录；必需图表工作缺外延时确认安装/路径并说明阻塞。以下仅供安装参考，不自动执行：
+
+```bash
+npx skills add alexxyjiang/custom-agent-skills --skill crispe-mermaid-author
+```
 
 ## [Performance] / 质量标准
 Use impact-scoped verification from [efficient validation](references/efficient-validation.md). Content edits check affected pages; shared layout/runtime changes check every affected deck; publication adds full runtime, file/HTTP, timing and PDF checks when relevant. Reuse only successful exact-fingerprint results, label executed versus reused coverage, and keep source frozen. Verify every selected walkthrough/record state, all grouped images/captions and no prose overflow; preserve formulas, source code and evidence. A passing build is not scientific validation.
