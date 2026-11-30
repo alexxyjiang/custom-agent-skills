@@ -35,8 +35,8 @@ The repository architect includes the change palette that the installed copy lac
 3. Research may adopt the baseline for Mermaid authoring; Google Doc conversion keeps its Lucidchart adapter. Paper-original workflows retain their assets and provenance.
    研究可接入 Mermaid 基线，Google Doc 保留 Lucidchart 转换，论文原图保留资产与溯源。
 
-Resolve the common skill by name using the host loader or a confirmed installation path. Independently installed plugins do not have guaranteed sibling directories. State the dependency and missing-skill behavior; do not copy the policy or invent plugin dependency metadata. This creation does not migrate existing callers.
-通过宿主名称加载或确认路径解析公共技能；独立安装 plugin 不保证兄弟目录。声明依赖及缺失处理，不复制规则、不虚构 plugin 依赖字段。本次创建不迁移已有调用方。
+Resolve the common skill by name using the host loader or a confirmed installation path. Independently installed plugins do not have guaranteed sibling directories. State the dependency and missing-skill behavior; do not copy the policy or invent plugin dependency metadata. The following migration section records caller adoption after the initial release.
+通过宿主名称加载或确认路径解析公共技能；独立安装 plugin 不保证兄弟目录。声明依赖及缺失处理，不复制规则、不虚构 plugin 依赖字段。下方迁移记录说明初始发布后的调用方接入。
 
 ## Initial technical validation / 初始技术验证
 
@@ -57,3 +57,16 @@ User added violet, limegreen and silver, bringing the union to 43 names. Palette
 
 The initial release is 1.0.0, as confirmed by the user; intermediate drafting versions are not published releases. The extraction also inspected local uncommitted architect/planner files. Those snapshot references document provenance, not a dependency on already published planner files; the common skill's rules and examples are self-contained.
 用户确认初始发布为 1.0.0；草稿中间版本不视为已发布版本。提炼亦检查了本地未提交的架构/规划文件，相关快照引用用于溯源，不代表依赖已发布的规划文件；公共技能规则与示例自足。
+
+## Caller migration / 调用方迁移
+
+Version 1.0.1 centralizes all Mermaid authoring/formatting in this skill. Architect DOCUMENT-TEMPLATES/QUICK-MODE and its reader/documenter/author prompts now retain source semantics, diagram timing/placeholders and extension reports only. Quick examples moved to flow-examples.md; decision diamonds and requested plain-text fallbacks are explicit there. Planner's duplicate DIAGRAM-TEMPLATE.md was removed after its example/style coverage was confirmed in code-diagrams.md/colors.md.
+1.0.1 将 Mermaid 编写/格式集中到公共技能；架构模板/Quick 及 Reader/Documenter/Author 提示只保留源码语义、时机/占位和外延报告。Quick 示例迁入 flow-examples，决策菱形及按需纯文本替代明确化。规划图模板确认被代码图/色表覆盖后删除。
+
+Planner RENDER-PLAN.mjs now loads scripts/mermaid-renderer.mjs from an explicit --mermaid-skill path. The common module owns diagram CSS/configuration, font waiting, bundling, inline SVG, original-size ID/reference remapping and diagram geometry. The caller retains plan naming, body typography/layout, Markdown parsing, source escaping/media placeholders, network blocking, browser lifecycle, SHA-256, local-file document checks and writes. Runtime dependencies are separated: common mermaid/esbuild, caller marked/playwright. No installed-global copies were modified. The architect/plugin suite advances from the approved local 2.0.4 draft to 2.0.5.
+规划通过显式外延路径加载共享模块；公共模块负责图 CSS/配置、字体等待、打包、SVG、原尺寸 ID/引用映射和几何。调用方保留命名、正文排版、Markdown、源转义/媒体占位、网络阻断、浏览器、哈希、本地文档检查与写入。依赖分离为公共 mermaid/esbuild 和调用方 marked/playwright；不修改全局副本。架构/plugin 从已批准本地 2.0.4 草稿升为 2.0.5。
+
+### Migration validation / 迁移验证
+
+The migrated pipeline rendered all five examples with Mermaid 11.17.2 and Chrome 156.0.8078.109, then loaded the HTML offline: node counts 5/5/2/5/9, no checked node or edge-viewport overflow, no duplicate IDs, no unresolved original-size URL references and zero scripts. Diagram-free generation, malformed-source rejection without output, overwrite protection, explicit extension-path requirement and approved --force regeneration passed. The shared failure gate rejects node/edge/duplicate-ID/visibility/count errors. Actual relative resource references and registry descriptions resolve; caller Markdown no longer contains Mermaid source fences, classDef, htmlLabels, curve or duplicate-template references. The standard validator passes for the common skill; architect/planner preserve their existing host-specific version/argument-hint fields and pass YAML/name/description checks. No human visual certification or skill-trigger benchmark was performed; preferred-font availability and complete palette/contrast auditing were not independently established by these rendering checks.
+迁移后五例使用 Mermaid 11.17.2、Chrome 156.0.8078.109 渲染并离线加载，节点 5/5/2/5/9，所检查节点/连线视口无溢出、无重复 ID、原尺寸 URL 引用齐全、脚本为零。无图生成、错误源码拒绝且不产文件、覆盖保护、显式外延路径及获准 force 重生成通过；共享门禁拒绝节点/连线/ID/可见性/数量错误。实际资源引用及注册描述一致，调用方 Markdown 不再有 Mermaid 源围栏、classDef、htmlLabels、curve 或重复图模板引用。公共技能通过标准验证器；架构/规划保留既有宿主 version/argument-hint 扩展并通过 YAML/名称/描述检查。未做人类视觉认证或触发基准；渲染检查不独立证明首选字体可用或完整色表/对比度审计。

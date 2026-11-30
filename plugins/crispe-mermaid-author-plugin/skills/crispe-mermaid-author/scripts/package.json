@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Shared Mermaid renderer / 共享 Mermaid 渲染器",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "mermaid": "11.17.2"
+  }
+}

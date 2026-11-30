@@ -41,3 +41,24 @@ SVG generated elsewhere needs consistent generation/display font metrics. Embed 
 
 Do not collapse these levels. Parser success is not rendering, geometry is not complete visual approval, and a historical smoke check is not fresh delivery validation or a behavioral skill benchmark. Inspect edge labels as well as nodes; a node-only checker leaves edge coverage unknown.
 不混同层级：解析不等于渲染，几何不等于完整视觉通过，历史冒烟不等于本次验证或行为基准；检查连线标签及节点，仅节点检查不能声称覆盖连线。
+
+
+## Shared rendering module / 共享渲染模块
+
+Use [mermaid-renderer.mjs](../scripts/mermaid-renderer.mjs) through a confirmed installed skill directory. It accepts an existing Playwright page; the caller owns page setup, source HTML escaping, network blocking, browser lifecycle and document writing. The runtime path contains the dependencies declared in [package.json](../scripts/package.json); the caller additionally provides its own browser/document dependencies. Reuse a compatible approved runtime; do not implicitly install packages.
+通过已确认安装目录加载共享模块，接受已有 Playwright page；调用方负责页面准备、源 HTML 转义、网络阻断、浏览器生命周期及文档写入。运行时目录包含 package.json 声明依赖，调用方提供自身浏览器/文档依赖；复用兼容获准运行时，不隐式安装。
+
+- `diagramCss`: shared diagram containers, responsive SVG and optional original-size viewer; caller may include it in its document CSS without restating the policy.
+  共享图容器、响应式 SVG 与原尺寸查看器样式，调用方直接加入文档 CSS，不复述规范。
+- `prepareMermaid(page, {runtime})`: bundle the existing Mermaid dependency in memory, inject into the page and return its actual version.
+  内存打包已有 Mermaid、注入页面并返回实际版本。
+- `renderMermaid(page)`: consume `code.language-mermaid` blocks, await configured fonts, parse/render to inline SVG, replace source blocks and remove renderer scripts; return diagram/node counts, layout dimensions, effective config and font-wait status. Source init directives are intentionally replaced by trusted module configuration; no claim that arbitrary source configurations survive. This built-in profile reproduces the previous plan renderer: base theme, shared font, rounded flowchart edges, HTML labels, plum edge labels and azure groups. It is not a renderer for unverified custom profiles.
+  消费 code.language-mermaid，等待配置字体、解析/渲染内嵌 SVG、替换源块并删除脚本；返回图/节点数量、尺寸、生效配置及字体等待状态。源 init 由可信模块配置替代，不声称任意配置被保留。内置规范复现原计划渲染器：base 主题、共享字体、圆角流程线、HTML 标签、plum 连线标签、azure 分组；不是未经核实自定义配置的通用渲染承诺。
+- `verifyDiagramGeometry(page)`: inspect primary diagrams, node-label bounds and edge-label containment in the SVG viewport, visibility and duplicate SVG IDs; return findings. `assertDiagramGeometry(report, expectedCount)` rejects failures centrally. Edge containment does not establish all edge-label/line separation or readability; visual review remains separate.
+  核对主图、节点标签边界、连线标签在 SVG 视口内、可见性及重复 SVG ID；返回结果，assertDiagramGeometry 集中拒绝失败。连线包含检查不证明所有线/标签分离和可读性，视觉审查另做。
+
+Original-size views clone SVG with an exact old-to-new ID map and update URL/href/style references; do not rewrite arbitrary substrings, which can corrupt overlapping IDs. Source identity hashes, whole-document script/offline checks and output overwrite protection remain caller responsibilities.
+原尺寸视图复制 SVG 时准确映射旧/新 ID，并更新 URL/href/style 引用；不做任意子串替换，避免重叠 ID 损坏。源哈希、整页脚本/离线检查及覆盖保护仍由调用方负责。
+
+Contrast and palette requirements remain the authoring contract: the module reports rendering/geometry, not a complete palette/contrast audit. For actual color changes apply colors.md and validate relevant resolved pairs separately. Font waits do not independently certify installed preferred fonts.
+色表及对比度仍为编写契约：模块报告渲染/几何，不是完整色表/对比度审计。实际调色按 colors.md 另验相关实际配对；字体等待不独立证明首选字体已安装。

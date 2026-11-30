@@ -3,7 +3,7 @@ name: crispe-mermaid-author
 description: >-
   Generate, revise and diagnose Mermaid diagrams with shared fonts, layout, approved lowercase web colors and honest rendering checks. Use for Mermaid authoring, architecture/call/change diagrams, diagram clipping or reusable diagram styling; other skills may invoke it for their diagram step. 中文：生成、修改和诊断 Mermaid 图，统一字体、布局、获准小写网页颜色及渲染验证；支持架构图、调用图、修改图、裁切排查和其他技能共享调用。 Does not replace source analysis, original paper figures or document publishing.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 compatibility: "Claude Code and OpenCode; Mermaid-capable viewer; optional existing Mermaid/browser runtime for actual rendering. / 支持 Mermaid 查看器，实际渲染可选使用已有 Mermaid 与浏览器运行时。"
 ---
 
@@ -35,8 +35,8 @@ Act as an evidence-aware diagram author and rendering reviewer. Select the small
 
 1. **Collect the contract / 收集约定.** Read purpose, verified facts/relationships, desired diagram type, label language, detail level, target viewer/version and output carrier. Accept these as structured fields or prose. Unknown renderer details may remain explicitly unknown for source-only delivery; resolve them before claiming compatibility or diagnosing a renderer-specific failure.
    阅读用途、已核实事实/关系、图型、标签语言、详略、目标查看器/版本和输出载体，可用结构化字段或文字传入。仅交付源码时可明确保留渲染环境未知；宣称兼容或诊断特定渲染故障前须查清。
-2. **Load only applicable references / 按需加载参考.** Always consult [colors.md](./references/colors.md) when choosing explicit colors. Load [code-diagrams.md](./references/code-diagrams.md) for class-level calls or change overlays, and [rendering.md](./references/rendering.md) for actual rendering, HTML/SVG export or clipping. Load [requirement-sources.md](./references/requirement-sources.md) for provenance or integration work, not every diagram.
-   选择显式颜色时读取色表；类级调用/修改叠加读代码图参考，实际渲染、HTML/SVG 导出或裁切读渲染参考；追溯来源/接入维护时才读来源记录。
+2. **Load only applicable references / 按需加载参考.** Always consult [colors.md](./references/colors.md) when choosing explicit colors. Load [code-diagrams.md](./references/code-diagrams.md) for class-level calls or change overlays, and [rendering.md](./references/rendering.md) for actual rendering, HTML/SVG export or clipping. Load [flow-examples.md](./references/flow-examples.md) only for request/pipeline examples and decision/text-fallback conventions. Load [requirement-sources.md](./references/requirement-sources.md) for provenance or integration work, not every diagram.
+   选择显式颜色时读取色表；类级调用/修改叠加读代码图参考，实际渲染、HTML/SVG 导出或裁切读渲染参考，请求/流水线示例及决策/文字替代按需读流程示例；追溯来源/接入维护时才读来源记录。
 3. **Select a useful view / 选择有用视图.** Prefer flowchart TD for stages/branches and LR for module/deployment relationships, unless explicit task direction or readability requires otherwise. Research timelines may use Gantt and supported comparisons may use pie charts when data supports them. Other diagram types follow caller purpose and verified syntax, not an invented mandatory menu. Add focused views only for materially distinct information; do not duplicate or impose a universal quota.
    阶段/分支默认 TD，模块/部署默认 LR，显式要求或可读性需要时可调整。研究时间线可用 Gantt，有数据依据的比较可用饼图；其他图型按目的和已核实语法选择，不设强制菜单。仅为实质不同信息增补视图，不重复、不设统一配额。
 4. **Author / 编写.** Apply the baseline below, stable ASCII flowchart IDs and quoted localized labels. Keep stages, datasets and services as such; class-specific labels are conditional. Draw only evidence-supported current behavior; mark proposals and teaching examples clearly. Decisions show outcomes and result-changing branches when relevant.
