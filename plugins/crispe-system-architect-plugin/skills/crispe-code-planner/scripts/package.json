@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Offline plan document renderer / 离线计划文档渲染器",
+  "dependencies": {
+    "marked": "18.3.0",
+    "playwright": "1.65.1"
+  }
+}
