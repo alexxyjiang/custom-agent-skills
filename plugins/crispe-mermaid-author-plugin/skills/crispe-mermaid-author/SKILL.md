@@ -3,7 +3,7 @@ name: crispe-mermaid-author
 description: >-
   Generate, revise and diagnose Mermaid diagrams with shared fonts, layout, approved lowercase web colors and honest rendering checks. Use for Mermaid authoring, architecture/call/change diagrams, diagram clipping or reusable diagram styling; other skills may invoke it for their diagram step. 中文：生成、修改和诊断 Mermaid 图，统一字体、布局、获准小写网页颜色及渲染验证；支持架构图、调用图、修改图、裁切排查和其他技能共享调用。 Does not replace source analysis, original paper figures or document publishing.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 compatibility: "Claude Code and OpenCode; Mermaid-capable viewer; optional existing Mermaid/browser runtime for actual rendering. / 支持 Mermaid 查看器，实际渲染可选使用已有 Mermaid 与浏览器运行时。"
 ---
 
@@ -46,6 +46,15 @@ Act as an evidence-aware diagram author and rendering reviewer. Select the small
 6. **Validate and hand off / 验证与交接.** Check topology against input evidence, label meanings, fences, references and explicit colors; verify relevant foreground/background pairings meet the unrounded contrast ratio >= 1.1459:1 defined in colors.md. Use an available parser/renderer when appropriate, then geometry/image checks and visual review as relevant. Report only performed checks and carry unresolved renderer limitations to the caller.
    对照输入核对拓扑、标签含义、围栏、引用和显式颜色，按 colors.md 核对相关前景/背景配对未舍入对比度 >= 1.1459:1；适用时用已有解析器/渲染器，再做相关几何/图片与视觉检查。只报告已做检查，未解决兼容限制交回调用方。
 
+### Viewer and export troubleshooting / 查看器与导出排障
+
+- For editor preview/print failures, trace the actual chain: extension and version → effective configured endpoint (including local overrides) → renderer/browser → generated image → consuming page/cache. Do not assume a public Kroki service or diagnose Mermaid syntax from a wrapper error alone.
+  编辑器预览/打印失败时追踪实际链路：扩展及版本 → 生效配置端点（含本机覆盖）→ 渲染器/浏览器 → 生成图片 → 展示页/缓存；不假定使用公共 Kroki，也不凭包装层错误直接归因 Mermaid 语法。
+- Reproduce with the affected Mermaid source through the configured interface. For a Kroki-compatible endpoint, follow its supported encoding/protocol (e.g. UTF-8 → zlib → base64url for encoded GET). Inspect status, Content-Type and body; an HTTP 200 response may contain cached error text instead of SVG. Confirm an SVG document, then image decode/display separately; endpoint success does not establish viewer readability.
+  使用故障图源码走实际配置接口复现；Kroki 兼容端点遵循其支持的编码/协议（如编码 GET 使用 UTF-8 → zlib → base64url）。核对状态码、Content-Type 和正文；HTTP 200 也可能是缓存错误文本而非 SVG。确认 SVG 文档后另验图片解码/显示；端点成功不证明查看器可读。
+- Distinguish service availability from renderer health: a live process or enabled auto-start/keep-alive does not prove browser/CDP responsiveness. Inspect logs for failures such as Target.createTarget timeouts before source/style changes. Within authorized repair scope, restart only the identified affected service, re-run the source request and regenerate/reopen the preview to discard cached failures. Use discovered service identifiers; do not hard-code machine-specific ports, paths or launch labels into reusable instructions.
+  区分服务可用与渲染器健康：进程存活、自启/保活启用不证明浏览器/CDP 有响应。修改源码/样式前查看日志中的 Target.createTarget 超时等故障。在获准修复范围内仅重启已定位服务，重测源码请求并重新生成/打开预览以淘汰错误缓存；使用实际查得的服务标识，不在可复用规则中硬编码本机端口、路径或启动标签。
+
 ## [Specification] / 输出规范
 
 ### Shared baseline / 共享基线
@@ -83,8 +92,11 @@ Act as an evidence-aware diagram author and rendering reviewer. Select the small
 | profile + categories | Optional code-call/change overlay, ownership, confirmed category mapping / 可选调用/修改叠加、归属和已确认分类 |
 | validation | Required checks and available runtime; do not assume an installation / 所需检查及已有运行时，不假定安装 |
 
-Return copyable Mermaid source or the requested diagram artifact, a short legend/walkthrough where useful, effective configuration/fallbacks and actual validation status. Keep production notes outside reader-facing diagram labels. For Markdown use fenced `mermaid`; state viewer support once when relevant.
-返回可复制 Mermaid 源码或请求的图表产物，必要简短图例/步骤，生效配置/降级与真实验证状态。制作说明不塞入读者图标签；Markdown 用 mermaid 围栏，适用时只说明一次查看器支持。
+Return copyable Mermaid source or the requested diagram artifact, a short legend/walkthrough where useful, effective configuration/fallbacks and actual validation status. Keep production notes outside reader-facing diagram labels. For Markdown retain fenced `mermaid` as the authoritative portable source; do not replace it with pre-generated SVG/HTML or add export artifacts unless requested by the user/caller contract. State viewer support once when relevant.
+返回可复制 Mermaid 源码或请求的图表产物，必要简短图例/步骤，生效配置/降级与真实验证状态。制作说明不塞入读者图标签；Markdown 保留 mermaid 围栏作为可迁移的权威源码；仅在用户/调用方约定要求时替换为预生成 SVG/HTML 或新增导出产物。适用时只说明一次查看器支持。
+
+Legends name the exact lowercase web colors used in the source, preferably in inline code, rather than vague families such as blue, green or pale. Semantic mappings belong to the specific diagram/document, not this skill; distinguish fill/stroke/edge-label roles when relevant and retain textual meanings.
+图例使用与源码一致的精确小写 web 颜色名，优先用行内代码，不只写“蓝色”“绿色”“浅色”。具体语义映射属于图表/文档，不由本技能规定；必要时区分填充/描边/连线标签用途，并保留文字含义。
 
 Other skills invoke this skill by its exact name using the host's skill loader, or read its confirmed installed SKILL.md path when no loader exists. Declare the dependency and pass the contract; do not hard-code a developer's home directory or assume a sibling path across separately installed plugins. If absent, disclose the missing dependency and ask for the installation/path decision before required diagram work. Do not install implicitly. Caller-specific pipeline semantics, file-count thresholds, original-figure requirements and publishing stay with callers.
 其他技能通过宿主加载器按准确名称调用，缺加载器时读取已确认安装路径；声明依赖并传入约定，不硬编码开发者 home，不假定独立安装 plugin 的兄弟路径。依赖缺失时说明并在必需图表工作前确认安装/路径，不隐式安装。流水线语义、文件数门槛、论文原图和发布仍由调用方负责。
