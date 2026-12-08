@@ -1,0 +1,13 @@
+{
+  "name": "crispe-webpage-to-pdf-printer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "dependencies": {
+    "@mozilla/readability": "0.6.0",
+    "dompurify": "^3.3.1",
+    "playwright": "^1.58.0"
+  }
+}

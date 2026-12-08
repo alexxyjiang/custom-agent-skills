@@ -1,0 +1,8 @@
+{
+  "skill_name": "crispe-webpage-to-pdf-printer",
+  "evals": [
+    {"id": 1, "prompt": "把 LangChain agent harness 文章保存成阅读模式 PDF，保留正文插图和 Key Takeaways，字体按 Iosevka 规范。", "expected_output": "完整章节、三张正文图片、Key Takeaways、可搜索 PDF 和报告", "files": []},
+    {"id": 2, "prompt": "把中文维基百科安息日保存成只留正文的 PDF，保留参考文献，删除编辑控件。", "expected_output": "中文正文、参考文献、无编辑控件、字体嵌入", "files": []},
+    {"id": 3, "prompt": "保存 Rescuing Your Frozen Vim 为 PDF，保留首图、所有代码块、diff 缩进和网页配色。", "expected_output": "一张正文图片、代码与 diff 完整、网页配色优先", "files": []}
+  ]
+}

@@ -13,6 +13,6 @@
     "html-slides",
     "bilingual"
   ],
-  "description": "Bilingual paper-reading suite: bounded research, evidence-linked analysis, html-slides/reveal.js authoring with Prism code and KaTeX, and validated PDF export. 双语论文精读套件：有界研究、证据分析、外部html-slides驱动的Reveal网页及PDF导出。",
+  "description": "Bilingual paper-reading suite: bounded research, evidence-linked analysis, slide authoring driven by the external html-slides skill with reveal.js, Prism code highlighting and KaTeX formulas, and validated PDF export. 中英双语论文精读套件：有界研究、证据关联分析、由外部 html-slides 技能驱动的 reveal.js 幻灯片编写、Prism 代码高亮、KaTeX 公式及经验证的 PDF 导出。",
   "version": "2.1.1"
 }

@@ -4,7 +4,7 @@
     "email": "alexxyjiang@gmail.com"
   },
   "name": "crispe-coach-plugin",
-  "description": "Use when asked to convert to CRISPE, make this a CRISPE prompt, rewrite / improve / structure this prompt, or mentions the CRISPE framework, to turn a plain description into a well-structured prompt using the CRISPE methodology (Context, Role, Instruction, Specification, Performance, Example). 支持中文触发，如转成CRISPE格式、用CRISPE框架改写、优化/结构化这个提示词等同类表达。",
+  "description": "Use when asked to convert to CRISPE, rewrite, improve or structure a prompt, or apply the CRISPE framework. Turn a plain description into a structured prompt using Context, Role, Instruction, Specification, Performance and Example. 当用户要求转成 CRISPE、改写、优化或结构化提示词，或应用 CRISPE 框架时使用；按背景、角色、指令、规范、质量标准和示例六要素，将普通描述整理为结构化提示词。",
   "keywords": [
     "crispe",
     "prompt-engineering",

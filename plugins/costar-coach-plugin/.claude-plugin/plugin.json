@@ -4,7 +4,7 @@
     "email": "alexxyjiang@gmail.com"
   },
   "name": "costar-coach-plugin",
-  "description": "Use when asked to convert to COSTAR, make this a COSTAR prompt, rewrite / improve / structure this prompt, or mentions the COSTAR framework, to turn a plain description into a well-structured prompt using the COSTAR methodology (Context, Objective, Style, Tone, Audience, Response). 支持中文触发，如转成COSTAR格式、用COSTAR框架改写、优化/结构化这个提示词等同类表达。",
+  "description": "Use when asked to convert to COSTAR, rewrite, improve or structure a prompt, or apply the COSTAR framework. Turn a plain description into a structured prompt using Context, Objective, Style, Tone, Audience and Response. 当用户要求转成 COSTAR、改写、优化或结构化提示词，或应用 COSTAR 框架时使用；按背景、目标、风格、语气、受众和响应六要素，将普通描述整理为结构化提示词。",
   "keywords": [
     "costar",
     "prompt-engineering",

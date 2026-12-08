@@ -1,0 +1,17 @@
+{
+  "author": {
+    "name": "alexxyjiang (Alex Jiang)",
+    "email": "alexxyjiang@gmail.com"
+  },
+  "name": "crispe-webpage-to-pdf-printer-plugin",
+  "description": "Save complete web articles as reader-style searchable PDFs with standalone sh/bash/zsh scripts, original-image preference, fixed Iosevka/Noto font stacks and page-first colors. 将完整网页正文保存为阅读模式可搜索 PDF，内置独立 sh/bash/zsh 脚本，优先原图，使用固定 Iosevka/Noto 字体栈，并优先保留网页配色。",
+  "keywords": [
+    "crispe",
+    "webpage",
+    "pdf",
+    "reader-mode",
+    "cli",
+    "bilingual"
+  ],
+  "version": "1.0.0"
+}

@@ -6,49 +6,54 @@
   },
   "plugins": [
     {
+      "name": "auto-skill-update-plugin",
+      "source": "./plugins/auto-skill-update-plugin",
+      "description": "Use when asked to update, extend or fix a skill definition, such as adding a case, covering a missed scenario or correcting the skill. Invoke immediately on these signals; assess update-worthiness and obtain any required confirmation inside the skill, not before invoking. 当用户要求更新、扩展或修复技能定义，例如补充案例、覆盖遗漏场景或纠正规则时使用。出现这些信号即加载技能，再在技能内部评估更新价值并完成必要确认，不在加载前预先筛选。"
+    },
+    {
       "name": "costar-coach-plugin",
       "source": "./plugins/costar-coach-plugin",
-      "description": "Use when asked to convert to COSTAR, make this a COSTAR prompt, rewrite / improve / structure this prompt, or mentions the COSTAR framework, to turn a plain description into a well-structured prompt using the COSTAR methodology (Context, Objective, Style, Tone, Audience, Response). 支持中文触发，如转成COSTAR格式、用COSTAR框架改写、优化/结构化这个提示词等同类表达。"
+      "description": "Use when asked to convert to COSTAR, rewrite, improve or structure a prompt, or apply the COSTAR framework. Turn a plain description into a structured prompt using Context, Objective, Style, Tone, Audience and Response. 当用户要求转成 COSTAR、改写、优化或结构化提示词，或应用 COSTAR 框架时使用；按背景、目标、风格、语气、受众和响应六要素，将普通描述整理为结构化提示词。"
     },
     {
       "name": "crispe-coach-plugin",
       "source": "./plugins/crispe-coach-plugin",
-      "description": "Use when asked to convert to CRISPE, make this a CRISPE prompt, rewrite / improve / structure this prompt, or mentions the CRISPE framework, to turn a plain description into a well-structured prompt using the CRISPE methodology (Context, Role, Instruction, Specification, Performance, Example). 支持中文触发，如转成CRISPE格式、用CRISPE框架改写、优化/结构化这个提示词等同类表达。"
-    },
-    {
-      "name": "rtf-coach-plugin",
-      "source": "./plugins/rtf-coach-plugin",
-      "description": "Use when asked to convert to RTF, make this an RTF prompt, rewrite / improve / structure this prompt, or mentions the RTF framework, to turn a plain description into a well-structured prompt using the RTF methodology (Role, Task, Format). 支持中文触发，如转成RTF格式、用RTF框架改写、优化/结构化这个提示词等同类表达。"
-    },
-    {
-      "name": "auto-skill-update-plugin",
-      "source": "./plugins/auto-skill-update-plugin",
-      "description": "Use when asked to update, extend, or fix a skill definition -- e.g. update the skill to cover X / add this case to skill / the skill missed this case / fix the skill, or any phrasing about correcting a skill. 支持中文触发，如更新这个skill、给skill加上这个情况、skill漏了这个情况等同类表达。Invoke immediately on these signals; the worthiness assessment and confirmation happen inside the skill, not before invoking."
-    },
-    {
-      "name": "prompt-convert-trigger-plugin",
-      "source": "./plugins/prompt-convert-trigger-plugin",
-      "description": "Use proactively when a request would benefit from structured prompt engineering -- involves complexity, vagueness, multi-step work, or spans multiple concerns -- converting it into a COSTAR, CRISPE or RTF prompt before executing; don't wait for an explicit ask. 支持中文触发信号，如多目标表达（修复X同时让Y也能工作）、不确定表达（我不确定怎么、可能是）、模糊动词（改进、优化）等同类情况。"
-    },
-    {
-      "name": "crispe-system-architect-plugin",
-      "source": "./plugins/crispe-system-architect-plugin",
-      "description": "Use when asked to analyze a repo, generate STRUCTURE.md / ARCHITECTURE.md / OVERVIEW.md / CLAUDE.md / CONTRIBUTING.md, map architecture or explain job inputs, outputs and data flows with Mermaid diagrams. Also use for deep code reading, module design and modification guides, verified reusable skills or selected-component skill extraction from a local repo or GitHub URL. Defaults to Quick documentation; supports Deep verified skills and Mix (Quick first, then Deep reusing Quick outputs). 支持分析仓库、架构文档、作业流程图、深度理解代码库、生成可复用 skill、抽取组件；支持中文、English 和中英双语。 Offers documentation before code changes when architecture/context docs are absent. Includes crispe-code-planner for detailed pre-change plans with offline HTML and change diagrams. 包含复杂代码修改前的双语详细计划技能。"
+      "description": "Use when asked to convert to CRISPE, rewrite, improve or structure a prompt, or apply the CRISPE framework. Turn a plain description into a structured prompt using Context, Role, Instruction, Specification, Performance and Example. 当用户要求转成 CRISPE、改写、优化或结构化提示词，或应用 CRISPE 框架时使用；按背景、角色、指令、规范、质量标准和示例六要素，将普通描述整理为结构化提示词。"
     },
     {
       "name": "crispe-commit-composer-plugin",
       "source": "./plugins/crispe-commit-composer-plugin",
-      "description": "Use when asked to commit changes, save work to git, check in code, create a commit, or ship the current changes -- e.g. commit this / let's commit / save this to git / create a commit for X. 支持中文触发，如提交代码、提交这些改动、帮我commit等同类表达。Does not trigger on questions about commit history (e.g. what does this commit do, show me the last commit). Groups the working tree into logically ordered, size-capped commits (code -> test -> doc) under one stable \"[feature]: summary\" format per branch, verifies the build before committing code when detected, and keeps a safety backup so a mid-sequence failure can be rolled back without losing work."
+      "description": "Use when asked to commit changes, save work to Git, check in code or create a commit; exclude questions about commit history. Group the working tree into logically ordered, size-capped commits (code -> test -> doc), using one stable \"[feature]: summary\" format per branch. Verify the build before code commits when a build is detected, and keep a safety backup for lossless rollback after a mid-sequence failure. 当用户要求提交改动、将工作保存到 Git、检入代码或创建 commit 时使用，不用于提交历史查询。将工作区改动按逻辑和大小限制拆分为代码 → 测试 → 文档的有序提交，同一分支保持稳定的 \"[feature]: summary\" 格式。检测到构建流程时，在提交代码前验证构建，并保留安全备份，以便提交序列中途失败时无损回滚。"
     },
     {
       "name": "crispe-deep-paper-reading-plugin",
       "source": "./plugins/crispe-deep-paper-reading-plugin",
-      "description": "Bilingual paper-reading suite: bounded research, evidence-linked analysis, html-slides/reveal.js authoring with Prism code and KaTeX, and validated PDF export. 双语论文精读套件：有界研究、证据分析、外部html-slides驱动的Reveal网页及PDF导出。"
+      "description": "Bilingual paper-reading suite: bounded research, evidence-linked analysis, slide authoring driven by the external html-slides skill with reveal.js, Prism code highlighting and KaTeX formulas, and validated PDF export. 中英双语论文精读套件：有界研究、证据关联分析、由外部 html-slides 技能驱动的 reveal.js 幻灯片编写、Prism 代码高亮、KaTeX 公式及经验证的 PDF 导出。"
     },
     {
       "name": "crispe-mermaid-author-plugin",
       "source": "./plugins/crispe-mermaid-author-plugin",
-      "description": "Generate, revise and diagnose Mermaid diagrams with shared fonts, layout, approved lowercase web colors and honest rendering checks. Use for Mermaid authoring, architecture/call/change diagrams, diagram clipping or reusable diagram styling; other skills may invoke it for their diagram step. 中文：生成、修改和诊断 Mermaid 图，统一字体、布局、获准小写网页颜色及渲染验证；支持架构图、调用图、修改图、裁切排查和其他技能共享调用。 Does not replace source analysis, original paper figures or document publishing."
+      "description": "Generate, revise and diagnose Mermaid diagrams with shared fonts/layout, approved lowercase web colors and honest rendering checks. Use for Mermaid authoring, architecture/call/change diagrams, clipping diagnosis or reusable diagram styling; other skills may invoke it for their diagram step. Do not replace source analysis, original paper figures or document publishing. 生成、修改和诊断 Mermaid 图，统一字体与布局，使用获准的小写网页颜色，并如实核查渲染。适用于 Mermaid 编写、架构/调用/修改图、裁切排查及可复用图表样式，其他技能可在作图步骤调用。不代替源材料分析、论文原图或文档发布。"
+    },
+    {
+      "name": "crispe-system-architect-plugin",
+      "source": "./plugins/crispe-system-architect-plugin",
+      "description": "Analyze local repositories or GitHub URLs; generate STRUCTURE.md, ARCHITECTURE.md, OVERVIEW.md, CLAUDE.md or CONTRIBUTING.md; map architecture and job inputs, outputs and data flows with Mermaid. Support deep code reading, module design/modification guides and verified reusable or component-specific skills. Default to Quick documentation; offer Deep verified skills and Mix (Quick then Deep reusing its outputs). Offer documentation before code changes when architecture/context docs are absent. Include crispe-code-planner for detailed pre-change plans with offline HTML and change diagrams. Support Chinese, English and bilingual output. 分析本地仓库或 GitHub URL，生成 STRUCTURE.md、ARCHITECTURE.md、OVERVIEW.md、CLAUDE.md 或 CONTRIBUTING.md，并用 Mermaid 展示架构及作业输入、输出和数据流。支持深度代码阅读、模块设计/修改指南及经验证的可复用或指定组件技能。默认 Quick 文档模式，并提供 Deep 验证技能模式和 Mix 模式（先 Quick，再复用其产物执行 Deep）。缺少架构/上下文文档时，在修改代码前先提供文档选项。包含 crispe-code-planner，用于生成带离线 HTML 和修改图的详细修改前计划。支持中文、英文及中英双语输出。"
+    },
+    {
+      "name": "crispe-webpage-to-pdf-printer-plugin",
+      "source": "./plugins/crispe-webpage-to-pdf-printer-plugin",
+      "description": "Save complete web articles as reader-style searchable PDFs with standalone sh/bash/zsh scripts, original-image preference, fixed Iosevka/Noto font stacks and page-first colors. 将完整网页正文保存为阅读模式可搜索 PDF，内置独立 sh/bash/zsh 脚本，优先原图，使用固定 Iosevka/Noto 字体栈，并优先保留网页配色。"
+    },
+    {
+      "name": "prompt-convert-trigger-plugin",
+      "source": "./plugins/prompt-convert-trigger-plugin",
+      "description": "Proactively detect requests that could benefit from COSTAR, CRISPE or RTF structuring because of complexity, ambiguity, multiple steps or concerns. Signals include multiple goals, uncertainty and vague verbs such as improve or optimize. Recommend one framework and ask permission before handing off to its coach; do not wait for an explicit coaching request. 主动识别因复杂、模糊、多步骤或多关注点而适合 COSTAR、CRISPE 或 RTF 结构化的请求，包括多目标、不确定表达及改进、优化等模糊动词。推荐一个框架，征得同意后交给对应教练技能，无需等待用户明确请求提示词指导。"
+    },
+    {
+      "name": "rtf-coach-plugin",
+      "source": "./plugins/rtf-coach-plugin",
+      "description": "Use when asked to convert to RTF, rewrite, improve or structure a prompt, or apply the RTF framework. Turn a plain description into a structured prompt using Role, Task and Format. 当用户要求转成 RTF、改写、优化或结构化提示词，或应用 RTF 框架时使用；按角色、任务和格式三要素，将普通描述整理为结构化提示词。"
     }
   ]
 }

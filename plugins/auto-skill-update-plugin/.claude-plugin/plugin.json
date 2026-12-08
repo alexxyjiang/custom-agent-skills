@@ -4,7 +4,7 @@
     "email": "alexxyjiang@gmail.com"
   },
   "name": "auto-skill-update-plugin",
-  "description": "Use when asked to update, extend, or fix a skill definition -- e.g. update the skill to cover X / add this case to skill / the skill missed this case / fix the skill, or any phrasing about correcting a skill. 支持中文触发，如更新这个skill、给skill加上这个情况、skill漏了这个情况等同类表达。Invoke immediately on these signals; the worthiness assessment and confirmation happen inside the skill, not before invoking.",
+  "description": "Use when asked to update, extend or fix a skill definition, such as adding a case, covering a missed scenario or correcting the skill. Invoke immediately on these signals; assess update-worthiness and obtain any required confirmation inside the skill, not before invoking. 当用户要求更新、扩展或修复技能定义，例如补充案例、覆盖遗漏场景或纠正规则时使用。出现这些信号即加载技能，再在技能内部评估更新价值并完成必要确认，不在加载前预先筛选。",
   "keywords": [
     "skill",
     "skill-update",
