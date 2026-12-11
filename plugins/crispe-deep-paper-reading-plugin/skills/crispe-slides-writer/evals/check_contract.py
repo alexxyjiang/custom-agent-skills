@@ -24,6 +24,81 @@ class ContractChecks(unittest.TestCase):
     def test_valid_fixture(self):
         self.assertEqual(len(builder.validate(self.data, BASE)), 2)
 
+    def test_contextual_home_label(self):
+        paper=self.data["papers"][0]
+        default=builder.render_paper(paper,self.data,BASE)
+        self.assertIn('href="index.html">阅读首页</a>',default)
+        self.assertNotIn('href="index.html">论文集合</a>',default)
+        self.data["collection_label"]="研究首页"
+        self.assertIn('href="index.html">研究首页</a>',builder.render_paper(paper,self.data,BASE))
+
+    def test_paper_tagline_is_fixed(self):
+        self.assertIn('>READ・THINK・PRESENTATION</p>',builder.render_index(self.data))
+        self.assertIn('>READ・THINK・PRESENTATION</p>',builder.render_entry(["zh-CN"],self.data))
+
+    def study(self):
+        self.data.update(content_kind="study",tagline_terms=["DESIGN PRINCIPLES","INVENTORY DISCOVERY"],collection_label="研究首页")
+
+    def test_study_tagline_shared_by_entry_and_collection(self):
+        self.study()
+        output=builder.render_site([(self.data,BASE)])
+        for name in ("index.html","zh-CN/index.html"):
+            self.assertIn('>DESIGN PRINCIPLES・INVENTORY DISCOVERY</p>',output[name])
+        self.assertIn("个研究主题",output["zh-CN/index.html"])
+        self.assertNotIn("篇论文",output["zh-CN/index.html"])
+
+    def test_study_tagline_requires_two_or_three_clean_terms(self):
+        for terms in (None,[],["ONLY"],["A","B","C","D"],["A × B","C"],["A"," "],["A,B","C"]):
+            with self.subTest(terms=terms):
+                self.study()
+                self.data["tagline_terms"]=terms
+                with self.assertRaises(ValueError):builder.validate(self.data,BASE)
+
+    def test_paper_tagline_cannot_be_overridden(self):
+        self.reject(lambda d:d.update(tagline_terms=["DESIGN","DISCOVERY"]))
+
+    def test_application_study_tagline(self):
+        self.study()
+        self.data["tagline_terms"]=["READ","THINK","APPLY"]
+        builder.validate(self.data,BASE)
+        self.assertIn('>READ・THINK・APPLY</p>',builder.render_index(self.data))
+
+    def test_empty_collection_label_rejected(self):
+        self.reject(lambda d:d.update(collection_label=" "))
+
+    def outline(self):
+        paper=self.data["papers"][0]
+        paper["source_outline"]={"label":"原文原则映射","items":[{"id":"7","title":"原则 7","locator":"原文原则 7","slide_ids":[paper["slides"][0]["id"]],"coverage":"dedicated"}]}
+        return paper
+
+    def test_source_outline_is_visible(self):
+        paper=self.outline()
+        builder.validate(self.data,BASE)
+        rendered=builder.render_paper(paper,self.data,BASE)
+        self.assertIn('class="source-outline"',rendered)
+        self.assertIn('data-source-id="7"',rendered)
+        self.assertIn('>原则 7</a>',rendered)
+
+    def test_outline_missing_target_rejected(self):
+        paper=self.outline()
+        paper["source_outline"]["items"][0]["slide_ids"]=["missing"]
+        with self.assertRaises(ValueError):builder.validate(self.data,BASE)
+
+    def test_outline_duplicate_number_rejected(self):
+        paper=self.outline()
+        paper["source_outline"]["items"]*=2
+        with self.assertRaises(ValueError):builder.validate(self.data,BASE)
+
+    def test_merged_outline_requires_explanation(self):
+        paper=self.outline()
+        paper["source_outline"]["items"][0]["coverage"]="merged"
+        with self.assertRaises(ValueError):builder.validate(self.data,BASE)
+
+    def test_original_viewer_has_fit_and_detail_controls(self):
+        rendered=builder.render_paper(self.data["papers"][0],self.data,BASE)
+        for marker in ('id="image-scale"','value="fit"','value="1"','value="2"','class="image-viewport"'):
+            self.assertIn(marker,rendered)
+
     def test_required_numeric_score(self):
         self.reject(lambda d: d["papers"][0].pop("score"))
 
@@ -328,7 +403,7 @@ class AttributionChecks(unittest.TestCase):
         self.assertIn('new URL("zh-CN/index.html",location.href)', page)
         self.assertIn('location.replace(target.href)', page)
         self.assertIn('href="zh-CN/index.html"', page)
-        self.assertIn('READ, THINK, PRESENTATION', page)
+        self.assertIn('READ・THINK・PRESENTATION', page)
         self.assertNotIn('location.replace', builder.render_entry(["zh-CN", "en-US"]))
 
     def test_chinese_only_entry(self):

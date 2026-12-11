@@ -36,6 +36,12 @@ def keyed(items, label):
         result[key] = item
     return result
 
+def collection_tagline(data):
+    """One context-aware strapline; separators are presentation, not input prose."""
+    if data.get("content_kind", "papers") == "papers":
+        return "READ・THINK・PRESENTATION"
+    return "・".join(data["tagline_terms"])
+
 def slide_figures(slide):
     return slide.get("figures", [slide["figure"]] if slide.get("figure") else [])
 
@@ -80,6 +86,14 @@ def validate(data, base):
     require(data.get("schema_version") == 1, "schema_version must equal 1")
     require(data.get("language") in LOCALES, "language must be zh-CN or en-US")
     require(bool(data.get("title")), "Missing collection title")
+    if "collection_label" in data:
+        require(isinstance(data["collection_label"], str) and bool(data["collection_label"].strip()), "collection_label must be nonempty text")
+    require(data.get("content_kind", "papers") in {"papers", "study"}, "content_kind must be papers or study")
+    if "tagline_terms" in data or data.get("content_kind") == "study":
+        terms = data.get("tagline_terms")
+        require(isinstance(terms, list) and 2 <= len(terms) <= 3, "tagline_terms needs two or three phrase groups")
+        require(all(isinstance(term, str) and term.strip() == term and bool(term) and not re.search(r"[・·×,\n\r<>]", term) for term in terms), "Use nonempty plain phrase groups without embedded separators")
+        require(data.get("content_kind", "papers") != "papers" or terms == ["READ", "THINK", "PRESENTATION"], "Paper tagline is fixed")
     scope = data.get("scope", {})
     for field in ["question", "approved_full_text", "max_metadata_records", "max_full_text", "stop_conditions", "search_log", "exclusions"]:
         require(field in scope, f"Missing scope.{field}")
@@ -123,6 +137,17 @@ def validate(data, base):
             for alias in entry.get("aliases",[]):
                 require(isinstance(alias,str) and SLUG.fullmatch(alias) and alias not in slides and alias not in aliases, "Invalid or duplicate slide alias")
                 aliases.add(alias)
+        if "source_outline" in paper:
+            outline = paper["source_outline"]
+            require(isinstance(outline, dict) and bool(outline.get("label")) and bool(outline.get("items")), "source_outline needs label and items")
+            outline_ids = set()
+            for item in outline["items"]:
+                require(isinstance(item.get("id"), str) and item["id"] not in outline_ids, "Duplicate/invalid source outline id")
+                outline_ids.add(item["id"])
+                require(bool(item.get("title")) and bool(item.get("locator")), "Source outline item needs title and locator")
+                require(bool(item.get("slide_ids")) and all(sid in slides for sid in item["slide_ids"]), "Source outline needs existing slide targets")
+                require(item.get("coverage") in {"dedicated", "merged", "deferred"}, "Invalid source outline coverage")
+                require(item["coverage"] != "merged" or bool(item.get("note")), "Merged source outline needs a visible explanation")
         for claim in claims.values():
             require(claim.get("kind") in {"paper-claim", "external-evidence", "analyst-inference"}, "Invalid claim kind")
             require(bool(claim.get("text")) and bool(claim.get("locator")) and "limits" in claim, "Claim needs text, locator and limits")
@@ -394,7 +419,13 @@ def render_paper(paper, data, base, alternate=None):
         scroll_exception = ' data-text-scroll-exception="true"' if slide.get("text_scroll_reason") else ""
         sections.append(f'<section class="slide"{scroll_exception} data-slide-heading="{text(heading)}" data-slide-aliases="{text(json.dumps(slide.get('aliases', [])))}" id="slide-{sid}" aria-label="{text(slide["title"])}"><header><span class="badge">{text(heading)}</span><span>{str(number).zfill(len(str(len(paper["slides"]))))} / {len(paper["slides"])}</span></header><h1>{text(slide["title"])}</h1><p class="lead">{text(slide.get("lead", ""))}</p><div class="slide-body">{body}{nav}</div><p class="takeaway">{text(slide.get("takeaway", ""))}</p><footer>{refs}</footer></section>')
     template = (ROOT / "assets/deck.html").read_text()
-    replacements = {"LANG": data["language"], "TITLE": text(paper["title"]), "SLIDES": "".join(sections), "TOC": "".join(toc), "CSS": presentation_css(), "JS": (ROOT / "assets/deck.js").read_text(), "SUMMARY": text(paper["summary"]), "HOME": "论文集合" if zh else "Collection", "CONTENTS": "目录" if zh else "Contents", "CLOSE": "关闭" if zh else "Close", "PREV": "上一页" if zh else "Previous", "NEXT": "下一页" if zh else "Next", "PLAY": "自动播放" if zh else "Autoplay", "SPEED": "每页时长" if zh else "Time per slide", "LANGUAGE": language_link(alternate, paper["id"])}
+    outline = paper.get("source_outline", {})
+    outline_items = []
+    for item in outline.get("items", []):
+        targets = " / ".join(f'<a href="#slide-{text(sid)}">{text(item["title"])}</a>' for sid in item["slide_ids"])
+        outline_items.append(f'<li data-source-id="{text(item["id"])}" data-coverage="{text(item["coverage"])}">{targets} {text(item.get("note", ""))}</li>')
+    outline_html = f'<aside class="source-outline"><p>{text(outline["label"])}</p><ul>{"".join(outline_items)}</ul></aside>' if outline_items else ""
+    replacements = {"LANG": data["language"], "TITLE": text(paper["title"]), "SLIDES": "".join(sections), "TOC": "".join(toc), "OUTLINE": outline_html, "CSS": presentation_css(), "JS": (ROOT / "assets/deck.js").read_text(), "SUMMARY": text(paper["summary"]), "HOME": text(data.get("collection_label", "阅读首页" if zh else "Reading home")), "CONTENTS": "目录" if zh else "Contents", "CLOSE": "关闭" if zh else "Close", "PREV": "上一页" if zh else "Previous", "NEXT": "下一页" if zh else "Next", "PLAY": "自动播放" if zh else "Autoplay", "SPEED": "每页时长" if zh else "Time per slide", "IMAGEVIEW": "原图查看" if zh else "Original image viewer", "IMAGESIZE": "显示" if zh else "View", "IMAGEFIT": "完整适配" if zh else "Fit entire image", "LANGUAGE": language_link(alternate, paper["id"])}
     replacements["JS"] = presentation_js() + "\n" + (ROOT / "assets/figure-layout.js").read_text() + "\n" + (ROOT / "assets/math-layout.js").read_text() + "\n" + replacements["JS"]
     # Single pass: inserted research text cannot turn into template directives.
     return re.sub(r"@@([A-Z]+)@@", lambda m: replacements[m[1]], template)
@@ -429,13 +460,18 @@ def render_index(data, alternate=None):
     css = presentation_css()
     scope = code_block(json.dumps(data["scope"], ensure_ascii=False, indent=2), "json", "阅读范围 · JSON" if zh else "Reading scope · JSON", zh)
     script = presentation_js()
-    return f'<!doctype html><html lang="{data["language"]}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{text(data["title"])}</title><style>{css}</style><body class="collection"><main>{language_link(alternate)}<p class="eyebrow">READ, THINK, PRESENTATION</p><h1>{text(data["title"])}</h1><p class="intro">{text(data["scope"]["question"])}</p><p>{len(data["papers"])} {"篇论文" if zh else "papers"} · {len(groups)} {"条阅读路线" if zh else "reading routes"}</p>{"".join(sections)}<section><h2>{"论文关系与证据" if zh else "Connections and evidence"}</h2>{"".join(relations)}</section><details><summary>{"阅读范围" if zh else "Reading scope"}</summary>{scope}</details>{render_attribution([data["language"]])}</main><script>{script}</script></body></html>'
+    item_label = ("篇论文" if zh else "papers") if data.get("content_kind", "papers") == "papers" else ("个研究主题" if zh else "study topics")
+    relation_label = ("论文关系与证据" if zh else "Connections and evidence") if data.get("content_kind", "papers") == "papers" else ("研究关联与证据" if zh else "Study connections and evidence")
+    return f'<!doctype html><html lang="{data["language"]}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{text(data["title"])}</title><style>{css}</style><body class="collection"><main>{language_link(alternate)}<p class="eyebrow">{text(collection_tagline(data))}</p><h1>{text(data["title"])}</h1><p class="intro">{text(data["scope"]["question"])}</p><p>{len(data["papers"])} {item_label} · {len(groups)} {"条阅读路线" if zh else "reading routes"}</p>{"".join(sections)}<section><h2>{relation_label}</h2>{"".join(relations)}</section><details><summary>{"阅读范围" if zh else "Reading scope"}</summary>{scope}</details>{render_attribution([data["language"]])}</main><script>{script}</script></body></html>'
 
-def render_entry(locales):
+def render_entry(locales, data=None):
     """Use exactly the generated languages, including the entry and credit."""
     available = [locale for locale in LOCALES if locale in locales]
     zh, en = "zh-CN" in available, "en-US" in available
     title = "论文精读 · Paper reading" if zh and en else "论文精读" if zh else "Paper reading"
+    if data and data.get("content_kind") == "study":
+        title = text(data["title"])
+    tagline = collection_tagline(data or {})
     intro = "选择阅读语言 / Choose your reading language" if zh and en else "选择阅读语言" if zh else "Choose your reading language"
     links = "".join(f'<a class="locale-card" href="{locale}/index.html" hreflang="{locale}" lang="{locale}"><strong>{LOCALES[locale]}</strong><span>{locale}</span></a>' for locale in available)
     css = (ROOT / "assets/style.css").read_text()
@@ -445,7 +481,7 @@ def render_entry(locales):
         redirect = ('<script>(()=>{try{const target=new URL(' + target + ',location.href);'
                     'target.search=location.search;target.hash=location.hash;'
                     'location.replace(target.href);}catch(_){/* Keep the visible locale link usable. */}})();</script>')
-    return f'<!doctype html><html lang="{available[0]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{css}</style></head><body class="collection"><main class="language-entry"><p class="eyebrow">READ, THINK, PRESENTATION</p><h1>{title}</h1><p class="intro">{intro}</p><nav class="locale-grid" aria-label="{intro}">{links}</nav>{render_attribution(available)}</main>{redirect}</body></html>'
+    return f'<!doctype html><html lang="{available[0]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{css}</style></head><body class="collection"><main class="language-entry"><p class="eyebrow">{text(tagline)}</p><h1>{title}</h1><p class="intro">{intro}</p><nav class="locale-grid" aria-label="{intro}">{links}</nav>{render_attribution(available)}</main>{redirect}</body></html>'
 
 def render_site(bundles):
     """Validate complete locale bundles first, then render the root and locale trees."""
@@ -472,7 +508,8 @@ def render_site(bundles):
                 require({s["id"] for s in other_paper["slides"]} == {s["id"] for s in paper["slides"]}, f"Translated slide anchors differ: {paper['id']}")
             rendered[f"{locale}/{paper['id']}.html"] = render_paper(paper, data, base, alternate)
         rendered[f"{locale}/index.html"] = render_index(data, alternate)
-    rendered["index.html"] = render_entry(paper_sets)
+    require(len({d.get("content_kind", "papers") for d, _ in bundles}) == 1, "Translated bundles must share content_kind")
+    rendered["index.html"] = render_entry(paper_sets, bundles[0][0])
     return rendered
 
 def main():

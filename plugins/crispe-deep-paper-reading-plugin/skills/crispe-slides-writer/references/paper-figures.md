@@ -21,6 +21,9 @@ Create/verify the output parent beforehand. `--mode page` captures a full page; 
 预先创建/核对输出父目录；page模式整页截图，覆盖需显式参数。输出PNG和来源sidecar，含哈希、页、bbox、方法、尺寸和来源字段。提取不等于目视通过，查看后更新复核状态。匹配失败如实标缺口，不换版本/错图冒充。
 
 ## Handoff and presentation / 交接与展示
+
+For HTML evidence captures, keep the full original at a recorded CSS viewport and a deliberate device scale (e.g. 2–3× when labels need detail); increasing viewport width alone may shrink text through responsive layout. Record CSS dimensions, pixel dimensions, source hash and capture state in a sidecar, then visually inspect. Never upscale a low-resolution screenshot and call it high-resolution. The viewer must initially fit the entire image to its actual inner viewport without overflow; 100% and 200% modes must allow scrolling to all four edges while keeping Close reachable. Preserve aspect ratio, original bytes and focus return. Verify geometry and edge reachability, not only `dialog.open`; inspect label readability separately because bounds checks cannot assess text detail.
+HTML 证据截图须记录固定 CSS 视口和有意识的设备倍率（标签细节可用 2–3 倍）；只增视口宽度可能触发响应式而让字变小。sidecar 记录 CSS/像素尺寸、来源哈希及截图状态并目视检查；不得把低清截图插值放大称高清。查看器初始按实际内部视口完整适配且不溢出；100%/200% 可滚到四边，关闭始终可达。保留比例、原字节和焦点恢复；测试真实几何和边界可达，不仅 `dialog.open`，标签可读性另做目视检查。
 Use the existing slide.figure contract: relative src, localized alt/caption, exact version source_url and page/section/figure locator. Keep provenance sidecar beside the asset. Do not inline arbitrary HTML or remote image dependencies. The builder embeds image bytes offline; image+cards use a figure-left/explanation-right layout. Limit notes to a few short teaching points; move unrelated material to a linked continuation/appendix instead of shrinking the figure. Preserve stable existing slide ids.
 沿用slide.figure字段：相对资源、随页面语言的替代文字/图注、同版本来源和页/节/图定位；来源sidecar随图。不要原始HTML或远程图片依赖。构建器离线内嵌字节，图与卡片使用左图右解释；讲解保留少量重点，其他内容放互链续页/附录，不缩图塞文字，保留现有页id。
 

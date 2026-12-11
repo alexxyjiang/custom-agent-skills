@@ -47,6 +47,12 @@ The webpage area outside the slide frame is always Ivory #fffff0, including lett
 桌面及手机等比缩放后，slides外框外的网页区域（含上下/左右留白）统一Ivory #fffff0。与slide画布#f8f8ff、浅色语义卡片、蓝色导航及图表/放大白底#ffffff区分。Prism使用未改动默认主题，KaTeX默认色不变；原图不染色，必要时恢复PDF软蒙版或白底裁图保证标签坐标可读。自有十六进制全部小写。
 
 ## Contents introduction / 目录导语
+
+For application-oriented non-paper studies, `READ・THINK・APPLY` is a recommended three-group strapline: reading → critical reasoning → practical action. A topic-specific two-group title can instead describe the subject, e.g. `DESIGN PRINCIPLES・INVENTORY DISCOVERY`. Choose the one that best describes the site; this is not a replacement for the fixed paper strapline or a reason to mix multiple site identities across entry pages.
+面向落地的非论文研究推荐三组副标题 `READ・THINK・APPLY`：阅读 → 批判思考 → 实践应用；也可用更具体的双组主题，如 `DESIGN PRINCIPLES・INVENTORY DISCOVERY`。按站点定位选择，不替代论文固定副标题，也不因此在不同入口混用站点身份。
+
+The collection strapline uses U+30FB `・`: papers keep `READ・THINK・PRESENTATION`; non-paper studies choose 2–3 accurate thematic phrase groups, e.g. `DESIGN PRINCIPLES・INVENTORY DISCOVERY`. Derive the entry, locale index and custom article strapline from `content_kind`/`tagline_terms`, not competing hard-coded mottos. This rule targets thematic straplines, not multiplication signs in formulas, dimensions, source quotations or unrelated UI punctuation. Keep phrases legible and allow natural wrapping between groups on narrow screens.
+集合副标题使用 U+30FB `・`：论文保留 `READ・THINK・PRESENTATION`；非论文研究根据主题拟定 2–3 组准确短语，如 `DESIGN PRINCIPLES・INVENTORY DISCOVERY`。入口、语言首页及自定义文章副标题统一来自 `content_kind`/`tagline_terms`，不硬编码冲突口号。规则仅针对主题副标题，不替换公式乘号、尺寸、原文引用或无关界面标点；保持可读，窄屏可在词组间自然换行。
 Reuse paper.summary from the collection card as the table-of-contents introduction, following the page language. Do not expose raw read_coverage states or an empty “Unread:” label as reader-facing introductory copy. Retain the actual coverage record in the project/report and any substantive limitations in the relevant evidence slides.
 目录导语复用集合卡片的paper.summary并跟随页面语言；不把原始read_coverage状态或空未覆盖标签作为读者导语。真实覆盖记录保留在项目/报告，实质局限放相应证据页。
 

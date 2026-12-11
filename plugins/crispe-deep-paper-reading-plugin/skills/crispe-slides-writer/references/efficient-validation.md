@@ -29,6 +29,9 @@ uv run --offline --with playwright python <skill-dir>/scripts/verify_site.py sit
 ```
 
 ## Fingerprints and reports / 指纹与报告
+
+Deck discovery must select generated deck markup, not every sibling `.html`: collections may include a non-Reveal continuous-reading article. Shared viewer changes require every actual deck at desktop/phone, including complete fit, original-pixel modes, edge reachability, Close/Escape/focus and autoplay pause/resume. Numbered material also needs a source-outline audit and visible mapping checks; context-sensitive home labels need destination checks. These are separate from prose bounds and from production performance/research validation.
+演示发现须按生成器标记筛选，不能把同目录所有 `.html` 当演示：集合可包含非 Reveal 连续阅读文章。共享查看器变更覆盖所有真实演示桌面/手机，检查完整适配、原像素模式、四边可达、关闭/Escape/焦点及播放暂停恢复。编号材料另审源序列与可见映射，首页名称核对语境与目标；不与正文边界、生产性能或研究结论验证混为一谈。
 Cache only passed results keyed by exact site bytes, checker/runtime assets, browser/Playwright/platform/font inventory, level, selected slides and viewports. Default expiry is 24 hours; --fresh bypasses reuse. Hash site bytes once before and once after the batch, not around every DOM assertion. Changes during checks prevent cache publication. Reports list actual executed/reused deck coverage and elapsed seconds; output only a short summary/failures, retain detailed bounds in the report. No screenshot or human visual approval is inferred. Cache is a local optimization, not signed proof: do not accept untrusted cache files as certification.
 缓存仅存通过结果，键含站点字节、检查器/运行资源、浏览器/Playwright/平台/字体清单、档位/选页/视口；默认24小时过期，fresh不复用。整批前后各哈希一次，不每次DOM断言重读站点；中途变动不发布缓存。报告标真实执行/复用覆盖及秒数，终端仅摘要/失败，详细边界存报告。不推断截图或人工视觉通过；本地缓存不是签名证明，不把不可信缓存作认证。
 

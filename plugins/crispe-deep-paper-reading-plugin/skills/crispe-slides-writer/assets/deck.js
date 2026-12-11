@@ -181,7 +181,28 @@ window.paperSlidesPreparePrint = () => {
   window.fitPaperMath?.();window.fitPaperFigures?.();
   window.paperSlidesPrintReady=true;
 };
-document.querySelectorAll(".zoom").forEach(button => button.addEventListener("click", () => { const source = button.querySelector("img"), target = viewer.querySelector("img"); target.src = source.src; target.alt = source.alt; viewer.showModal(); schedule(); }));
+const imageScale = viewer.querySelector("#image-scale"), imageViewport = viewer.querySelector(".image-viewport");
+const enlargedImage = viewer.querySelector("img"), imageDimensions = viewer.querySelector("#image-dimensions");
+let imageTrigger = null;
+function setImageScale() {
+  const mode = imageScale.value;
+  viewer.dataset.imageMode = mode;
+  const scale = mode === "fit" ? Math.min(1, imageViewport.clientWidth / enlargedImage.naturalWidth, imageViewport.clientHeight / enlargedImage.naturalHeight) : Number(mode);
+  enlargedImage.style.width = `${enlargedImage.naturalWidth * scale}px`;
+  enlargedImage.style.height = `${enlargedImage.naturalHeight * scale}px`;
+  imageViewport.scrollTop = imageViewport.scrollLeft = 0;
+  imageDimensions.textContent = `${enlargedImage.naturalWidth} × ${enlargedImage.naturalHeight} px`;
+}
+imageScale.addEventListener("change", setImageScale);
+enlargedImage.addEventListener("load", setImageScale);
+addEventListener("resize", () => { if (viewer.open) setImageScale(); });
+viewer.addEventListener("close", () => { imageTrigger?.focus(); imageTrigger = null; });
+document.querySelectorAll(".zoom").forEach(button => button.addEventListener("click", () => {
+  const source = button.querySelector("img");
+  imageTrigger = button; imageScale.value = "fit";
+  enlargedImage.src = source.currentSrc || source.src; enlargedImage.alt = source.alt;
+  viewer.showModal(); setImageScale(); schedule();
+}));
 addEventListener("keydown", e => {
   if (toc.open || viewer.open || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT|PRE|CODE/.test(e.target.tagName) || e.target.isContentEditable) return;
   if (e.key === "Home" || e.key === "End") { e.preventDefault(); show(e.key === "Home" ? 0 : slides.length - 1); }

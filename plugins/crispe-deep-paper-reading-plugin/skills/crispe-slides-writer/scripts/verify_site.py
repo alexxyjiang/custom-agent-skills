@@ -51,8 +51,11 @@ def main():
     if args.slide and args.level!="content":parser.error("--slide is only for content checks")
     before=snapshot(site)
     documents={name:(site/name).read_text() for name in before if name.endswith(".html")}
-    decks=args.deck or sorted(name for name in before if name.endswith(".html") and name!="index.html" and "/" not in name)
-    if args.level=="full":decks=sorted(name for name in before if name.endswith(".html") and name!="index.html" and "/" not in name)
+    # Collections can also contain linear articles; only inspect actual generated decks.
+    # 集合可含连续阅读文章；不要把普通文章误当需要 Reveal 就绪的演示。
+    generated=sorted(name for name,doc in documents.items() if "/" not in name and 'id="deck-stage"' in doc and 'class="slide"' in doc)
+    decks=args.deck or generated
+    if args.level=="full":decks=generated
     if not decks:parser.error("no decks")
     for name in decks:
         if name not in before or Path(name).name!=name or not name.endswith(".html"):parser.error("deck must be an existing sibling HTML filename")
@@ -73,10 +76,11 @@ def main():
     level=args.level
     runtime={name:signature(documents[name]) for name in before if name.endswith(".html") and name!="index.html" and "/" not in name}
     if level=="content" and (previous.get("tools")!=tools or previous.get("environment")!=env_hash or any(previous.get("runtime",{}).get(name)!=value for name,value in runtime.items())):
-        level="layout";decks=sorted(name for name in before if name.endswith(".html") and name!="index.html" and "/" not in name)
+        level="layout";decks=generated
     views=[(1600,900),(390,844)] if level!="full" else [(3840,2160),(2560,1440),(1600,900),(390,844)]
     from playwright.sync_api import sync_playwright
     bounds=load_module("bounds",SKILL/"evals/browser_check.py").BOUNDS
+    check_image_view=load_module("image_view",SKILL/"evals/image_view_check.py").check_image_view
     entries=dict(previous.get("entries",{}));results=[];started=time.perf_counter()
     with sync_playwright() as pw:
         browser=None
@@ -112,7 +116,7 @@ def main():
                         for detail in page.locator("section.slide.active details").all():
                             detail.locator("summary").click();check("details-open");detail.locator("summary").click()
                         for zoom in page.locator("section.slide.active .zoom").all():
-                            zoom.click();assert page.locator("#image-view").evaluate("e=>e.open");page.keyboard.press("Escape")
+                            check_image_view(page, zoom);states+=1
                         for link in page.locator("section.slide.active a[href]").all():
                             from urllib.parse import urlsplit
                             target=urlsplit(link.get_attribute("href"))
@@ -122,7 +126,14 @@ def main():
                                 if target.fragment and ('id="'+target.fragment+'"') not in documents.get(str(destination.relative_to(site)),""):raise ValueError("Missing canonical link anchor")
                         if page.locator("section.slide.active .figure-layout[data-layout-status=overflow],section.slide.active[data-math-layout-status=overflow]").count():raise ValueError("Layout no-fit status")
                     if level!="content":
-                        page.locator("#contents").click();assert page.locator("#toc").evaluate("e=>e.open");page.keyboard.press("Escape")
+                        home=page.locator('#bottom-bar a[href="index.html"]')
+                        assert home.inner_text().strip() and home.inner_text().strip()!="论文集合", "Use context-appropriate home navigation"
+                        page.locator("#contents").click();assert page.locator("#toc").evaluate("e=>e.open")
+                        for item in page.locator("#toc .source-outline li").all():
+                            assert item.get_attribute("data-source-id") and item.locator("a").count(), "Source outline item lacks target"
+                            for link in item.locator("a").all():
+                                assert link.get_attribute("href")[1:] in all_ids, "Broken source outline target"
+                        page.keyboard.press("Escape")
                         page.keyboard.press("Home")
                         if len(all_ids)>1:
                             page.locator("#next").click();assert page.locator("section.slide.active").get_attribute("id")==all_ids[1]

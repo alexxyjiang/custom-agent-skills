@@ -11,10 +11,10 @@ description: >-
   full texts. 窄范围事实查询不触发 / Exclude narrow factual lookups.
   Opt-in worked examples and teaching code/functions; structured orchestrator handoff.
   按需提供具体示例、教学代码/函数与面向编排器的结构化交接。
-version: 2.1.1
+version: 2.1.2
 argument-hint: "[PDF路径/pdf-path|arxiv-id|arxiv-url] (可选/optional) -- 指定论文；省略时询问或解析下一篇 / identify paper or resolve next paper"
 metadata:
-  version: "2.1.1"
+  version: "2.1.2"
 compatibility: "Claude Code and OpenCode; PDF reading and local file access; HTTP retrieval for requested papers; optional reviewed local research companions. / 需要PDF阅读及本地文件能力，可获取用户指定论文，按需使用已审本地研究技能。"
 ---
 
