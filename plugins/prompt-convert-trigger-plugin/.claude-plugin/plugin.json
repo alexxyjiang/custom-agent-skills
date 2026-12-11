@@ -4,7 +4,7 @@
     "email": "alexxyjiang@gmail.com"
   },
   "name": "prompt-convert-trigger-plugin",
-  "description": "Proactively detect requests that could benefit from COSTAR, CRISPE or RTF structuring because of complexity, ambiguity, multiple steps or concerns. Signals include multiple goals, uncertainty and vague verbs such as improve or optimize. Recommend one framework and ask permission before handing off to its coach; do not wait for an explicit coaching request. 主动识别因复杂、模糊、多步骤或多关注点而适合 COSTAR、CRISPE 或 RTF 结构化的请求，包括多目标、不确定表达及改进、优化等模糊动词。推荐一个框架，征得同意后交给对应教练技能，无需等待用户明确请求提示词指导。",
+  "description": "Coordinate complex or ambiguous requests through understanding confirmation, execution-path optimization toward one-tenth time, COSTAR/CRISPE/RTF prompt authoring, final prompt confirmation, execution and necessary verification. Coaches author prompts only; explicit bypasses and prompt-only requests are respected. 为复杂或模糊请求协调理解确认、以十分之一时间为目标的执行路径优化、COSTAR/CRISPE/RTF 提示词写作、最终提示词确认、执行与必要验证；教练只写提示词，尊重明确绕过及仅写提示词的请求。",
   "keywords": [
     "prompt-engineering",
     "task-complexity",
@@ -17,5 +17,5 @@
     "structured-prompting",
     "task-detection"
   ],
-  "version": "1.4.0"
+  "version": "1.5.0"
 }

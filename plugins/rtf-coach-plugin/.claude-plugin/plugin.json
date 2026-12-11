@@ -4,7 +4,7 @@
     "email": "alexxyjiang@gmail.com"
   },
   "name": "rtf-coach-plugin",
-  "description": "Use when asked to convert to RTF, rewrite, improve or structure a prompt, or apply the RTF framework. Turn a plain description into a structured prompt using Role, Task and Format. 当用户要求转成 RTF、改写、优化或结构化提示词，或应用 RTF 框架时使用；按角色、任务和格式三要素，将普通描述整理为结构化提示词。",
+  "description": "Author and refine concise RTF prompts using Role, Task and Format. Preserve constraints and acceptance criteria; prompt-convert-trigger owns understanding confirmation, execution optimization, final consent and verification. 专注编写和改进简洁的 RTF 三要素提示词，保留约束和验收；理解确认、执行优化、最终授权与验证由 prompt-convert-trigger 负责。",
   "keywords": [
     "rtf",
     "prompt-engineering",
@@ -15,5 +15,5 @@
     "task",
     "format"
   ],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }
