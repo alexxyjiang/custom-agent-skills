@@ -17,7 +17,7 @@ The extraction reviewed the repository `skills/` symlink entries and the local a
 | Same planner `RENDERING.md` and `scripts/RENDER-PLAN.mjs` | Rendering contract 23–36; script initialization 67–84 and geometry 105–118 / 渲染契约、初始化、几何 | Rendering guidance; script's node-only geometry is not edge/visual validation / 渲染参考；脚本仅节点几何不等于连线/视觉检查 |
 | Installed `github-deep-research/SKILL.md` and `assets/report_template.md` | Mermaid examples 92–122, output 144; report architecture 74–83 / 图示例及架构模板 | Useful flow/Gantt/pie selection; replace abbreviated unquoted flow labels in future authored output / 按需图型，新图统一带引号标签 |
 | Installed `markdown_to_google_doc/SKILL.md` | Conversion 35–55 and V3 at 106 / 转换及 V3 | Carrier awareness; Lucidchart creation/publishing stays caller-owned / 载体意识；Lucidchart/发布留调用方 |
-| Installed `crispe-slides-writer/references/paper-figures.md` | Selection/extraction 4–9; main-point gate 46–48 / 原图选择、提取、主线门槛 | Boundary: Mermaid teaching diagrams do not replace required original evidence / Mermaid 教学图不替代必需原图 |
+| Installed `crispe-reading-site-writer/references/paper-figures.md` | Selection/extraction 4–9; main-point gate 46–48 / 原图选择、提取、主线门槛 | Boundary: Mermaid teaching diagrams do not replace required original evidence / Mermaid 教学图不替代必需原图 |
 | Installed `doc-writer/SKILL.md`; `scientific-critical-thinking/SKILL.md` | More-than-three moving parts at 305; explicit-request-only figures at 57 / 作图时机不同 | Diagram necessity stays caller-owned / 作图时机留调用方 |
 | User confirmation in this task / 本次用户确认 | Shared reuse; CRISPE; crispe- prefix; name; repository-only plugin; optional blue/white tables; discuss new colors first / 共享、结构、命名、仓库位置及扩表约束 | SKILL structure, plugin layout and colors / 技能结构、plugin 及色表 |
 

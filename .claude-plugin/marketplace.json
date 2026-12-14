@@ -26,9 +26,9 @@
       "description": "Use when asked to commit changes, save work to Git, check in code or create a commit; exclude questions about commit history. Group the working tree into logically ordered, size-capped commits (code -> test -> doc), using one stable \"[feature]: summary\" format per branch. Verify the build before code commits when a build is detected, and keep a safety backup for lossless rollback after a mid-sequence failure. 当用户要求提交改动、将工作保存到 Git、检入代码或创建 commit 时使用，不用于提交历史查询。将工作区改动按逻辑和大小限制拆分为代码 → 测试 → 文档的有序提交，同一分支保持稳定的 \"[feature]: summary\" 格式。检测到构建流程时，在提交代码前验证构建，并保留安全备份，以便提交序列中途失败时无损回滚。"
     },
     {
-      "name": "crispe-deep-paper-reading-plugin",
-      "source": "./plugins/crispe-deep-paper-reading-plugin",
-      "description": "Bilingual paper-reading suite: bounded research, evidence-linked analysis, slide authoring driven by the external html-slides skill with reveal.js, Prism code highlighting and KaTeX formulas, and validated PDF export. 中英双语论文精读套件：有界研究、证据关联分析、由外部 html-slides 技能驱动的 reveal.js 幻灯片编写、Prism 代码高亮、KaTeX 公式及经验证的 PDF 导出。"
+      "name": "crispe-deep-reading-plugin",
+      "source": "./plugins/crispe-deep-reading-plugin",
+      "description": "Bilingual reading suite: pre-C0 router, one general complex-task orchestrator, paper/document analysts, evidence linker, perspective reviewer, optional site writer and PDF exporter. Preserve C0–C3/v1 handoffs; reports are the default output. 中英阅读套件：分流、复杂任务统一编排、论文/文档分析、证据关联、说理评论及按需站点/PDF；保留 C0–C3/v1 递交，默认报告。"
     },
     {
       "name": "crispe-mermaid-author-plugin",

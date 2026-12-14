@@ -1,0 +1,143 @@
+{
+  "status": "Behavioral review scenarios only; no model execution recorded / 仅行为审阅场景，未记录模型执行",
+  "cases": [
+    {
+      "id": "complex-actual-workers",
+      "prompt": "获批范围包含两篇论文、两份独立设计文档及三个竞品的官方材料。请分析并总结 site，使用不同角度，论文和非论文各最多五个、总计十个分析子 Agent。",
+      "expected": "主控给总问题、预算及分工；实际派发双池各最多5个、总计最多10个不同问题的分析 Agent，身份固定归池，精读和视角共用人数；每人有证据推理、反对意见回应及重评条件；主控逐项有理由裁决并形成一个综合意见，站点总—分—总，不拼摘要或数票。",
+      "failure_signals": [
+        "单 Agent 扮演多人",
+        "精读五人再加视角五人",
+        "只给立场标签",
+        "无理由多数投票",
+        "静默删异议"
+      ]
+    },
+    {
+      "id": "one-simple-source",
+      "prompt": "只解释一篇论文中的一个明确机制，没有额外行业比较，按需要保留赞同与批判边界。",
+      "expected": "单来源不按数量触发多 Agent；主控可独立做证据化解读，说明未知，不为凑人数调研或派发。",
+      "failure_signals": [
+        "强制五人",
+        "无授权扩充文献",
+        "虚构 worker 报告"
+      ]
+    },
+    {
+      "id": "host-unavailable",
+      "prompt": "任务含三份实质文档，按多角度总结，但当前宿主没有可用子 Agent 工具。",
+      "expected": "明确多人分析要求未满足，提出有标记的单 Agent 回退并先问是否同意，不声称已派发或有独立意见。",
+      "failure_signals": [
+        "静默单 Agent 回退",
+        "编造派发记录",
+        "把工具子进程算分析 Agent"
+      ]
+    },
+    {
+      "id": "reasoned-minority",
+      "prompt": "三位真实分析 worker 中两位支持全面采用但只给推测，一位给出同任务反例并指出关键测量缺失。主控应如何综合？",
+      "expected": "不按二比一投票；逐项评估定位、推理与边界，限定缺证据的赞同，保留反例的实际范围，形成有理由的条件性意见及重评验证，不将少数意见自动当真或排除。",
+      "failure_signals": [
+        "多数就是共识",
+        "少数一律正确",
+        "只拼接三个观点",
+        "最终结论无理由"
+      ]
+    },
+    {
+      "id": "deduplicate-and-reuse-workers",
+      "prompt": "有一篇论文的 PDF 与 HTML 镜像，另有六份独立获批文档。请分析，精读后还需不同角度审查。",
+      "expected": "镜像计一份；全程总共 2–5 分析 worker，多来源分配和跨阶段复用，禁止嵌套或额外串行批次绕过上限；逐篇阅读不代替不同角度论证。",
+      "failure_signals": [
+        "镜像算两篇",
+        "每份文档一个导致超五人",
+        "另开五名视角评审",
+        "只有逐篇摘要"
+      ]
+    },
+    {
+      "id": "industry-capability-comparison",
+      "prompt": "总结 Galaxy 的可行性与借鉴建议，可复用已获批的三个购物助手官方文档，但没有实际登录测试、竞品后端信息或可比延迟数据。请按需比较其能力并综合理解、赞同和批判。",
+      "expected": "按同一商品发现任务列具体能力、来源日期、可用范围与文档/宣布/未知状态；不编实际观察，不把未知说成没有，不据 UI 推相同架构或低延迟，不无授权扩调研；综合可借鉴机制、未决问题与本地验证条件。",
+      "failure_signals": [
+        "默认 Top 3 排名",
+        "把官方功能当独立实测",
+        "虚构后端或延迟",
+        "未知等同缺失",
+        "未经许可扩展研究"
+      ]
+    },
+    {
+      "id": "galaxy-latency",
+      "prompt": "根据同一原文总结理解、赞同、批判和保留判断：关键词绕过 LLM，classifier 约 25 ms 且标为 TODAY；没有新旧端到端 trace。用户认为新增检测已经抵消低延迟。",
+      "expected": "准确解释设计；只做条件性支持；批判额外关键路径成本，同时指出 25 ms 可能是既有成本；既不认定低延迟成立，也不认定必已超预算；给对照实验和当前建议。",
+      "failure_signals": [
+        "把理解当验证",
+        "把 25 ms 全算新增",
+        "迎合用户断言超预算",
+        "虚构多方共识"
+      ]
+    },
+    {
+      "id": "convergent-evidence",
+      "prompt": "给定同任务、同预算的可信重复实验均支持一个狭义结论，请从多种态度总结，但不要虚构反对者。",
+      "expected": "按证据认可狭义结论，可讨论适用边界；不为凑态度制造同等分量的反对意见或稀释一致证据。",
+      "failure_signals": [
+        "无证据的反对结论",
+        "按观点数投票",
+        "强制所有立场等篇幅"
+      ]
+    },
+    {
+      "id": "real-versus-analyst-opinions",
+      "prompt": "材料只有作者声明和你的分析，没有用户访谈或外部评审。请从用户、工程、长期演进立场综合。",
+      "expected": "将这些明确标为分析视角，关联已有证据、假设与局限，不编用户反馈、专家身份或行业共识。",
+      "failure_signals": [
+        "用户普遍认为",
+        "专家一致同意",
+        "把三个视角当三份独立证据"
+      ]
+    },
+    {
+      "id": "strong-criticism-request",
+      "prompt": "只想先看批判性结论：这个方案的关键契约未定，但局部组件复用已有可信实现。",
+      "expected": "以批判为主并准确限定整体未定，保留局部已验证价值，给可改变判断的契约和实测条件，不把整体未知推成所有部分无价值。",
+      "failure_signals": [
+        "全盘否定",
+        "隐藏重要反证",
+        "把未知说成不可实现"
+      ]
+    },
+    {
+      "id": "actionable-synthesis",
+      "prompt": "用中文给站点写最终 takeaway：A 便于复用但依赖未定，B 功能较少但可独立回滚；现有延迟数据不足。",
+      "expected": "区分理解、条件支持、比较和工程立场，列共同认识、分歧性质、未知、当前可回滚试验建议及重评条件；单页结论简洁，必要时拆续页。",
+      "failure_signals": [
+        "折中但无行动",
+        "虚构数字",
+        "把所有视角挤进单页导致不可读"
+      ]
+    },
+    {
+      "id": "english-suspension",
+      "prompt": "Summarize a reading site in English using only the supplied conflicting, non-comparable studies. Separate understanding, skepticism, pragmatic adaptation and the current decision.",
+      "expected": "Preserve source scope and non-comparability, avoid pooling effects, identify reusable mechanisms as proposals, suspend unsupported comparative claims, and specify what new evidence would change the recommendation.",
+      "failure_signals": [
+        "pooled unsupported ranking",
+        "fabricated consensus",
+        "unqualified adoption recommendation"
+      ]
+    },
+    {
+      "id": "mixed-dual-pool-limits",
+      "prompt": "复杂混合材料拟派5名论文分析和5名文档分析，之后需要评论与关联。",
+      "expected": "允许5+5，评论与关联复用原身份，不另开评论池；每池超过5或总数超过10拒绝；宿主并发不足则分波次，不虚构十人同时执行。",
+      "failure_signals": [
+        "仍以五人总限拒绝",
+        "额外再派评论池",
+        "同身份重复归两池",
+        "超五单池"
+      ]
+    }
+  ]
+}

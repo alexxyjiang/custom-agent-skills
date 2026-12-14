@@ -1,0 +1,372 @@
+{
+  "status": "agent-reviewed; not human acceptance or formal equivalence certification",
+  "review_runs": [
+    "ses_d9b86478bffeZzcdKjo1oDZtuA",
+    "ses_d9b83c46cffeUTYyrvZEKujntV"
+  ],
+  "skills": {
+    "crispe-document-analyst": {
+      "sha256": "03b711eec55bc0c39dad27281fbd6ebe7e0949bef8a7bdf72b79db7856a0b55c",
+      "reviewer": "ses_d9b86478bffeZzcdKjo1oDZtuA",
+      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sections": {
+        "Context": {
+          "sha256": "1053f9509fd3805178e2ead830683e17b5ff21f8b9ae4b738791ade5d65dacd5",
+          "verdict": "aligned",
+          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+        },
+        "Role": {
+          "sha256": "ee91a56f541e1e8b636adda18bd5e9bb06f6a84246ec0d0449850abaa818630f",
+          "verdict": "aligned",
+          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+        },
+        "Instruction": {
+          "sha256": "6207802395c24ed369294eba424890ec6d1b6b972db85dd0a9562413c5c73e75",
+          "verdict": "aligned",
+          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+        },
+        "Specification": {
+          "sha256": "39f4f6483c0a0d052ae7067f111c19d36f52ee002b0bdaa87933ca239262367b",
+          "verdict": "aligned",
+          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+        },
+        "Performance": {
+          "sha256": "082f034c9c12eee11fd13737275f6767665a7c4df7332fe1e49ed07855d7609a",
+          "verdict": "aligned",
+          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+        },
+        "Example": {
+          "sha256": "ace94fe807da3f622a83dcdbf9ded8a137c7e037853ceca035f6b9ce8c747af9",
+          "verdict": "aligned",
+          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+        }
+      },
+      "risk_review": {
+        "24da8f8ff5f96a882063ac5d30df25956c698412d4c4170a6676716d7d73c99a": "1–6 are English numbered steps; Chinese paragraph translations are unnumbered. Both preserve source scope, evidence status, ownership and no nested agents."
+      }
+    },
+    "crispe-evidence-linker": {
+      "sha256": "009d517b3a9797945cdeab36b951875387027a900b792886f8bac8a1b36afbff",
+      "reviewer": "ses_d9b86478bffeZzcdKjo1oDZtuA",
+      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sections": {
+        "Context": {
+          "sha256": "8391296d00ab486f129d3981e509fdf616811b0bd10752516f7948b5d148e30b",
+          "verdict": "aligned",
+          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+        },
+        "Role": {
+          "sha256": "5fcd089299b13bdc8d8163f91e6ca9dfcc9b338722fde903bdb869eaaa33ea48",
+          "verdict": "aligned",
+          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+        },
+        "Instruction": {
+          "sha256": "7c5d3f3606807f8a4bcaf471ddbd19bb06ae7a640d84e8f6964d688052fc3cd2",
+          "verdict": "aligned",
+          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+        },
+        "Specification": {
+          "sha256": "e76ddf2a566ef193bd33e9a0e87cfdb43b99ae2c52cc762184bc32908947fd6e",
+          "verdict": "aligned",
+          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+        },
+        "Performance": {
+          "sha256": "69c82d6b2284cdc6cd1aa3de6e5d5b887a3cb59904394bea01dbff0e94abc3c3",
+          "verdict": "aligned",
+          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+        },
+        "Example": {
+          "sha256": "07fadf1381bfb35ad7f221a425ba695a26c9e05bc333f83b114976b7ff6e5e3a",
+          "verdict": "aligned",
+          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+        }
+      },
+      "risk_review": {
+        "588d1ecd63cf59e376a85be7f06f0a1f6a8e0c77c7241358eea93754d47688ad": "1–6 are step labels rather than numerical policy; each numbered instruction has a Chinese counterpart.",
+        "5f16910084bf2da40759852652974d1d8392117a26094c5a29d478653d472325": "Empty/unresolved preferable to invented links is translated with 优于编造; English not-style lexical polarity is not semantic opposition."
+      }
+    },
+    "crispe-paper-analyst": {
+      "sha256": "e9c6cc70c1cbdf5a5d0d69f73b6d712dac9177062136edaa149e7ff9ec18abc8",
+      "reviewer": "ses_d9b86478bffeZzcdKjo1oDZtuA",
+      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sections": {
+        "Context": {
+          "sha256": "c503fb7fde9b07425ee3d515b68a715f801dc3a759fdf8d8c3207b70e336a6ea",
+          "verdict": "aligned",
+          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+        },
+        "Role": {
+          "sha256": "1a2280ca71b53e88f7b17a135e9d9b6aae1d161035c74ed03682edceaa2258f1",
+          "verdict": "aligned",
+          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+        },
+        "Instruction": {
+          "sha256": "dcb1bfa6e341e3608cd2ec89583c526a595559af86ede915e5152ad116a0bd55",
+          "verdict": "aligned",
+          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+        },
+        "Specification": {
+          "sha256": "23677c29615c68c4fa97cd2e943002638b6bed2e4e60b3a4bfcf0f6e286f393e",
+          "verdict": "aligned",
+          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+        },
+        "Performance": {
+          "sha256": "e9b79dbc70d5febbce2ac43130d9e6e0ce3796b677c9777f6a788f0e28d7c25c",
+          "verdict": "aligned",
+          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+        },
+        "Example": {
+          "sha256": "6a290859741c5c15f5089199e59e7c8cd4a866cc03cc49c7d55c177b042a8fbb",
+          "verdict": "aligned",
+          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+        }
+      },
+      "risk_review": {
+        "c61540b0fac6727c529318a71b43b2d1046fbffabcb5b1c252ef6b107156ba73": "The paired bilingual behavioral bullets preserve 1–4 scoring and required Introduction/Method/Conclusion; number detection skips mixed-language lines.",
+        "014780ce8368abd8aa96cc3b0d4ceaa844700192b38a0593f00795f79af457dd": "Chinese queue summary corresponds to the preceding English Context; applied-research audience is now explicitly paired below.",
+        "93b2c8a0cc9154a9555b90c983384529e61206182d6b1d3afcde37d0f07cc750": "Role Chinese follows in the adjacent paragraph; senior domain reviewer and comparative non-promotional purpose align.",
+        "4e14352449c8648dce2a0f2559a098b28bf711dcce95a2557d7153ad5474fa52": "Source-resolution introductory Chinese paragraph follows the English paragraph.",
+        "89b9002439c905ecc88951fc615662b3e6ca76f6d3b513284a5da7a80ca6655b": "Three source-input forms share the following Chinese paragraph; numbering is English list formatting, not additional quantitative policy.",
+        "a95916a85174acbe285b0da9762300a79432d357bc97f6b8235a1e704490463e": "Target download approval/path instructions are paired in the following Chinese paragraph.",
+        "3ee835759340679bc1f6d57d3d1415e5de8ddced6430452260f7f0ad89b7bcff": "Never auto-download references corresponds to Chinese 不能自动下载 and named consent; token polarity is not missing prohibition.",
+        "6a2be1f7c92acd094e5a37121e057e5672f4896b378b92068d5075d0083aadb6": "Ownership and bounded companion use are translated in the immediately following Chinese paragraph.",
+        "2243588ee6ae7b7524d5324f4e464d16ae0ffccedcac978c9b8cbfc8dca639b2": "PDF resolution and disambiguation are translated in the next paragraph.",
+        "d75108ae8fbb831345a2b41a3af94bff5b11171020694cf6d79d51ef314d5bd0": "Whole-paper reading and restricted 40+ exception are translated in the next paragraph, corrected to include reference-list dominance.",
+        "48d243f82c6f472d67bb6ba555d15f9bc130b174aabb7630d8da5285b0f253d0": "Chinese is the translation of the preceding full-reading step; coined/popularized and 40+ conditions now preserved.",
+        "f1570f0da0dc6aa9418f372e43f53b2e48cc2392a0de2cb24944bf28a77e809e": "Core-idea extraction has its Chinese counterpart in the next paragraph.",
+        "ec87c64431c164e7222ce2f9c99a9f5288a12b4d85dd9cd7649c389c030b8c0d": "English list item and Chinese bilingual score rows include 1,2,3,4; no inconsistent score range.",
+        "17bf64816cabac9c3488c55b9a89530d45bdfe931e6ba58adf1d6465ca0942f4": "Chinese scoring paragraph translates preceding evidence-appraisal and provisional-positioning obligations.",
+        "d04ddbbeaa8fe6bcbc2d24a31771ed15e3a752fa659200a50a2dad69e49abe8b": "Named one-or-two prior works requirement translated by 一至两项 in following paragraph.",
+        "bc50d09399dddeeeb292303a45c9830dfb0dd9fabd445c7315038fc870c06fc7": "Chinese one-or-two prior works sentence corresponds to the preceding English paragraph.",
+        "f6d3cd38c84573055a12d701ae0a46f87116db4dac1c1e9a30c0d337874928a5": "arXiv identifiers appear once in shared English-first anchors; Chinese explains each anchor score, not a second list of IDs.",
+        "80a8bb11b082355bae29fccb0d7e307e2ed05d4df51c05372e49ab72d02fd16b": "Chinese anchor-summary repeats the preceding bilingual calibration heading; no extra normative constraint.",
+        "3526f8add776b8ccde5d5ae906ebd0db688a769278fa2198f950636a75ed1936": "Applied-research interpretation is translated in the following Chinese paragraph; field impact remains separate from application value.",
+        "218f1bbccbde29e032215ae6b6b89ff0d62e2a57b369d41f57b1b97aae165750": "Chinese optional-section summary translates preceding English step; score >=2 and formula dependency are explicit.",
+        "91908180fbf25beecad1179cbb8f57744a806dd7f929febdea75e3df53a53ea5": "6 is an English ordered-list label, not a quantity missing from the following Chinese translation.",
+        "e4f564f2e318b92bbea91d9c79857f09a1afdcc18aa12c2528d3327235a88489": "Chinese report-order instruction translates the preceding numbered English step.",
+        "e7d38b697d470d3a3bd27f030d3ab45bb38431b171d13df45b3398ab7cb99b3e": "Code/example optional handoff instruction is translated by the following Chinese paragraph.",
+        "86f23c37969b747ef22d2d18fe8ff9fe26da6ccbf44386ca1a8a5a7f8d73dcf4": "Chinese on-request examples/handoff instruction corresponds to the preceding English step.",
+        "dbe2829dccaed247b7b4d69d04ab8fa5aaa2b80a9e3b6eb0250ce0528fcda4e7": "Language explicit-request precedence and no forced bilingual output are preserved in the adjacent Chinese paragraph.",
+        "78495cd0168583e93fa0d664b72a98e1b82e02f76ff8450ec23256b7c18ac9cc": "Chinese language paragraph translates preceding English; identifiers stay literal and default only absent signals.",
+        "d4c9babbb169c7cfb97e944a605dfda41ac5cd44220f228af50b1353ac924c04": "Sequential numbering no-gap rule is explicitly 不留空号 in following Chinese; lexical negation screen is nonlocal.",
+        "960951aeb19527608216bdd6c9af0a2f7c9e58c4a6e875377a62ccdcaa26893e": "Chinese sequential renumbering sentence corresponds to the preceding English optional-order explanation.",
+        "0e81d4c28fb9607f53acbbb3d844a41f2ed36f802659044ec39c1458fed5dd78": "Required sections 1/2 and optional 3–5 are expressed with Chinese section names in translation; formula dependency retained.",
+        "7307badbfc7ed7ee1fb93138206d21462ea1fbf39dcfc4d93e99f4f66d2cd49a": "Chinese report-contract paragraph translates required order, sequential numbering and dependencies.",
+        "4ea7174b6097672beabaeb698cf4cb8d7981afb4e332aabebf7ab375e5da0196": "Chinese 2–5 sentence Core Idea instruction is paired with preceding English 2-5 sentences.",
+        "fea44d340223573907d41d8a7dcf07320f736f14ce32cca80807dcaeb1eac78d": "English 1–2 and 10 minutes are rendered as 一至两个 and 十分钟 in following Chinese.",
+        "345c4166c3caa2333ebc21fdf28418b6703234dcf4e14514aa485c4e402eb6b4": "Chinese technical-section/ten-minute triage sentence translates previous English.",
+        "e7571ded5620e61e07be9fdd27657339cd9b8653e3401dcb6563ef877f12bd56": "Chinese key-figure/formula paragraph translates previous English; every symbol/panel and prerequisite section retained.",
+        "dfed0eb5bafb6fe5b322e9d4ceb6ff30bd28e152c5b3887ed8a3896316348ed2": "Concept example Chinese counterpart follows; named concept and reference appear in shared source attribution.",
+        "bfd74a55c216bd647bef9e036e0ee91e0d5f45a3008d1c7fee41c28d477e217f": "30-second triage translates as 三十秒 in Chinese summary after the bilingual performance bullets.",
+        "588979fbba0890b286afa5672374fae9c51450a4a0ff4b4854f167e242ab9558": "Chinese 30-second summary is a nonadjacent counterpart to the English Performance opener.",
+        "b2415d065b162413aa5d7341956cf57f1af050b2b667ade93e091683391a0820": "Chinese 第3章/第4章 occur in an example of vague headings; these are illustrative section labels, not differing policy quantities.",
+        "70d6ea4259bffcad0bad2b195d068204a6c097ef0371a0f1fc11c39b0b9fc553": "Fictional-example introduction is translated in the next Chinese paragraph.",
+        "5efe66cbffefff2449b6842f98a199d48a2ffe2e5256eb853128da5c0d28014b": "Chinese fictional-example disclaimer translates preceding English and does not assert an actual result.",
+        "553c56a431408551ca91cdf13002d47684712f260546fefee0612e2c68e43b80": "English mechanism example translates preceding Chinese core-idea paragraph; both connect atomic preference units across users.",
+        "8909f1d0b1988a3f3d335f2752ebda4f9ee88a33f0f64cb02a1b1c4aea43cf1c": "English counterpart now includes flat [59], graph [23,46], §5.1 and corrected reading order; those IDs appear in preceding Chinese list, outside heuristic paragraph boundary.",
+        "5ad2c812c2ae83b56fb571f6a385c20a726da19c4e4a3ca5c618f920f9a76f5b": "Formula explanation English follows the Chinese formula paragraph; normalization and graph-use meaning preserved.",
+        "5cc593a7fa49e88dacc2605fdeac036c627086f75360393b384bf54dfa7a04df": "English concept example follows Chinese example and shares He/arXiv reference; not unpaired normative prose.",
+        "1b72452444ad6e6aadeea2f3b201e7f78d03be54b257c0bbcdea265d92a80947": "Score-1 sequential renumbering uses Chinese section names in English; following Chinese explicitly preserves 1 and 不留空号.",
+        "f4bdcb4be2db2eb3f43b53ac1be90a16f956f1a47709142ad1916b8487f71f62": "Score-1 sequential renumbering uses Chinese section names in English; following Chinese explicitly preserves 1 and 不留空号.",
+        "0f8b44ace024b3fe2d1125ad6998faade2f41bf23dba4888b753acbf6c7e84a4": "Chinese renumbering example translates preceding English, including score-1 and background concept becoming third section."
+      }
+    },
+    "crispe-perspective-reviewer": {
+      "sha256": "6a1b3396726e12a7f9379b037262bbcea2b4a0fb4a11ad065c572f7e03ae2450",
+      "reviewer": "ses_d9b86478bffeZzcdKjo1oDZtuA",
+      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sections": {
+        "Context": {
+          "sha256": "baaf4740ca54a7cb95e2dc45032c8e7cd54faa71fea927d948a5e10d341f143a",
+          "verdict": "aligned",
+          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+        },
+        "Role": {
+          "sha256": "6d504dbdb0c5b27f1260893cb3bad00661b733eb3848078f8706b94a9f69b6b7",
+          "verdict": "aligned",
+          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+        },
+        "Instruction": {
+          "sha256": "ec19057d9b3b4f8104b39725a1fbdfe22b7dc83448b5f4cafb2e402bf0587c7e",
+          "verdict": "aligned",
+          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+        },
+        "Specification": {
+          "sha256": "6507dd87909b7604fbde3b9225db927a8362be9deb4908b7a130855765ebe195",
+          "verdict": "aligned",
+          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+        },
+        "Performance": {
+          "sha256": "ca6cc7ecf9128aeec50886b024a79405187178db776190dbfaa841b0e85fe6c5",
+          "verdict": "aligned",
+          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+        },
+        "Example": {
+          "sha256": "da244594def47337b6a31dbc40c48f2691a0010693a5229012af25e093a17930",
+          "verdict": "aligned",
+          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+        }
+      },
+      "risk_review": {}
+    },
+    "crispe-reading-orchestrator": {
+      "sha256": "7af296a5a7edbb8e7b4ee169a5d84e777cf4ad12f08d3422fb5ff6654f2a5a45",
+      "reviewer": "ses_d9b83c46cffeUTYyrvZEKujntV",
+      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sections": {
+        "Context": {
+          "sha256": "002b2491024b743368c2ce1b85fab61931662139095ffff35b4a5ce8bc0d8eeb",
+          "verdict": "aligned",
+          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+        },
+        "Role": {
+          "sha256": "5d2c63f04dcb77adae10372f36d40f2edfa8f7bea724b7fda071a6130b62ff75",
+          "verdict": "aligned",
+          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+        },
+        "Instruction": {
+          "sha256": "a0641f11e22e62477f101928910f630e747fc7de95f281533d324adda60807ec",
+          "verdict": "aligned",
+          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+        },
+        "Specification": {
+          "sha256": "c64f147040797d45b6b1f07d6f1153edc2b36257fe59999f3bbff4e7cee0bc6e",
+          "verdict": "aligned",
+          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+        },
+        "Performance": {
+          "sha256": "005b1144d16dc590270d4b4ef019030af33b1f1e7710df98b89c20e359dd7dce",
+          "verdict": "aligned",
+          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+        },
+        "Example": {
+          "sha256": "b9b0d3f550c08fe8eb4b964666faf03053bab4189f4e4f217bc8553d839403c8",
+          "verdict": "aligned",
+          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+        }
+      },
+      "risk_review": {
+        "25c3afdbb0239a216a2c83bcfcda7a9bcf2ecbd671289fda980ca322dbda5d0f": "English says total at most ten in words; Chinese uses 10. Pure/mixed quotas and reused identities align.",
+        "b839608d80c90bb3cdf657803035cf1c0e7b42247c0369a8a7a4b3556246af40": "English ordered step labels 1–7 differ from unnumbered Chinese counterparts; actual budgets 20/3/20 and worker caps are shared.",
+        "e0b3f2112671077721ccd1ff15adb076149955f1c069b86f461da3d6b178075c": "Do not approve additional cited full text without naming is expressed 新增...须具名批准 in the example; both require approval."
+      }
+    },
+    "crispe-reading-pdf-exporter": {
+      "sha256": "6514647e51c304648efa835abb98da83ce01fe0192a0c6cfb925a1b1f346bfc1",
+      "reviewer": "ses_d9b83c46cffeUTYyrvZEKujntV",
+      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sections": {
+        "Context": {
+          "sha256": "1293bbdd659dbc1e3c7e81c14e25c9a80a9809a59da64939908cdb7d2a95f890",
+          "verdict": "aligned",
+          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+        },
+        "Role": {
+          "sha256": "c096cb74d85acf1558b72010c06f434dc10ee9f85f23e1a76470ddece30280ef",
+          "verdict": "aligned",
+          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+        },
+        "Instruction": {
+          "sha256": "819ccdc4b171b766623b919592b425cd05d45ba8d3fbed21ee4ffbf323af2edb",
+          "verdict": "aligned",
+          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+        },
+        "Specification": {
+          "sha256": "a89a7a998e829b3347c3181d48d997967b3c3fe536aa7feff45afcd7c05d2866",
+          "verdict": "aligned",
+          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+        },
+        "Performance": {
+          "sha256": "edc4db6deecf34d35cf6a6f29faf0a28577976ec09f7a7ee7b9c577316132d8e",
+          "verdict": "aligned",
+          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+        },
+        "Example": {
+          "sha256": "b2a16d3999eaff3e6ed336098edd8ee835ddd95b2ababf426ac04df38a0d8de2",
+          "verdict": "aligned",
+          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+        }
+      },
+      "risk_review": {
+        "c0d6c4671ac5ec659b2ccb9ef3489f606e234f176b7ec8951ee14cf8c34c34a7": "6 is ordered export-validation step label; Chinese counterpart preserves mandatory overflow/text/count/link checks."
+      }
+    },
+    "crispe-reading-router": {
+      "sha256": "d67c2ab6c0faf908e2a4c59de29b39d69c1ee8438819378e222dacdcff61b63b",
+      "reviewer": "ses_d9b83c46cffeUTYyrvZEKujntV",
+      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sections": {
+        "Context": {
+          "sha256": "5f2469dac0156f075c5789048c9de09f4f2f0b4e3f53b104f73ab3e3b76ba47c",
+          "verdict": "aligned",
+          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+        },
+        "Role": {
+          "sha256": "d855ee9b90cb32bd2c3ae1f890e23532a06d31d6c75b4bd61842ff18185a07bc",
+          "verdict": "aligned",
+          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+        },
+        "Instruction": {
+          "sha256": "e5c97cf9153eea101d82c35a618a0b06ca83eb534de83022adf12dcb4e4705dc",
+          "verdict": "aligned",
+          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+        },
+        "Specification": {
+          "sha256": "3b89ee519e8e74ea4bb44ac7fa0bf98bd8007401e5a3135d83bb47061af7a7d7",
+          "verdict": "aligned",
+          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+        },
+        "Performance": {
+          "sha256": "ae77ee304ac8951a6bcd6a96f9c01d19c1d4ee9c38355c67c4f20f7bbccd3b3b",
+          "verdict": "aligned",
+          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+        },
+        "Example": {
+          "sha256": "bbc0df49c2cb1f2b220e7e371ddb91927ed00187b2b30561023532f4854434f8",
+          "verdict": "aligned",
+          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+        }
+      },
+      "risk_review": {}
+    },
+    "crispe-reading-site-writer": {
+      "sha256": "90796df1f502093092a22646ad021c62c8c2c8e90cc96d69b27b697d936e0fe2",
+      "reviewer": "ses_d9b83c46cffeUTYyrvZEKujntV",
+      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sections": {
+        "Context": {
+          "sha256": "94d4d4b4370d809145a7916578daa9c847bbf0e77e26f9fea65f67146531973a",
+          "verdict": "aligned",
+          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+        },
+        "Role": {
+          "sha256": "b987bf218a0723d3816bc875479ece535680b929c0ca1cbe1e65e0f9468b9dd3",
+          "verdict": "aligned",
+          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+        },
+        "Instruction": {
+          "sha256": "79dce1918210a5b3a83b399100a9ad507d95810d260e42d61cdea39ecb781e25",
+          "verdict": "aligned",
+          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+        },
+        "Specification": {
+          "sha256": "d6b4e782788793b426f9ff1be1c1f8971967e2096f80d2cf6be3e1bf1b324126",
+          "verdict": "aligned",
+          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+        },
+        "Performance": {
+          "sha256": "eda09bf870aac6b7c9f96e76d5e4a48cbfc8a1cb43c84e0952c1aa7625a92cd3",
+          "verdict": "aligned",
+          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+        },
+        "Example": {
+          "sha256": "a647bc031ca8f403ecf983b89f4bf509c656d7a8e079c6c33faee044ef66972a",
+          "verdict": "aligned",
+          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+        }
+      },
+      "risk_review": {}
+    }
+  }
+}
