@@ -7,10 +7,10 @@ description: >-
   two confirmations, execution-path optimization toward one-tenth time, execution and necessary verification;
   coaches only author prompts. Also use when a coach-authored prompt is explicitly requested for execution.
   复杂、多目标、不确定或优化类任务主动使用；负责理解确认、以十分之一时间为目标优化步骤、提示词二次确认、执行与必要验证，教练只写提示词；也承接教练提示词的执行请求。
-version: 1.5.0
+version: "1.5.1"
 argument-hint: "[costar|crispe|rtf] (optional / 可选) — force framework or infer from request / 指定框架或按请求判断"
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
 compatibility: "Claude Code and OpenCode; text interaction and host skill loading for the external costar-coach, crispe-coach or rtf-coach companion skills. / 需要文本交互及宿主加载外部伴生技能costar-coach、crispe-coach或rtf-coach的能力。"
 ---
 
@@ -127,3 +127,7 @@ Each framework is evaluated independently against its own strong/weak signals be
 | “Fix the typo on line 42” / “修第42行拼写” | No coaching / 不触发 |
 | “Run tests” / “跑测试” | No coaching / 不触发 |
 | “Which files handle auth?” / “哪些文件负责认证？” | No coaching: narrow question / 窄问题不触发 |
+
+## Cross-plugin companion contract / 跨插件协作约定
+Read [references/companions.md](references/companions.md) before using external-plugin skills; it defines verified sources, availability states and pre-collaboration missing notices. Same-plugin references remain lightweight.
+使用其他 plugin 技能前读协作参考，核查来源、状态并提前提示缺失；同 plugin 仅简要关联。
