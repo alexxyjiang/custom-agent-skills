@@ -1,0 +1,17 @@
+{
+  "name": "crispe-api-spec-tool-plugin",
+  "version": "1.0.0",
+  "description": "Contract-first local custom tools: input/output schemas, runtime validation, low-churn prompts and OpenAPI/MCP adapters. 固化本地工具输入输出契约、运行时校验、低变动提示词及协议适配。",
+  "author": {
+    "name": "alexxyjiang (Alex Jiang)",
+    "email": "alexxyjiang@gmail.com"
+  },
+  "keywords": [
+    "crispe",
+    "api",
+    "json-schema",
+    "openapi",
+    "mcp",
+    "tool-contract"
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "name": "getCurrentDateTime",
+  "version": "1.0.0",
+  "description": "Get actual current time and curated festivals within [-5,+45] civil days. 返回真实当前时间及近期节日。",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:example:discovery:date-time:input:v1",
+    "type": "object",
+    "properties": {
+      "timeZone": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Explicit buyer-supplied timezone; omitted/unknown uses client context then UTC. 用户明确时区；未知由上下文或 UTC 回退。"
+      }
+    },
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:example:discovery:date-time:output:v1",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "localDateTime": {
+        "type": "string"
+      },
+      "date": {
+        "type": "string"
+      },
+      "dayOfWeek": {
+        "type": "string"
+      },
+      "time": {
+        "type": "string"
+      },
+      "timeZone": {
+        "type": "string"
+      },
+      "utcOffset": {
+        "type": "string"
+      },
+      "currentInstant": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "epochSecond": {
+        "type": "integer"
+      },
+      "timeSource": {
+        "const": "serverClock"
+      },
+      "isoDayOfWeek": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 7
+      },
+      "userTimeZoneStatus": {
+        "type": "string",
+        "enum": [
+          "available",
+          "missing",
+          "invalid"
+        ]
+      },
+      "timeZoneSource": {
+        "type": "string",
+        "enum": [
+          "utcFallback",
+          "clientContext",
+          "toolArgument"
+        ]
+      },
+      "needsClientTimeZone": {
+        "type": "boolean"
+      },
+      "clientTimeZoneRequest": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "currentDatesWorldwide": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "festivals": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/Festival"
+        }
+      },
+      "festivalCoverage": {
+        "$ref": "#/$defs/FestivalCoverage"
+      },
+      "festivalWindow": {
+        "$ref": "#/$defs/FestivalWindow"
+      }
+    },
+    "required": [
+      "localDateTime",
+      "date",
+      "dayOfWeek",
+      "time",
+      "timeZone",
+      "utcOffset",
+      "currentInstant",
+      "epochSecond",
+      "timeSource",
+      "isoDayOfWeek",
+      "userTimeZoneStatus",
+      "timeZoneSource",
+      "needsClientTimeZone",
+      "clientTimeZoneRequest",
+      "currentDatesWorldwide",
+      "festivals",
+      "festivalCoverage",
+      "festivalWindow"
+    ],
+    "$defs": {
+      "Festival": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "dateCalculationMethod": {
+            "type": "string"
+          },
+          "dateRule": {
+            "type": "string"
+          },
+          "observanceScope": {
+            "type": "string"
+          },
+          "dateStatus": {
+            "type": "string"
+          },
+          "dateNotes": {
+            "type": "string"
+          },
+          "calendar": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "observingCommunities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "onUserLocalDate": {
+            "type": "boolean"
+          },
+          "matchingTimeZoneCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "matchingTimeZoneExamples": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "estimated": {
+            "type": "boolean"
+          },
+          "daysUntil": {
+            "type": "integer",
+            "minimum": -5,
+            "maximum": 45
+          },
+          "productKeywords": {
+            "type": "array",
+            "maxItems": 10,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z]+$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "source",
+          "kind",
+          "dateCalculationMethod",
+          "dateRule",
+          "observanceScope",
+          "dateStatus",
+          "dateNotes",
+          "calendar",
+          "date",
+          "observingCommunities",
+          "onUserLocalDate",
+          "matchingTimeZoneCount",
+          "matchingTimeZoneExamples",
+          "sources",
+          "estimated",
+          "daysUntil",
+          "productKeywords"
+        ]
+      },
+      "FestivalWindow": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "referenceDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "timeZone": {
+            "type": "string"
+          },
+          "referenceSource": {
+            "type": "string",
+            "enum": [
+              "utcFallback",
+              "resolvedTimeZone"
+            ]
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "minDaysUntil": {
+            "const": -5
+          },
+          "maxDaysUntil": {
+            "const": 45
+          }
+        },
+        "required": [
+          "referenceDate",
+          "timeZone",
+          "referenceSource",
+          "startDate",
+          "endDate",
+          "minDaysUntil",
+          "maxDaysUntil"
+        ]
+      },
+      "FestivalCoverage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "curatedNotExhaustive"
+          },
+          "supportedFestivals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "movableFestivalYears": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "movableDatesUnavailable": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "ruleBasedFestivals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ruleBasedYearRange": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "unavailableFestivals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "publishedFestivalYears": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "required": [
+          "status",
+          "supportedFestivals",
+          "movableFestivalYears",
+          "movableDatesUnavailable",
+          "notes",
+          "ruleBasedFestivals",
+          "ruleBasedYearRange",
+          "unavailableFestivals",
+          "publishedFestivalYears"
+        ]
+      }
+    }
+  },
+  "protocolBindings": {
+    "http": {
+      "method": "get",
+      "path": "/buyer/date-time",
+      "inputLocation": "query",
+      "responseEnvelope": "content",
+      "elementType": "currentDateTimeContext"
+    }
+  },
+  "examples": [
+    {
+      "input": {
+        "timeZone": "Asia/Shanghai"
+      },
+      "output": {
+        "currentInstant": "2026-12-25T08:00:00Z",
+        "epochSecond": 1798185600,
+        "timeSource": "serverClock",
+        "localDateTime": "2026-12-25 16:00:00",
+        "date": "2026-12-25",
+        "dayOfWeek": "FRIDAY",
+        "isoDayOfWeek": 5,
+        "time": "16:00:00",
+        "timeZone": "Asia/Shanghai",
+        "utcOffset": "+08:00",
+        "userTimeZoneStatus": "available",
+        "timeZoneSource": "toolArgument",
+        "needsClientTimeZone": false,
+        "clientTimeZoneRequest": null,
+        "currentDatesWorldwide": [
+          "2026-12-24",
+          "2026-12-25"
+        ],
+        "festivals": [
+          {
+            "id": "christmas",
+            "name": "Christmas",
+            "date": "2026-12-25",
+            "observingCommunities": [
+              "December 25 observing communities"
+            ],
+            "onUserLocalDate": true,
+            "matchingTimeZoneCount": 0,
+            "matchingTimeZoneExamples": [],
+            "source": "https://www.law.cornell.edu/uscode/text/5/6103",
+            "kind": "holiday",
+            "dateCalculationMethod": "gregorianFixedDate",
+            "dateRule": "Gregorian 12/25",
+            "sources": [
+              "https://www.law.cornell.edu/uscode/text/5/6103"
+            ],
+            "observanceScope": "December 25 observance",
+            "dateStatus": "ruleBased",
+            "dateNotes": "Synthetic fixture; timezone-count placeholders are not live values",
+            "calendar": "Gregorian",
+            "estimated": false,
+            "daysUntil": 0,
+            "productKeywords": [
+              "candles",
+              "gifts",
+              "ornaments"
+            ]
+          }
+        ],
+        "festivalCoverage": {
+          "status": "curatedNotExhaustive",
+          "supportedFestivals": [],
+          "movableFestivalYears": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046,
+            2047,
+            2048,
+            2049,
+            2050,
+            2051,
+            2052,
+            2053,
+            2054,
+            2055,
+            2056,
+            2057,
+            2058,
+            2059,
+            2060,
+            2061,
+            2062,
+            2063,
+            2064,
+            2065,
+            2066,
+            2067,
+            2068,
+            2069,
+            2070,
+            2071,
+            2072,
+            2073,
+            2074,
+            2075,
+            2076,
+            2077,
+            2078,
+            2079,
+            2080,
+            2081,
+            2082,
+            2083,
+            2084,
+            2085,
+            2086,
+            2087,
+            2088,
+            2089,
+            2090,
+            2091,
+            2092,
+            2093,
+            2094,
+            2095,
+            2096,
+            2097,
+            2098,
+            2099
+          ],
+          "movableDatesUnavailable": false,
+          "notes": "Synthetic fixture; not a real tool invocation. 合成测试，非工具执行。",
+          "ruleBasedFestivals": [],
+          "ruleBasedYearRange": [
+            2000,
+            2099
+          ],
+          "unavailableFestivals": [],
+          "publishedFestivalYears": {}
+        },
+        "festivalWindow": {
+          "referenceDate": "2026-12-25",
+          "timeZone": "Asia/Shanghai",
+          "referenceSource": "resolvedTimeZone",
+          "startDate": "2026-12-20",
+          "endDate": "2027-02-08",
+          "minDaysUntil": -5,
+          "maxDaysUntil": 45
+        }
+      }
+    }
+  ]
+}

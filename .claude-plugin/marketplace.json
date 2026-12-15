@@ -54,6 +54,11 @@
       "name": "rtf-coach-plugin",
       "source": "./plugins/rtf-coach-plugin",
       "description": "Author and refine concise RTF prompts using Role, Task and Format. Preserve constraints and acceptance criteria; prompt-convert-trigger owns understanding confirmation, execution optimization, final consent and verification. 专注编写和改进简洁的 RTF 三要素提示词，保留约束和验收；理解确认、执行优化、最终授权与验证由 prompt-convert-trigger 负责。"
+    },
+    {
+      "name": "crispe-api-spec-tool-plugin",
+      "source": "./plugins/crispe-api-spec-tool-plugin",
+      "description": "Contract-first local custom tools: input/output schemas, runtime validation, low-churn prompts and OpenAPI/MCP adapters. 固化本地工具输入输出契约、运行时校验、低变动提示词及协议适配。"
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "skill_name": "crispe-api-spec-tool",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Fix a local getCurrentDateTime tool contract and expose it as MCP and HTTP without duplicating schemas in FTL. 修复本地日期工具契约并外露 MCP/HTTP，FTL 不重复 schema。",
+      "expected_output": "One canonical schema, local validation design, tested projections and explicit unimplemented adapters.",
+      "files": [
+        "assets/date-time.contract.json"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add an optional festival field without changing prompt or breaking old clients. 新增可选节日字段，不改提示词且兼容旧客户端。",
+      "expected_output": "Evolution classification and schema/serialization/adaptor tests; no unnecessary prompt changes.",
+      "files": [
+        "assets/date-time.contract.json"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A new-only under-$100 holiday request skipped histogram search. Make it reliable. 新品百元内节日请求跳过价格分布，提升可靠性。",
+      "expected_output": "Separate schema validity from selection/workflow enforcement; preserve hard filters and quotas, no fictitious guarantees.",
+      "files": [
+        "assets/search-listings.subset.contract.json"
+      ]
+    }
+  ]
+}

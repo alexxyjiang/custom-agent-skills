@@ -1,0 +1,142 @@
+{
+  "name": "searchListings",
+  "version": "1.0.0-example-subset",
+  "description": "Bounded design example, NOT complete production search contract. 有界设计示例，非完整生产契约。",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "searchTerm": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "maxResults": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 200
+      },
+      "histograms": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "category",
+            "priceDistribution"
+          ]
+        }
+      },
+      "minPrice": {
+        "type": "number",
+        "minimum": 0
+      },
+      "maxPrice": {
+        "type": "number",
+        "minimum": 0
+      },
+      "itemCondition": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "new",
+            "used",
+            "refurbished"
+          ]
+        }
+      },
+      "groupKey": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "required": [
+      "searchTerm"
+    ],
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "maxResults": {
+              "const": 0
+            }
+          },
+          "required": [
+            "maxResults"
+          ]
+        },
+        "then": {
+          "required": [
+            "histograms"
+          ],
+          "properties": {
+            "histograms": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "type",
+      "content"
+    ],
+    "properties": {
+      "type": {
+        "const": "discoverySearchSummaryElement"
+      },
+      "content": {
+        "type": "object",
+        "properties": {
+          "degraded": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "statistics": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "additionalProperties": true
+  },
+  "examples": [
+    {
+      "input": {
+        "searchTerm": "gift headphones",
+        "maxResults": 0,
+        "histograms": [
+          "category",
+          "priceDistribution"
+        ],
+        "maxPrice": 100,
+        "itemCondition": [
+          "new"
+        ]
+      },
+      "output": {
+        "type": "discoverySearchSummaryElement",
+        "content": {
+          "degraded": true,
+          "reason": "timeout",
+          "items": [],
+          "statistics": {
+            "status": "unavailable",
+            "totalRecall": null
+          }
+        }
+      }
+    }
+  ]
+}
