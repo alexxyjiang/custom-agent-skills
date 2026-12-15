@@ -6,10 +6,10 @@ description: >-
   prompt using the RTF methodology (Role, Task, Format). Author prompts only;
   prompt-convert-trigger owns understanding confirmation, execution optimization, final consent and verification.
   支持转成RTF、改写、优化/结构化提示词；专注提示词写作，理解确认、执行优化、执行授权和验证由 prompt-convert-trigger 负责。
-version: 1.1.0
+version: "1.1.1"
 argument-hint: "[file-path / 文件路径] (optional / 可选) — load a prompt for RTF conversion / 加载提示词并按RTF优化"
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 compatibility: "Claude Code and OpenCode; text interaction; optional local file reading for prompt input. / 支持文本交互，可选读取本地提示词文件。"
 ---
 
@@ -79,3 +79,7 @@ Use the user's explicit Chinese, English or bilingual preference; otherwise mirr
 
 **Revision / 修订：** “Two bullets instead / 改为两点” revises the prompt only. “Execute this prompt / 执行此提示词” hands it to the trigger with existing context; wording approval alone does not run it.
 “改为两点”仅修订提示词；“执行此提示词”携上下文交 trigger，单纯认可措辞不执行。
+
+## Cross-plugin companion contract / 跨插件协作约定
+Read [references/companions.md](references/companions.md) before using external-plugin skills; it defines verified sources, availability states and pre-collaboration missing notices. Same-plugin references remain lightweight.
+使用其他 plugin 技能前读协作参考，核查来源、状态并提前提示缺失；同 plugin 仅简要关联。
