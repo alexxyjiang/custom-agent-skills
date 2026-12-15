@@ -7,10 +7,10 @@ description: >-
   Example). Author and refine prompts only; prompt-convert-trigger owns understanding confirmation,
   execution optimization, final execution consent and verification.
   支持转成CRISPE、改写、优化/结构化提示词；专注提示词写作，理解确认、执行优化、执行授权和验证由 prompt-convert-trigger 负责。
-version: 1.5.0
+version: "1.5.1"
 argument-hint: "[file-path / 文件路径] (optional / 可选) — load a prompt for CRISPE conversion / 加载提示词并按CRISPE优化"
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
 compatibility: "Claude Code and OpenCode; text interaction; optional local file reading for prompt input. / 支持文本交互，可选读取本地提示词文件。"
 ---
 
@@ -93,3 +93,7 @@ Use the user's explicit Chinese, English or bilingual preference; otherwise mirr
 
 **Revision / 修订：** “Make the prompt shorter / 缩短提示词” preserves acceptance criteria; “execute it / 执行它” hands off to the trigger. Approval of wording alone is not consent to run the task.
 “缩短提示词”保留验收标准；“执行它”交 trigger；仅认可措辞不构成原任务执行授权。
+
+## Cross-plugin companion contract / 跨插件协作约定
+Read [references/companions.md](references/companions.md) before using external-plugin skills; it defines verified sources, availability states and pre-collaboration missing notices. Same-plugin references remain lightweight.
+使用其他 plugin 技能前读协作参考，核查来源、状态并提前提示缺失；同 plugin 仅简要关联。
