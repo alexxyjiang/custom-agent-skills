@@ -10,10 +10,10 @@ description: >-
   then Deep reusing Quick outputs). 支持分析仓库、架构文档、作业流程图、深度理解代码库、
   生成可复用 skill、抽取组件；支持中文、English 和中英双语。
   Offers documentation before code changes when architecture/context docs are absent.
-version: 2.0.5
+version: "2.0.6"
 argument-hint: "[Quick|Deep|Mix] [source / 来源] — Quick artifact / 产物 1|2|3; confirm source, scope and deployment / 确认来源、范围及部署"
 metadata:
-  version: "2.0.5"
+  version: "2.0.6"
 compatibility: "Claude Code and OpenCode; Git and SHA-256 hashing; fresh-context subagents for Deep verification."
 ---
 
@@ -152,3 +152,7 @@ All confirmed files must exist, agree across languages, resolve their references
 
 **中文：**“Deep抽取检索模块skill。”确认模块及未提交内容，冻结候选，以独立出题/回答上下文验证，保留题库私有，按真实隔离等级发布核实文件。
 **English:** “Deep-extract a retrieval-module skill.” Confirm module/dirty scope, freeze candidates, use independent question/answer contexts, keep exams private, and publish the checked files with the actual isolation level.
+
+## Cross-plugin companion contract / 跨插件协作约定
+Read [references/companions.md](references/companions.md) before using external-plugin skills; it defines verified sources, availability states and pre-collaboration missing notices. Same-plugin references remain lightweight.
+使用其他 plugin 技能前读协作参考，核查来源、状态并提前提示缺失；同 plugin 仅简要关联。

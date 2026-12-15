@@ -10,9 +10,9 @@ description: >-
   when more than three implementation files are affected. 复杂代码修改且明确要求详细计划、
   先出方案或调用 crispe-code-planner 时使用；输出单文件双语计划及离线 HTML，
   超过三个实现文件时提供简图和详细修改图，不用于普通小改动或仅生成架构文档。
-version: 2.0.5
+version: "2.0.6"
 metadata:
-  version: "2.0.5"
+  version: "2.0.6"
 compatibility: "Claude Code and OpenCode; repository inspection; Node.js and a Chromium browser for offline HTML rendering."
 ---
 
@@ -96,3 +96,7 @@ npx skills add alexxyjiang/custom-agent-skills --skill crispe-mermaid-author
 **English input:** “Plan the P1 changes to search, selection and resource wiring before coding.” Check the P1 table and actual code, confirm the feature, then emit SEARCH_P1_PLAN.md/html. For more than three files, merge assembly/parsing in the compact view while preserving candidate isolation/output in detail; block unknown filter semantics and do not implement yet.
 
 **不触发 / Negative:** “修正这个变量名 / Fix this variable name” or “生成 STRUCTURE.md / Generate STRUCTURE.md” alone is not complex code planning with a detailed-plan instruction.
+
+## Cross-plugin companion contract / 跨插件协作约定
+Read [references/companions.md](references/companions.md) before using external-plugin skills; it defines verified sources, availability states and pre-collaboration missing notices. Same-plugin references remain lightweight.
+使用其他 plugin 技能前读协作参考，核查来源、状态并提前提示缺失；同 plugin 仅简要关联。
