@@ -107,3 +107,25 @@ mode, perform local appraisal, mark external impact unverified and omit irreleva
 
 
 场景检查：离线本地 PDF 只做本地阅读与审查，不查外网、不捏造采用、不为无关技能打断安装；影响/落地请求结合检索、证据审查和已核实仓库调查，产出有来源的 PoC/观察/暂缓判断；多论文比较复用检索记录，额外全文先确认；协作缺失 paper-lookup 时先显示K-Dense来源及审查要求，再做可用分析，不静默安装、等待失败或声称已运行；完整配置列四个原始来源、审查要求与状态；已安装 literature-review 但缺 requests 时说明运行依赖，不误判未安装。
+
+## Verified companion sources and boundary / 来源与插件边界
+
+Same-plugin skills need no detailed companion notice. All entries below cross the plugin boundary, including same-repository plugins. Source links are provenance, not runtime loading or installation authorization.
+同插件技能无需详细说明；下表均跨 plugin（包括同 repo），来源链接不是运行时加载或安装授权。
+
+| Skill / 技能 | Role / 职责 | Repository / 仓库 | Definition / 定义 |
+|---|---|---|---|
+| `crispe-mermaid-author` | Bounded workflow/authoring handoff; follow caller scope / 有界流程或写作交接，遵循调用方范围 | [alexxyjiang/custom-agent-skills](https://github.com/alexxyjiang/custom-agent-skills) | [SKILL.md](https://github.com/alexxyjiang/custom-agent-skills/blob/main/plugins/crispe-mermaid-author-plugin/skills/crispe-mermaid-author/SKILL.md) |
+| `github-deep-research` | Implementation maturity evidence / 实现成熟度证据 | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | [SKILL.md](https://github.com/bytedance/deer-flow/blob/main/skills/public/github-deep-research/SKILL.md) |
+| `literature-review` | Bounded synthesis / 有界综合 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | [SKILL.md](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/literature-review/SKILL.md) |
+| `paper-lookup` | Scholarly lookup / 学术检索 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | [SKILL.md](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/paper-lookup/SKILL.md) |
+| `scientific-critical-thinking` | Claim/evidence appraisal / 主张证据审查 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | [SKILL.md](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-critical-thinking/SKILL.md) |
+
+Check selected skills once per session/revision: host registry/loader, then configured project/user skill roots. Resolve symlinks; loader absence alone does not mean uninstalled. Read selected local definitions and needed references; resolve helpers from the loaded skill, not sibling-plugin assumptions.
+每会话/版本检查所选技能：注册表/加载器后查配置根目录，软链去重；未列出不等于未安装；先读定义及所需参考，脚本相对所加载技能，不假定兄弟插件路径。
+
+Record `available`, `missing`, or `installed-but-unusable` with the actual limitation. File presence does not prove working dependencies. Before collaboration show selected missing/unusable items as `skill | status | original source | unavailable checks`, then continue feasible work without claiming a companion ran. Available skills need no reinstall.
+区分可用、缺失、安装但不可用及具体原因，文件存在不证明依赖有效。协作前按固定四列提示缺失/不可用项，继续可做工作，不冒称已调用；可用无需重装。
+
+Example: `<skill> | missing | <repository and definition links above> | <affected subtask>`. Explain that installation is optional and has not occurred; an explicit setup request requires review of an immutable source revision, required files, installer version and destination before providing a concrete local-checkout command. Never auto-install or update global copies.
+提示示例同上，说明安装可选且尚未进行；明确配置请求先审固定版本、文件、安装器及目标，才给本地检出实际命令；不自动安装或更新全局。

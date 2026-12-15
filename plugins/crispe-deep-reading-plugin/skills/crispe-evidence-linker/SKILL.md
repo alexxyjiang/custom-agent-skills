@@ -5,10 +5,10 @@ description: >-
   reading-site navigation in a portable project.<locale>.json bundle. Use for cross-paper/document
   evidence graphs, citation versus support/extension/contradiction/similarity/replication distinctions.
   证据关联员：为已分析论文或文档的主张建立有定位证据的类型关系、可比性及导航；不负责全文阅读、全局裁决、整站 HTML 或自动追引。
-version: 3.0.0
+version: "3.0.1"
 argument-hint: "[project.<locale>.json路径 / project.<locale>.json-path] (可选/optional) -- 指定已有论文分析项目，核验跨论文证据关系并生成页面连接 / identify an analyzed-paper project to verify evidence relationships and create slide links"
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
 compatibility: "Claude Code and OpenCode; local JSON/report read/write access; optional scoped scholarly lookup and reviewed local companions. / 需要本地JSON及报告读写，按需使用限定学术检索和已审本地协作技能。"
 ---
 

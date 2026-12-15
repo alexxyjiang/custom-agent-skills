@@ -6,10 +6,10 @@ description: >-
   阅读站点写作者：依据已完成论文、文档或混合研究生成集合首页、阅读网页与精读演示，支持中英文及教学示例；
   use for reading sites, analysis-to-slides or supplied reading templates, not generic UI, source analysis or PPT conversion.
   不代替来源分析，不用于普通 UI 或 PPT 转换。
-version: 3.0.0
+version: "3.0.1"
 argument-hint: "[project.<locale>.json路径 / project.<locale>.json-path] (可选/optional) -- 指定论文分析项目；可附模板路径、输出目录及中英文要求 / specify an analyzed-paper project, optional template path, output directory and Chinese/English preference"
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
 compatibility: "Claude Code and OpenCode; Python 3.9+ for the stdlib builder; reviewed local html-slides definition for generation; Chrome/Chromium and Playwright for browser checks. / 标准库构建器需Python 3.9+，生成需已审本地html-slides定义，浏览器检查需Chrome/Chromium及Playwright。"
 ---
 
@@ -115,3 +115,7 @@ Use impact-scoped verification from [efficient validation](references/efficient-
 
 **Expected:** resolve/load html-slides → hand off narrative, evidence and design constraints → reveal.js HTML with Prism Pretty Code and KaTeX → verified locale site → crispe-reading-pdf-exporter exports the approved deck. An abstract-only input returns for analysis; an unavailable external skill is reported before generation, not silently replaced or auto-installed.
 **预期：**解析加载外部技能→交叙事证据和视觉要求→Reveal网页配Prism代码/KaTeX→复验语言站点→PDF技能导出。只有摘要先补分析，缺外部技能先报状态，不静默替代/安装。
+
+## Cross-plugin companion contract / 跨插件协作约定
+Read [references/companions.md](references/companions.md) before using external-plugin skills; it defines verified sources, availability states and pre-collaboration missing notices. Same-plugin references remain lightweight.
+使用其他 plugin 技能前读协作参考，核查来源、状态并提前提示缺失；同 plugin 仅简要关联。

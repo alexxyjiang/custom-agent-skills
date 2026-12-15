@@ -5,9 +5,9 @@ description: >-
   product material with source-native coverage and evidence. Use for document deep reading,
   understanding a proposal or extracting verified capabilities; not full academic paper appraisal.
   非论文来源分析师：精读设计/架构文档、规范、文章及获批产品资料，区分愿景、草案、实现、实测与未知；不编论文结构。
-version: 3.0.0
+version: "3.0.1"
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
 compatibility: "Claude Code and OpenCode; available local/HTTP source reading under approved scope. / 按获批范围使用现有本地或 HTTP 阅读能力。"
 ---
 

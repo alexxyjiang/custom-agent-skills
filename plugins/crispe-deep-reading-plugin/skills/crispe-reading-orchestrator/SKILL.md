@@ -5,10 +5,10 @@ description: >-
   scope, source appraisal, evidence linking and optional site handoffs. Own global budgets,
   bounded real analysis/review agents and one reasoned synthesis. 阅读编排器：统一复杂论文、文档及混合集合的范围预算、
   纯来源最多5个、混合双池总计最多10个真实分析/评论 Agent、证据关联、主控综合与按需建站；不用于简单单来源或窄事实查询。
-version: 3.0.0
+version: "3.0.1"
 argument-hint: "[论文ID/链接/PDF路径或研究问题 / paper-ids|URLs|PDF-paths|research-question] (可选/optional) -- 指定精读目标或主题、阅读范围及输出语言 / specify reading targets or topic, scope and output language"
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
 compatibility: "Claude Code and OpenCode; paper/PDF reading and local file access; web lookup when in scope; reviewed local companion skills for selected phases. / 需要论文/PDF阅读及本地文件能力，按范围使用网页检索及已审本地协作技能。"
 ---
 
@@ -57,8 +57,8 @@ Load only the current phase: [contract](references/contracts.md) when editing a 
    获批论文交论文分析师守全文标准；设计/规范/文章/产品来源交文档分析师守原文章节、示例、可用性和证据状态，两者不替代。保留逐来源覆盖、定位、主张及图；访问失败仍 partial，筛元数据不是全文。报告不必卡片评分；仅请求集合发布时按 v1 数值评分，研究相关性与论文影响分开，不给文档编科学章节/指标。
 5. Preserve C1 analyst reports → C2 evidence links → requested C3 site, using existing report/v1 payloads. Reuse the same source-pool workers (pure 2–5; mixed paper/document each ≤5,total ≤10) for source appraisal and distinct `crispe-perspective-reviewer` questions alongside C1/C2; the lead owns C0, merge and final decisions and is not one of those workers. C2 is an explicit no-op for a single source or no supported relations; do not force a linker call or invent edges. Reviewers must still examine different questions for an independently complex single source. The lead addresses every material argument with reasons and produces one integrated opinion. For report-only requests, finish after C1/C2/review synthesis without writer/export calls.
    保留 C1 分析报告→C2 证据关系→按需 C3 网站，沿用报告/v1 载荷。按来源池配额复用同组分析 worker（纯来源 2–5；混合双池各 ≤5、总计 ≤10） 所需证据就绪即可在 C1/C2 旁路用评论 skill 审不同问题，不必等待全局全部来源完成；主控持有 C0、合并和裁决，不计 worker。单来源或无有据关系时 C2 显式 no-op，不强制调用 linker、不编边；独立复杂单来源仍须不同问题评论。主控逐项说理并形成一个综合意见。只要报告则综合后结束，不调 writer/export。
-6. Only for a requested reading site/deck, check html-slides and hand off once to the site writer, using the [integration reference](../crispe-reading-site-writer/references/html-slides-integration.md). A requested deck PDF follows verified HTML and the PDF exporter; a generic prose/report PDF needs a suitable separately approved output route, not a forced deck conversion. Preserve approved scope and do not generate unnecessary artifacts.
-   仅请求阅读站/演示时检查 html-slides 并交 writer 一次，遵守[集成参考](../crispe-reading-site-writer/references/html-slides-integration.md)。明确演示 PDF 才在 HTML 验后交导出员；普通正文/报告 PDF 需合适且单独明确的输出路线，不强转演示。保留范围，不产无关文件。
+6. Only for a requested reading site/deck, check html-slides and hand off once to the site writer, using the [integration reference](../crispe-reading-site-writer/references/companions.md). A requested deck PDF follows verified HTML and the PDF exporter; a generic prose/report PDF needs a suitable separately approved output route, not a forced deck conversion. Preserve approved scope and do not generate unnecessary artifacts.
+   仅请求阅读站/演示时检查 html-slides 并交 writer 一次，遵守[集成参考](../crispe-reading-site-writer/references/companions.md)。明确演示 PDF 才在 HTML 验后交导出员；普通正文/报告 PDF 需合适且单独明确的输出路线，不强转演示。保留范围，不产无关文件。
 7. Stop research at the writer boundary. The builder renders deterministically and cannot supply missing research. Hand over verified content and visibly labeled provisional/unresolved items; never upgrade evidence or coverage to make a polished deck.
    写作边界处停止研究；构建器确定性呈现，不能补研究。交付已核实内容及显式标记的暂定/未解决事项，不为美观升级证据或覆盖。
 

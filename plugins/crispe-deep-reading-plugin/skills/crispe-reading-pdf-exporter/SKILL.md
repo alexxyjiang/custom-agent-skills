@@ -5,10 +5,10 @@ description: >-
   formulas, code and original figures. Use for export slides to PDF, print reading deck,
   save presentation as PDF, 导出论文slides为PDF、打印精读网页、生成演示PDF。
   Does not read papers or redesign slide content / 不负责论文阅读或重新设计内容。
-version: 3.0.0
+version: "3.0.1"
 argument-hint: "[deck.html|URL] --output <file.pdf> (可选/optional) -- 指定论文演示网页和PDF输出 / identify the paper deck and PDF output"
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
 compatibility: "Claude Code and OpenCode; Python 3.9+, Playwright, pypdf and an installed sandbox-capable Chrome/Chromium; verified self-contained HTML deck. / 需要Python 3.9+、Playwright、pypdf、支持沙箱的已安装Chrome/Chromium及已核实自包含HTML演示。"
 ---
 
@@ -33,7 +33,7 @@ Act as a document-export engineer. Own resource readiness, print configuration, 
 ## [Instruction] / 执行步骤
 1. Resolve the specific paper HTML/URL and output path; a root chooser/collection is not a deck. Verify locale, section count, resource provenance, source anchors and that the writer's HTML checks actually ran. For several papers export separately unless the user explicitly asks for merging; clarify ambiguous selection one question at a time.
    定位具体论文页和输出，根集合不是deck；检查语言、页数、资源来源、来源锚点及 HTML 真实检查。多论文默认各导出，合并须明确要求；歧义一次一问。
-2. Load the external html-slides authoring context when diagnosing a Reveal configuration, using [integration](../crispe-reading-site-writer/references/html-slides-integration.md); do not copy its CDN/highlight.js defaults over the current design. Export itself uses the completed offline deck and does not require the external skill to execute code.
+2. Load the external html-slides authoring context when diagnosing a Reveal configuration, using [integration](../crispe-reading-site-writer/references/companions.md); do not copy its CDN/highlight.js defaults over the current design. Export itself uses the completed offline deck and does not require the external skill to execute code.
    排查 Reveal 配置时加载外部知识，按集成约定不套CDN/高亮默认；导出执行使用已有离线deck，无需外部skill运行脚本。
 3. Prefer a verified self-contained local deck. Treat HTML/JavaScript as executable input: use a fresh sandboxed browser context with no persistent profile, credentials, permissions or downloads. Remote decks require explicit --allow-remote, use same-origin requests only, and remain a residual script risk; never disable Chromium's sandbox. Local decks embed all assets; missing resources fail rather than opening directory/network access.
    优先自包含本地deck。HTML/JS属于可执行输入，使用无持久配置/凭据/权限/下载的全新沙箱上下文；远程页须明确--allow-remote且仅同源请求，仍有脚本残余风险，禁关闭浏览器沙箱。本地资源全内嵌，缺资源报错而非放开目录/网络。
@@ -96,3 +96,7 @@ A pass means actual PDF bytes exist, page count equals the chosen slide policy, 
 
 **Expected:** verify source → load print mode → wait/stop/unfold → reject overflow or export → check PDF pages/text/images → deliver PDF and report. If the input is index.html with paper cards, ask for a target paper or an explicit batch; never print the chooser as if it were the full deck.
 **预期：**核对源→打印模式→等待停播展开→拒绝溢出或导出→核对PDF页/字/图→交付；输入集合页则问目标或批量，不把入口当全文演示导出。
+
+## Cross-plugin companion contract / 跨插件协作约定
+Read [references/companions.md](references/companions.md) before using external-plugin skills; it defines verified sources, availability states and pre-collaboration missing notices. Same-plugin references remain lightweight.
+使用其他 plugin 技能前读协作参考，核查来源、状态并提前提示缺失；同 plugin 仅简要关联。

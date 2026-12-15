@@ -2,9 +2,9 @@
 
 ## Scope and evidence / 范围与证据
 
-Activate only when the user requests examples, code/functions, or an orchestrator explicitly requests a structured handoff. A normal analysis keeps its existing behavior. Preserve all reading, scoring, optional-section dependencies, companion checks, and application-verdict rules in SKILL.md and skill-collaboration.md. Examples illustrate mechanisms; they do not establish impact, adoption, or a PoC verdict.
+Activate only when the user requests examples, code/functions, or an orchestrator explicitly requests a structured handoff. A normal analysis keeps its existing behavior. Preserve all reading, scoring, optional-section dependencies, companion checks, and application-verdict rules in SKILL.md and companions.md. Examples illustrate mechanisms; they do not establish impact, adoption, or a PoC verdict.
 
-仅在用户请求示例、代码/函数，或编排器明确要求结构化交接时启用。普通分析维持原有行为。保留 SKILL.md 与 skill-collaboration.md 的全文阅读、评分、可选节依赖、协作检查及应用判断规则。示例解释机制，不能证明影响、采用或 PoC 结论。
+仅在用户请求示例、代码/函数，或编排器明确要求结构化交接时启用。普通分析维持原有行为。保留 SKILL.md 与 companions.md 的全文阅读、评分、可选节依赖、协作检查及应用判断规则。示例解释机制，不能证明影响、采用或 PoC 结论。
 
 The orchestrator owns the approved named paper set and source/read/compute budget. Reuse its IDs, versions, evidence and output paths; approval for that set needs no repeated question. Neither a handoff nor an example expands that set, follows citations automatically, or authorizes extra full texts, cloning, installs, paid LLM calls or experiment runs. Return gaps to the orchestrator; name any proposed additional source for approval before access.
 

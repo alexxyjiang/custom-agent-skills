@@ -6,9 +6,9 @@ description: >-
   to the proper analyst or reading orchestrator. 阅读分流入口：区分单篇论文、论文集合、简单/复杂非论文及混合材料，
   C0 前选分析师或编排器；不自行重复编排、阅读或生成网站，不用于窄事实查询或仅呈现修改。
   Only route; do not repeat orchestration, reading or generation. Not for narrow factual lookups or presentation-only edits.
-version: 3.0.0
+version: "3.0.1"
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
 compatibility: "Claude Code and OpenCode; host skill loading and supplied source metadata. / 宿主技能加载及已提供来源元数据。"
 ---
 
@@ -52,3 +52,7 @@ Exactly one current lead owns the task. Do not treat skill loads as real agent d
 ## [Example] / 示例
 One supplied paper → paper analyst → report; two papers → orchestrator → bounded actual source-analysis/review workers → evidence linking → lead synthesis → optional site/PDF. One simple design note → document analyst → report; a design note plus three-product comparison → orchestrator. Mixed research uses both analyst roles, never a document forced into a paper report.
 单论文→论文分析师→报告；两论文→编排→有限真实分析/评论 worker→关联→主控综合→按需站点/PDF。简单设计笔记→文档分析师→报告；设计笔记加三个竞品→编排。混合研究用两类分析角色，不强迫文档套论文报告。
+
+## Cross-plugin companion contract / 跨插件协作约定
+Read [references/companions.md](references/companions.md) before using external-plugin skills; it defines verified sources, availability states and pre-collaboration missing notices. Same-plugin references remain lightweight.
+使用其他 plugin 技能前读协作参考，核查来源、状态并提前提示缺失；同 plugin 仅简要关联。

@@ -11,10 +11,10 @@ description: >-
   full texts. 窄范围事实查询不触发 / Exclude narrow factual lookups.
   Opt-in worked examples and teaching code/functions; structured orchestrator handoff.
   按需提供具体示例、教学代码/函数与面向编排器的结构化交接。
-version: 3.0.0
+version: "3.0.1"
 argument-hint: "[PDF路径/pdf-path|arxiv-id|arxiv-url] (可选/optional) -- 指定论文；省略时询问或解析下一篇 / identify paper or resolve next paper"
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
 compatibility: "Claude Code and OpenCode; PDF reading and local file access; HTTP retrieval for requested papers; optional reviewed local research companions. / 需要PDF阅读及本地文件能力，可获取用户指定论文，按需使用已审本地研究技能。"
 ---
 
@@ -137,7 +137,7 @@ GitHub maturity review defaults to repository-owned files at a pinned revision a
 
 ### Skill collaboration / 技能协作
 
-Read [references/skill-collaboration.md](references/skill-collaboration.md) only when selecting collaboration. Check selected companions once per session/revision, rechecking after installation or a load failure. Prefer the host loader; otherwise read the resolved local definition and only needed references. File presence does not prove scripts/network/credentials work; resolve helpers from the loaded skill.
+Read [references/companions.md](references/companions.md) only when selecting collaboration. Check selected companions once per session/revision, rechecking after installation or a load failure. Prefer the host loader; otherwise read the resolved local definition and only needed references. File presence does not prove scripts/network/credentials work; resolve helpers from the loaded skill.
 仅选择协作时读协作参考，所选技能每会话/版本检查一次，安装或加载失败后重查。优先宿主加载，否则只读已解析定义及所需参考；文件存在不证明脚本/网络/凭据可用，辅助脚本相对已加载技能解析。
 
 This skill owns the paper-reading workflow, score, and final report. Apply companion workflows

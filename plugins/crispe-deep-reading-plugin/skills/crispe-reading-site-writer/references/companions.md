@@ -42,3 +42,22 @@ The assembler keeps the v1 project contract/CLI, plus optional --html-slides for
 
 For Mermaid teaching diagrams, follow the `crispe-mermaid-author` association in the writer's SKILL.md. `crispe-paper-analyst`/`crispe-evidence-linker` supply verified meaning and upstream artifacts; the writer reuses or calls the diagram skill, then supplies the artifact and actual check report to `html-slides` for presentation integration. Diagram formatting belongs to `crispe-mermaid-author`, not html-slides defaults or this adapter. Confirm the supported artifact route before modifying the current raster-original project contract; do not put a generated diagram in original-evidence fields. Missing optional diagram work does not invalidate an otherwise completed original-only deck; required diagram work keeps its own explicit gap. `crispe-reading-pdf-exporter` preserves the completed diagram and routes defects back through the writer.
 Mermaid 教学图遵循 writer SKILL.md 对 `crispe-mermaid-author` 的关联；分析/互链提供核实图义和上游产物，writer 复用或调用公共技能后，将产物/实际报告交 `html-slides` 集成。格式归公共技能，不套 html-slides 默认值或在适配器复写。修改当前栅格原图项目约定前先确认接入方式，不写入原证据字段；可选图缺失不否定已完成纯原图 deck，必需图单独记缺口。PDF 保留完成图，缺陷经 writer 回传。
+
+## Verified companion sources and boundary / 来源与插件边界
+
+Same-plugin skills need no detailed companion notice. All entries below cross the plugin boundary, including same-repository plugins. Source links are provenance, not runtime loading or installation authorization.
+同插件技能无需详细说明；下表均跨 plugin（包括同 repo），来源链接不是运行时加载或安装授权。
+
+| Skill / 技能 | Role / 职责 | Repository / 仓库 | Definition / 定义 |
+|---|---|---|---|
+| `crispe-mermaid-author` | Bounded workflow/authoring handoff; follow caller scope / 有界流程或写作交接，遵循调用方范围 | [alexxyjiang/custom-agent-skills](https://github.com/alexxyjiang/custom-agent-skills) | [SKILL.md](https://github.com/alexxyjiang/custom-agent-skills/blob/main/plugins/crispe-mermaid-author-plugin/skills/crispe-mermaid-author/SKILL.md) |
+| `html-slides` | Reveal presentation knowledge / Reveal 呈现知识 | [claude-office-skills/skills](https://github.com/claude-office-skills/skills) | [SKILL.md](https://github.com/claude-office-skills/skills/blob/main/html-slides/SKILL.md) |
+
+Check selected skills once per session/revision: host registry/loader, then configured project/user skill roots. Resolve symlinks; loader absence alone does not mean uninstalled. Read selected local definitions and needed references; resolve helpers from the loaded skill, not sibling-plugin assumptions.
+每会话/版本检查所选技能：注册表/加载器后查配置根目录，软链去重；未列出不等于未安装；先读定义及所需参考，脚本相对所加载技能，不假定兄弟插件路径。
+
+Record `available`, `missing`, or `installed-but-unusable` with the actual limitation. File presence does not prove working dependencies. Before collaboration show selected missing/unusable items as `skill | status | original source | unavailable checks`, then continue feasible work without claiming a companion ran. Available skills need no reinstall.
+区分可用、缺失、安装但不可用及具体原因，文件存在不证明依赖有效。协作前按固定四列提示缺失/不可用项，继续可做工作，不冒称已调用；可用无需重装。
+
+Example: `<skill> | missing | <repository and definition links above> | <affected subtask>`. Explain that installation is optional and has not occurred; an explicit setup request requires review of an immutable source revision, required files, installer version and destination before providing a concrete local-checkout command. Never auto-install or update global copies.
+提示示例同上，说明安装可选且尚未进行；明确配置请求先审固定版本、文件、安装器及目标，才给本地检出实际命令；不自动安装或更新全局。
