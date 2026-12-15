@@ -35,7 +35,7 @@ class SynthesisContractChecks(unittest.TestCase):
         plugin=skills.parent
         manifest=json.loads((plugin/".claude-plugin/plugin.json").read_text())
         self.assertEqual(manifest["name"],"crispe-deep-reading-plugin")
-        self.assertEqual(manifest["version"],"3.0.0")
+        self.assertEqual(manifest["version"],"3.1.0")
         market=json.loads((repo/".claude-plugin/marketplace.json").read_text())
         matches=[p for p in market["plugins"] if p["name"]==manifest["name"]]
         self.assertEqual(len(matches),1)
@@ -51,14 +51,14 @@ class SynthesisContractChecks(unittest.TestCase):
         self.assertIn("Do not recursively route",text)
         for path in skills.glob("*/SKILL.md"):
             self.assertEqual((repo/"skills"/path.parent.name/"SKILL.md").resolve(),path.resolve())
-            self.assertIn("version: 3.0.0",path.read_text())
+            self.assertIn("version: 3.1.0",path.read_text())
 
     def test_reviewer_discovery_version_and_framework(self):
         skill=Path(__file__).resolve().parents[2]/"crispe-perspective-reviewer/SKILL.md"
         text=skill.read_text()
         self.assertIn("name: crispe-perspective-reviewer",text)
-        self.assertIn("version: 3.0.0",text)
-        self.assertIn('version: "3.0.0"',text)
+        self.assertIn("version: 3.1.0",text)
+        self.assertIn('version: "3.1.0"',text)
         for heading in ("Context","Role","Instruction","Specification","Performance","Example"):
             self.assertIn("## ["+heading+"]",text)
         repo=Path(__file__).resolve().parents[5]

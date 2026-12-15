@@ -14,5 +14,5 @@
     "bilingual"
   ],
   "description": "Bilingual reading suite: pre-C0 router, one general complex-task orchestrator, paper/document analysts, evidence linker, perspective reviewer, optional site writer and PDF exporter. Preserve C0–C3/v1 handoffs; reports are the default output. 中英阅读套件：分流、复杂任务统一编排、论文/文档分析、证据关联、说理评论及按需站点/PDF；保留 C0–C3/v1 递交，默认报告。",
-  "version": "3.0.1"
+  "version": "3.1.0"
 }

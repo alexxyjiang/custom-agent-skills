@@ -5,10 +5,10 @@ description: >-
   reading-site navigation in a portable project.<locale>.json bundle. Use for cross-paper/document
   evidence graphs, citation versus support/extension/contradiction/similarity/replication distinctions.
   证据关联员：为已分析论文或文档的主张建立有定位证据的类型关系、可比性及导航；不负责全文阅读、全局裁决、整站 HTML 或自动追引。
-version: "3.0.1"
+version: 3.1.0
 argument-hint: "[project.<locale>.json路径 / project.<locale>.json-path] (可选/optional) -- 指定已有论文分析项目，核验跨论文证据关系并生成页面连接 / identify an analyzed-paper project to verify evidence relationships and create slide links"
 metadata:
-  version: "3.0.1"
+  version: "3.1.0"
 compatibility: "Claude Code and OpenCode; local JSON/report read/write access; optional scoped scholarly lookup and reviewed local companions. / 需要本地JSON及报告读写，按需使用限定学术检索和已审本地协作技能。"
 ---
 
@@ -28,9 +28,12 @@ A shared source-analysis bundle needs explicit relationships and navigable evide
 
 ## [Role] / 角色
 Act as an evidence-synthesis reviewer. Own typed relationship content, evidence review, comparability and navigation data, not final lead adjudication; leave full-source paper/document analysis to the matching analyst and HTML integration to the writer.
-担任证据综合审查者，负责类型关系、证据复核、可比性及导航数据；全文分析交分析师，HTML集成交写作技能。
+担任证据综合审查者，负责类型关系、证据复核、可比性及导航数据，不负责主控最终裁决；全文分析交分析师，HTML集成交写作技能。
 
 ## [Instruction] / 执行步骤
+Caller output mode wins: report-only C2 accepts source reports/claims and returns a located relation/comparability/gap table without creating a site bundle or slide anchors. Bundle creation/update/navigation instructions below apply only to a supplied or explicitly requested v1 publication bundle. A single-source or unsupported-relation task may return explicit no-op.
+输出模式沿用调用方：仅报告C2接来源报告/主张，返定位关系/可比性/缺口表，不建站点包或页面锚点。下述建包/改包/导航仅适用于已给或明确请求的v1发布包，单来源或无据关系可显式no-op。
+
 Read [contracts](references/contracts.md), then [relation rules](references/relations.md); read [companions](references/companions.md) before optional collaboration. Work on one existing or agent-created portable bundle.
 先读契约及关系规则；可选协作前读技能参考，使用单一已有或智能体创建的可移植包。
 
@@ -54,8 +57,8 @@ Independent selected relation pairs may be reviewed concurrently after both endp
 已选独立关系对在双端报告就绪后可并行，worker只交关系片段；主控去重合并并顺序更新正式导航。不全配对追引、不嵌套派发、不写共享包。
 
 ## [Specification] / 输出规范
-Return the updated project.<locale>.json and a compact review table: edge, type, status, endpoint evidence, comparability, remaining gap and source/target slide anchors. Use cites/extends/supports/contradicts/similar/replicates with verified/provisional/unresolved status; follow the exact local contract. No whole-site HTML output is required from this role.
-返回更新项目和简表：边、类型、状态、双端证据、可比性、缺口与起终点锚点。使用契约中的六种类型及三种状态，严格遵循本地字段；本角色无需输出整站 HTML。
+For publication mode return the updated project.<locale>.json and a compact review table; for report-only mode return that table in the existing report: edge, type, status, endpoint evidence, comparability, remaining gap and source/target locators; slide anchors are required only in publication mode and are not applicable when report-only inputs contain no slides. Use cites/extends/supports/contradicts/similar/replicates with verified/provisional/unresolved status; follow the exact local contract. No whole-site HTML output is required from this role.
+发布模式返回更新项目和简表；仅报告模式只将同等简表写入既有报告：边、类型、状态、双端证据、可比性、缺口与起终点来源定位；页面锚点仅发布模式必需，仅报告输入无slides时标不适用。使用契约中的六种类型及三种状态，严格遵循本地字段；本角色无需输出整站 HTML。
 
 Write this skill and its explanatory references in paired Chinese and English. Currently support only zh-CN and en-US output; do not add another documentation or output language. Generated websites use root index.html as the language entry: single-locale builds redirect to that locale with a visible fallback, while bilingual builds show both language choices. Chinese collection/deck pages live under zh-CN/ and English pages under en-US/. Any future approved locale must follow the same locale-directory convention.
 本技能及说明性参考文档保持中文、英文对照。目前仅支持 zh-CN 和 en-US，不新增其他文档或输出语言。根 index.html 为语言入口：单语言跳转至对应语言并保留备用链接，双语显示两种选择；中文集合/论文页放 zh-CN/，英文放 en-US/；未来获准增加语言时也按地区语言目录组织。

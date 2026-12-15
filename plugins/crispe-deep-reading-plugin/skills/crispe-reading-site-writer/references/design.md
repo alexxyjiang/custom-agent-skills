@@ -98,3 +98,7 @@ For left/right image-text modes, stack the related originals vertically inside t
 ### Co-locate grouped explanations / 多图说明同页
 When related originals share a slide, place their shared context and per-figure explanations together in figure_notes, stacking short cards in the available text region. Use the existing blank space before adding a separate text-only continuation. Split only if complete artwork and readable prose cannot fit without scrolling; old removed slide ids may be retained as aliases on the merged target.
 关联图表同页时，将共同背景和各图说明合入figure_notes，在可用文字区叠放短卡片；先利用留白，不额外创建只有说明的续页。完整图与可读文字确实无法无滚动适配才拆页；被合并旧页id可在目标aliases中保留跳转。
+
+## Generation attribution / 生成署名
+Use the localized credit “由 crispe-deep-reading 生成” / “Generated with crispe-deep-reading”, linking the name to `https://github.com/alexxyjiang/custom-agent-skills/tree/master/plugins/crispe-deep-reading-plugin`. Preserve it in root/locale collections and custom continuous-reading pages, not the former paper-only name/link. Attribution is provenance, not proof every optional skill or product check ran.
+阅读站点用上述中英文署名，名称链接至指定插件地址；根/语言首页和自定义连续阅读页均保留，不用旧论文专用名/链接。署名仅标来源，不证明所有可选skill或产品检查均已运行。

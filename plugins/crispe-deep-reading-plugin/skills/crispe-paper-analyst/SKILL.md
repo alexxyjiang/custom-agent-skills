@@ -11,10 +11,10 @@ description: >-
   full texts. 窄范围事实查询不触发 / Exclude narrow factual lookups.
   Opt-in worked examples and teaching code/functions; structured orchestrator handoff.
   按需提供具体示例、教学代码/函数与面向编排器的结构化交接。
-version: "3.0.1"
+version: 3.1.0
 argument-hint: "[PDF路径/pdf-path|arxiv-id|arxiv-url] (可选/optional) -- 指定论文；省略时询问或解析下一篇 / identify paper or resolve next paper"
 metadata:
-  version: "3.0.1"
+  version: "3.1.0"
 compatibility: "Claude Code and OpenCode; PDF reading and local file access; HTTP retrieval for requested papers; optional reviewed local research companions. / 需要PDF阅读及本地文件能力，可获取用户指定论文，按需使用已审本地研究技能。"
 ---
 
@@ -86,10 +86,10 @@ comparative judgment of whether spending more time on it is worthwhile. Treat ea
 in an ongoing, time-constrained reading backlog -- the report's job is to let the user triage fast and
 read deep only where it pays off.
 
-用户按队列逐篇阅读论文，需要理解实际机制、定位技术重点并快速决定是否投入时间。以应用研究者为受众，优先实际影响与可迁移价值，按收益选择深入阅读。
+用户按队列逐篇阅读论文，需要理解实际机制、定位技术重点并快速决定是否投入时间。默认面向不熟悉本文框架的开发人员；明确受众或已建立触发语境优先。优先实际影响与可迁移价值，按收益选择深入阅读。
 
-The report addresses applied researchers and prioritizes practical impact and transferable value while retaining the separate field-impact scoring standard.
-报告面向应用研究者，优先实际影响与可迁移价值，同时保持领域影响评分的独立标准。
+The report defaults to developers unfamiliar with this framework; explicit audience or established triggering context overrides it. Prioritize practical impact/transferable value while retaining separate field-impact scoring. Expert analyst role does not imply expert reader knowledge.
+报告默认面向陌生开发者，明确受众或已建立触发语境优先；重视实际影响和可迁移价值，保持领域影响评分独立。专家分析角色不等于读者已熟悉框架。
 
 ## [Role] / 角色
 
@@ -159,6 +159,9 @@ companion offers them. Respect the user's offline or paper-only scope and the ho
 协作前列所需缺失技能、状态、原始来源及受影响检查，然后继续可做分析。明确配置请求先审固定源码及安装器版本，再给已审本地检出与获批目标的实际命令；不获取或加载浮动版本的远程技能指令或自动装包。可用无需重装，不可用写实际原因，缺失不能冒称已运行。
 
 ### Reading and appraisal / 阅读与评估
+Default to unfamiliar developers unless the brief establishes otherwise. Explain concepts from concrete problems before abstract conclusions; audience expertise changes depth, not full reading or evidence standards.
+默认陌生开发者，简报已建立其他受众时优先；先具体问题解释概念再抽象结论，专业背景只调深度，不降全文或证据标准。
+
 
 For a first-time source with no reading report, use [cold-source preparation](../crispe-reading-orchestrator/references/cold-source-reading.md): acquire once under approval, batch full contiguous page/text blocks within tool limits, record actual inspected IDs while reading and inspect original figures/equations/tables. A prepared PDF/text block is unread until inspected; extracted text does not replace visual/full-paper obligations. Do not fetch/parse the same source again for every review role. Use serial preparation for a lone small source when process overhead would dominate.
 首次新源无报告时按[冷源准备](../crispe-reading-orchestrator/references/cold-source-reading.md)：授权后一次获取，在工具限内批读完整连续页/块，边读记实读 id 并核原图/式/表。准备块在真正检查前是未读，提取文本不替代视觉/全文义务；不为每个评论角色重取重解析。单短来源启动成本更大时串行准备。

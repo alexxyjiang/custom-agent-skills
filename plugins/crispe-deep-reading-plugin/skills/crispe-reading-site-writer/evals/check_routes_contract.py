@@ -118,14 +118,14 @@ class RouteChecks(unittest.TestCase):
     def test_all_roles_reference_completion_and_efficiency_gates(self):
         import json
         plugin=SKILLS.parent
-        self.assertEqual(json.loads((plugin/".claude-plugin/plugin.json").read_text())["version"],"3.0.0")
+        self.assertEqual(json.loads((plugin/".claude-plugin/plugin.json").read_text())["version"],"3.1.0")
         paths=list(SKILLS.glob("*/SKILL.md"))
         self.assertEqual(len(paths),8)
         for path in paths:
             with self.subTest(role=path.parent.name):
                 text=path.read_text()
-                self.assertIn("version: 3.0.0",text)
-                self.assertIn('version: "3.0.0"',text)
+                self.assertIn("version: 3.1.0",text)
+                self.assertIn('version: "3.1.0"',text)
                 self.assertIn("handoffs-and-efficiency.md",text)
                 self.assertIn("T1 ≤ T0/10",text)
                 self.assertIn("total ≤10",text)

@@ -1,6 +1,9 @@
 # Original paper figures and screenshots / 论文原图与截图
 
 ## Selection / 选择
+For quasi-static auto-advancing source examples, see [readable source states](readable-source-states.md): needed capture when the automatic page/state advance interval is strictly <8 seconds; inherent animation/GIF and unchanged/manual content are excluded from this assistance rule. Static original-figure extraction remains valid for evidence needs independently of that threshold.
+准静态自动切换来源示例见[清晰状态](readable-source-states.md)：自动翻页/状态间隔严格<8秒且有需要才截，本身动画/GIF及不变/手动内容不按辅助规则触发；静态原图按证据需要仍可独立提取，不受此阈值限制。
+
 Inventory every figure/table mentioned in the narrative or used as evidence. Make slides self-contained: embed a key original figure/table directly with its main argument, or place a reference-only figure on one appendix slide, rather than asking the reader to open the paper. Use one unique occurrence per original; related groups of up to three may share an appendix page; reuse its target for repeated references and provide return links. Source links and a complete appendix supplement this presentation rather than replace it. Prioritize exact-version original assets, then embedded PDF artwork, then a faithful PDF region/page screenshot. HTML figure screenshots are a fallback when a PDF/asset is unavailable. Use host tools already available; the helper below optionally requires PyMuPDF. Do not fetch other paper full texts or silently install dependencies.
 清点叙事中提及或作为证据的每个图表。为让slides独立阅读，将重点完整图直接嵌入主论点，参考级图才放附录并从正文链接，不要求打开论文；每图唯一展示，可将至多三张关联图表组合一页，重复引用复用目标并提供回链。来源链接和完整附录是补充，不能代替当前讲解所需的图表。优先同版本原始资源，其次PDF内嵌图，再次忠实区域/整页截图；PDF/资源不可得才用HTML图截图。可用宿主工具，辅助脚本可选依赖PyMuPDF；不因此取其他全文或静默安装依赖。
 

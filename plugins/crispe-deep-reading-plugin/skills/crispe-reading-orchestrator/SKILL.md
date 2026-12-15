@@ -5,10 +5,10 @@ description: >-
   scope, source appraisal, evidence linking and optional site handoffs. Own global budgets,
   bounded real analysis/review agents and one reasoned synthesis. 阅读编排器：统一复杂论文、文档及混合集合的范围预算、
   纯来源最多5个、混合双池总计最多10个真实分析/评论 Agent、证据关联、主控综合与按需建站；不用于简单单来源或窄事实查询。
-version: "3.0.1"
+version: 3.1.0
 argument-hint: "[论文ID/链接/PDF路径或研究问题 / paper-ids|URLs|PDF-paths|research-question] (可选/optional) -- 指定精读目标或主题、阅读范围及输出语言 / specify reading targets or topic, scope and output language"
 metadata:
-  version: "3.0.1"
+  version: "3.1.0"
 compatibility: "Claude Code and OpenCode; paper/PDF reading and local file access; web lookup when in scope; reviewed local companion skills for selected phases. / 需要论文/PDF阅读及本地文件能力，按范围使用网页检索及已审本地协作技能。"
 ---
 
@@ -41,6 +41,12 @@ Act as the lead responsible for scope, shared artifacts and reasoned adjudicatio
 主控负责范围、共享产物及说理裁决。至少两篇/份实质获批论文/文档、较多业界资料（如三个产品）或问题本身复杂时，触发**纯来源总计 2–5 个真实分析子 Agent；复杂混合材料论文/非论文池各最多 5 个、总计最多 10 个**。逐来源精读和立场分析共用上限并跨阶段复用，阅读/评论不另增人数池、不嵌套。分析师负责理解，cross-link 负责关系，主控负责最终意见及理由，writer 按总览→有归因分论→综合呈现。流程授权有限派发，不授权新增来源；无可用或禁止子 Agent 时说明未满足要求，单 Agent 标记回退须先询问。
 
 ## [Instruction] / 执行步骤
+Use unfamiliar developers as the default audience, overridden by explicit user audience or established triggering context. Record this choice in the existing brief and propagate it once to analysts/reviewers/writer; no new mandatory field or extra confirmation is needed when context is clear. Expertise changes explanatory depth, not evidence or validation standards.
+默认受众为陌生开发人员，用户明确受众或已建立触发语境可覆盖；在既有简报记选择并一次递交分析/评论/writer，语境清楚不加必填字段或确认。专业程度改变解释深度，不改变证据和验证标准。
+
+Carry the actual audience knowledge into analyst/writer handoffs. For zero-background developers require concrete-task onboarding and source-native structure/experience examples before abstract synthesis. Apply the writer's [readability threshold](../crispe-reading-site-writer/references/readable-source-states.md) only as needed to quasi-static auto-advance <8 seconds, excluding inherent animations/GIFs and manual/static pages from this rule. Preserve declared capture interventions, source coverage and mock/effect distinctions; do not expand research or invent hover behavior for a visual fix.
+向分析/writer传真实受众知识；零背景开发者先具体任务入门和原生结构/体验例，再抽象综合。按writer[阅读阈值](../crispe-reading-site-writer/references/readable-source-states.md)只对准静态自动换页<8秒按需截，本身动画/GIF及手动/静态不适用此规则。保留截图干预、来源覆盖和mock/效果之别，不为视觉修复扩研究或编悬停行为。
+
 For uncached new sources, apply [cold-source reading](references/cold-source-reading.md): batch independent approved acquisition via host tools, prepare each local source once, pipeline ready reading/review branches and maintain per-source unread/inspected coverage. Do not require a prior reading report, skip full coverage, repeat parsing per downstream role or report preparation speed as semantic-reading speed. The optional preparation tool writes new private source packs only; it is not analytical-agent execution.
 无缓存新源按[首次阅读路径](references/cold-source-reading.md)：宿主工具批取独立获批来源、每本地源准备一次、就绪阅读/评论流水、逐源记未读/实读覆盖。不以已有报告为前提、不跳完整覆盖、不为下游重复解析、不把准备速度当语义阅读速度。可选工具只写新私有来源包，不算分析 Agent 执行。
 

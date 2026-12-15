@@ -5,10 +5,10 @@ description: >-
   formulas, code and original figures. Use for export slides to PDF, print reading deck,
   save presentation as PDF, 导出论文slides为PDF、打印精读网页、生成演示PDF。
   Does not read papers or redesign slide content / 不负责论文阅读或重新设计内容。
-version: "3.0.1"
+version: 3.1.0
 argument-hint: "[deck.html|URL] --output <file.pdf> (可选/optional) -- 指定论文演示网页和PDF输出 / identify the paper deck and PDF output"
 metadata:
-  version: "3.0.1"
+  version: "3.1.0"
 compatibility: "Claude Code and OpenCode; Python 3.9+, Playwright, pypdf and an installed sandbox-capable Chrome/Chromium; verified self-contained HTML deck. / 需要Python 3.9+、Playwright、pypdf、支持沙箱的已安装Chrome/Chromium及已核实自包含HTML演示。"
 ---
 

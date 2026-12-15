@@ -2,129 +2,131 @@
   "status": "agent-reviewed; not human acceptance or formal equivalence certification",
   "review_runs": [
     "ses_d9b86478bffeZzcdKjo1oDZtuA",
-    "ses_d9b83c46cffeUTYyrvZEKujntV"
+    "ses_d9b83c46cffeUTYyrvZEKujntV",
+    "ses_d87720f20ffer4pbSTKA9IxS4c",
+    "ses_d87637211ffek3mcDJTVOkEmN1"
   ],
   "skills": {
     "crispe-document-analyst": {
-      "sha256": "03b711eec55bc0c39dad27281fbd6ebe7e0949bef8a7bdf72b79db7856a0b55c",
-      "reviewer": "ses_d9b86478bffeZzcdKjo1oDZtuA",
-      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sha256": "e68bf88bcf0ad8e6f5de3ba1dd768f15964b7375e9aa86199e0c7bb210c323b4",
+      "reviewer": "ses_d87637211ffek3mcDJTVOkEmN1",
+      "notes": "Actual reviewer read all eight current definitions and docs/readability rules; identified legacy audience, missing attribution prose and report-only bundle conflict. Targeted re-review confirmed audience and attribution and report-only mode; coordinator then limited slide anchors to publication mode in both languages. No unresolved substantive difference claimed by coordinator; agent review is not formal/human certification.",
       "sections": {
         "Context": {
           "sha256": "1053f9509fd3805178e2ead830683e17b5ff21f8b9ae4b738791ade5d65dacd5",
           "verdict": "aligned",
-          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Role": {
           "sha256": "ee91a56f541e1e8b636adda18bd5e9bb06f6a84246ec0d0449850abaa818630f",
           "verdict": "aligned",
-          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Instruction": {
-          "sha256": "6207802395c24ed369294eba424890ec6d1b6b972db85dd0a9562413c5c73e75",
+          "sha256": "2f2fc2ccccddfdca1649f5a1afe0c980206bfd1342d0a0ebdf169f7e162a96ae",
           "verdict": "aligned",
-          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Specification": {
           "sha256": "39f4f6483c0a0d052ae7067f111c19d36f52ee002b0bdaa87933ca239262367b",
           "verdict": "aligned",
-          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Performance": {
           "sha256": "082f034c9c12eee11fd13737275f6767665a7c4df7332fe1e49ed07855d7609a",
           "verdict": "aligned",
-          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Example": {
           "sha256": "ace94fe807da3f622a83dcdbf9ded8a137c7e037853ceca035f6b9ce8c747af9",
           "verdict": "aligned",
-          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         }
       },
       "risk_review": {
-        "24da8f8ff5f96a882063ac5d30df25956c698412d4c4170a6676716d7d73c99a": "1–6 are English numbered steps; Chinese paragraph translations are unnumbered. Both preserve source scope, evidence status, ownership and no nested agents."
+        "442c970bed2d0ca7fc1945b2b578413f9b38b60215a0554444273d25be3bbb1c": "1–6 are English numbered steps; Chinese paragraph translations are unnumbered. Both preserve source scope, evidence status, ownership and no nested agents."
       }
     },
     "crispe-evidence-linker": {
-      "sha256": "009d517b3a9797945cdeab36b951875387027a900b792886f8bac8a1b36afbff",
-      "reviewer": "ses_d9b86478bffeZzcdKjo1oDZtuA",
-      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sha256": "d834277da9ca22ec26006bac84b173a48263e279d42419f2877535ec6987ae01",
+      "reviewer": "ses_d87637211ffek3mcDJTVOkEmN1",
+      "notes": "Actual reviewer read all eight current definitions and docs/readability rules; identified legacy audience, missing attribution prose and report-only bundle conflict. Targeted re-review confirmed audience and attribution and report-only mode; coordinator then limited slide anchors to publication mode in both languages. No unresolved substantive difference claimed by coordinator; agent review is not formal/human certification.",
       "sections": {
         "Context": {
           "sha256": "8391296d00ab486f129d3981e509fdf616811b0bd10752516f7948b5d148e30b",
           "verdict": "aligned",
-          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Role": {
-          "sha256": "5fcd089299b13bdc8d8163f91e6ca9dfcc9b338722fde903bdb869eaaa33ea48",
+          "sha256": "a3b4d3417e483cf3a5d95a9ba36c669c83fadcbda858040637423f8d9d33ecd7",
           "verdict": "aligned",
-          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Instruction": {
-          "sha256": "7c5d3f3606807f8a4bcaf471ddbd19bb06ae7a640d84e8f6964d688052fc3cd2",
+          "sha256": "6ffce511cf953490db8171dcc935bb13cac5f74e0b225118191762f3395058ae",
           "verdict": "aligned",
-          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Specification": {
-          "sha256": "e76ddf2a566ef193bd33e9a0e87cfdb43b99ae2c52cc762184bc32908947fd6e",
+          "sha256": "79507e671e1a50b0c3c9b8ac716209a22d67fabdebc2a9231e64b109caf389f9",
           "verdict": "aligned",
-          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Performance": {
           "sha256": "69c82d6b2284cdc6cd1aa3de6e5d5b887a3cb59904394bea01dbff0e94abc3c3",
           "verdict": "aligned",
-          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Example": {
           "sha256": "07fadf1381bfb35ad7f221a425ba695a26c9e05bc333f83b114976b7ff6e5e3a",
           "verdict": "aligned",
-          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         }
       },
       "risk_review": {
-        "588d1ecd63cf59e376a85be7f06f0a1f6a8e0c77c7241358eea93754d47688ad": "1–6 are step labels rather than numerical policy; each numbered instruction has a Chinese counterpart.",
-        "5f16910084bf2da40759852652974d1d8392117a26094c5a29d478653d472325": "Empty/unresolved preferable to invented links is translated with 优于编造; English not-style lexical polarity is not semantic opposition."
+        "83b7005bb1f6e43e5a38cc287370b987c88c4ec7e54dc6b6aed43763dfb15ec7": "1–6 are step labels rather than numerical policy; each numbered instruction has a Chinese counterpart.",
+        "6d0e98a0af00722bc290324fc3907faaf7dc54e6b13adcb545b0bd68dbc790aa": "Empty/unresolved preferable to invented links is translated with 优于编造; English not-style lexical polarity is not semantic opposition."
       }
     },
     "crispe-paper-analyst": {
-      "sha256": "e9c6cc70c1cbdf5a5d0d69f73b6d712dac9177062136edaa149e7ff9ec18abc8",
-      "reviewer": "ses_d9b86478bffeZzcdKjo1oDZtuA",
-      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sha256": "18f132a7bf1abad10054913edc31388d127333ff81e89b8492a305ade2fba3c5",
+      "reviewer": "ses_d87637211ffek3mcDJTVOkEmN1",
+      "notes": "Actual reviewer read all eight current definitions and docs/readability rules; identified legacy audience, missing attribution prose and report-only bundle conflict. Targeted re-review confirmed audience and attribution and report-only mode; coordinator then limited slide anchors to publication mode in both languages. No unresolved substantive difference claimed by coordinator; agent review is not formal/human certification.",
       "sections": {
         "Context": {
-          "sha256": "c503fb7fde9b07425ee3d515b68a715f801dc3a759fdf8d8c3207b70e336a6ea",
+          "sha256": "b6e671cb9297ac1f14e1fe6ab712eaab24be47445a4eb1236bb61e3ffbbe5f15",
           "verdict": "aligned",
-          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Role": {
           "sha256": "1a2280ca71b53e88f7b17a135e9d9b6aae1d161035c74ed03682edceaa2258f1",
           "verdict": "aligned",
-          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Instruction": {
-          "sha256": "dcb1bfa6e341e3608cd2ec89583c526a595559af86ede915e5152ad116a0bd55",
+          "sha256": "f1aa49da1611c1223ff36c5be89a1f041bd20c00accdfefee4c1b590a17753ac",
           "verdict": "aligned",
-          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Specification": {
           "sha256": "23677c29615c68c4fa97cd2e943002638b6bed2e4e60b3a4bfcf0f6e286f393e",
           "verdict": "aligned",
-          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Performance": {
           "sha256": "e9b79dbc70d5febbce2ac43130d9e6e0ce3796b677c9777f6a788f0e28d7c25c",
           "verdict": "aligned",
-          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Example": {
           "sha256": "6a290859741c5c15f5089199e59e7c8cd4a866cc03cc49c7d55c177b042a8fbb",
           "verdict": "aligned",
-          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         }
       },
       "risk_review": {
         "c61540b0fac6727c529318a71b43b2d1046fbffabcb5b1c252ef6b107156ba73": "The paired bilingual behavioral bullets preserve 1–4 scoring and required Introduction/Method/Conclusion; number detection skips mixed-language lines.",
-        "014780ce8368abd8aa96cc3b0d4ceaa844700192b38a0593f00795f79af457dd": "Chinese queue summary corresponds to the preceding English Context; applied-research audience is now explicitly paired below.",
+        "791f0d1dd25f9d707f520523ba7fd15500011bc796e8def5f7249b8bd75f843f": "Reviewed in whole-file context: numbered English steps versus unnumbered Chinese or Chinese-number representations are not mismatched quantities; role negations and conditions checked explicitly. Actual added default audience is overridable by established context in both languages. Excerpt: 用户按队列逐篇阅读论文，需要理解实际机制、定位技术重点并快速决定是否投入时间。默认面向不熟悉本文框架的开发人员；明确受众或已建立触发语境优先。优先实际影响与可迁移价值，按收益选择深入阅读。",
         "93b2c8a0cc9154a9555b90c983384529e61206182d6b1d3afcde37d0f07cc750": "Role Chinese follows in the adjacent paragraph; senior domain reviewer and comparative non-promotional purpose align.",
         "4e14352449c8648dce2a0f2559a098b28bf711dcce95a2557d7153ad5474fa52": "Source-resolution introductory Chinese paragraph follows the English paragraph.",
         "89b9002439c905ecc88951fc615662b3e6ca76f6d3b513284a5da7a80ca6655b": "Three source-input forms share the following Chinese paragraph; numbering is English list formatting, not additional quantitative policy.",
@@ -173,119 +175,119 @@
       }
     },
     "crispe-perspective-reviewer": {
-      "sha256": "6a1b3396726e12a7f9379b037262bbcea2b4a0fb4a11ad065c572f7e03ae2450",
-      "reviewer": "ses_d9b86478bffeZzcdKjo1oDZtuA",
-      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sha256": "226b49357fd54972376884f945c0833a94ffa71af61b764f6e8c6a573f6ba004",
+      "reviewer": "ses_d87637211ffek3mcDJTVOkEmN1",
+      "notes": "Actual reviewer read all eight current definitions and docs/readability rules; identified legacy audience, missing attribution prose and report-only bundle conflict. Targeted re-review confirmed audience and attribution and report-only mode; coordinator then limited slide anchors to publication mode in both languages. No unresolved substantive difference claimed by coordinator; agent review is not formal/human certification.",
       "sections": {
         "Context": {
           "sha256": "baaf4740ca54a7cb95e2dc45032c8e7cd54faa71fea927d948a5e10d341f143a",
           "verdict": "aligned",
-          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Role": {
           "sha256": "6d504dbdb0c5b27f1260893cb3bad00661b733eb3848078f8706b94a9f69b6b7",
           "verdict": "aligned",
-          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Instruction": {
           "sha256": "ec19057d9b3b4f8104b39725a1fbdfe22b7dc83448b5f4cafb2e402bf0587c7e",
           "verdict": "aligned",
-          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Specification": {
           "sha256": "6507dd87909b7604fbde3b9225db927a8362be9deb4908b7a130855765ebe195",
           "verdict": "aligned",
-          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Performance": {
           "sha256": "ca6cc7ecf9128aeec50886b024a79405187178db776190dbfaa841b0e85fe6c5",
           "verdict": "aligned",
-          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Example": {
           "sha256": "da244594def47337b6a31dbc40c48f2691a0010693a5229012af25e093a17930",
           "verdict": "aligned",
-          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         }
       },
       "risk_review": {}
     },
     "crispe-reading-orchestrator": {
-      "sha256": "7af296a5a7edbb8e7b4ee169a5d84e777cf4ad12f08d3422fb5ff6654f2a5a45",
-      "reviewer": "ses_d9b83c46cffeUTYyrvZEKujntV",
-      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sha256": "e3f23cdbc905c971856d384ff0abc1345e69e3e4ed7718346d8c266af44c8026",
+      "reviewer": "ses_d87637211ffek3mcDJTVOkEmN1",
+      "notes": "Actual reviewer read all eight current definitions and docs/readability rules; identified legacy audience, missing attribution prose and report-only bundle conflict. Targeted re-review confirmed audience and attribution and report-only mode; coordinator then limited slide anchors to publication mode in both languages. No unresolved substantive difference claimed by coordinator; agent review is not formal/human certification.",
       "sections": {
         "Context": {
           "sha256": "002b2491024b743368c2ce1b85fab61931662139095ffff35b4a5ce8bc0d8eeb",
           "verdict": "aligned",
-          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Role": {
           "sha256": "5d2c63f04dcb77adae10372f36d40f2edfa8f7bea724b7fda071a6130b62ff75",
           "verdict": "aligned",
-          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Instruction": {
-          "sha256": "a0641f11e22e62477f101928910f630e747fc7de95f281533d324adda60807ec",
+          "sha256": "d41e956e793b68b7f0216e943fae3e51b9f8e3a5702bbe01e4f6955636d73986",
           "verdict": "aligned",
-          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Specification": {
           "sha256": "c64f147040797d45b6b1f07d6f1153edc2b36257fe59999f3bbff4e7cee0bc6e",
           "verdict": "aligned",
-          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Performance": {
           "sha256": "005b1144d16dc590270d4b4ef019030af33b1f1e7710df98b89c20e359dd7dce",
           "verdict": "aligned",
-          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Example": {
           "sha256": "b9b0d3f550c08fe8eb4b964666faf03053bab4189f4e4f217bc8553d839403c8",
           "verdict": "aligned",
-          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         }
       },
       "risk_review": {
         "25c3afdbb0239a216a2c83bcfcda7a9bcf2ecbd671289fda980ca322dbda5d0f": "English says total at most ten in words; Chinese uses 10. Pure/mixed quotas and reused identities align.",
-        "b839608d80c90bb3cdf657803035cf1c0e7b42247c0369a8a7a4b3556246af40": "English ordered step labels 1–7 differ from unnumbered Chinese counterparts; actual budgets 20/3/20 and worker caps are shared.",
-        "e0b3f2112671077721ccd1ff15adb076149955f1c069b86f461da3d6b178075c": "Do not approve additional cited full text without naming is expressed 新增...须具名批准 in the example; both require approval."
+        "874de4e4f9f52453489d6d0e2e5db6bc133e4402b0dbb0e46949c313e2addf9a": "English ordered step labels 1–7 differ from unnumbered Chinese counterparts; actual budgets 20/3/20 and worker caps are shared.",
+        "85972f53b5505ea9d18801d94966fae22ece45f9fdce0f0f52a2ef5e0333d477": "Do not approve additional cited full text without naming is expressed 新增...须具名批准 in the example; both require approval."
       }
     },
     "crispe-reading-pdf-exporter": {
-      "sha256": "6514647e51c304648efa835abb98da83ce01fe0192a0c6cfb925a1b1f346bfc1",
-      "reviewer": "ses_d9b83c46cffeUTYyrvZEKujntV",
-      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sha256": "58163cb298f37e5819b07f626f739c189332068f530da9d1eb23f99d123104df",
+      "reviewer": "ses_d87637211ffek3mcDJTVOkEmN1",
+      "notes": "Actual reviewer read all eight current definitions and docs/readability rules; identified legacy audience, missing attribution prose and report-only bundle conflict. Targeted re-review confirmed audience and attribution and report-only mode; coordinator then limited slide anchors to publication mode in both languages. No unresolved substantive difference claimed by coordinator; agent review is not formal/human certification.",
       "sections": {
         "Context": {
           "sha256": "1293bbdd659dbc1e3c7e81c14e25c9a80a9809a59da64939908cdb7d2a95f890",
           "verdict": "aligned",
-          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Role": {
           "sha256": "c096cb74d85acf1558b72010c06f434dc10ee9f85f23e1a76470ddece30280ef",
           "verdict": "aligned",
-          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Instruction": {
-          "sha256": "819ccdc4b171b766623b919592b425cd05d45ba8d3fbed21ee4ffbf323af2edb",
+          "sha256": "7a730161d3605e1357bb812dbe05dd590090183e5cdf4d31ff627dabd3e79bd6",
           "verdict": "aligned",
-          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Specification": {
           "sha256": "a89a7a998e829b3347c3181d48d997967b3c3fe536aa7feff45afcd7c05d2866",
           "verdict": "aligned",
-          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Performance": {
           "sha256": "edc4db6deecf34d35cf6a6f29faf0a28577976ec09f7a7ee7b9c577316132d8e",
           "verdict": "aligned",
-          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Example": {
-          "sha256": "b2a16d3999eaff3e6ed336098edd8ee835ddd95b2ababf426ac04df38a0d8de2",
+          "sha256": "24601d7db4377a8ac62b34d9531b30f3db36a20c877819eedc6225004f433a07",
           "verdict": "aligned",
-          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         }
       },
       "risk_review": {
@@ -293,80 +295,84 @@
       }
     },
     "crispe-reading-router": {
-      "sha256": "d67c2ab6c0faf908e2a4c59de29b39d69c1ee8438819378e222dacdcff61b63b",
-      "reviewer": "ses_d9b83c46cffeUTYyrvZEKujntV",
-      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sha256": "97d2a5b5496d6800bf7d8ad32831ac795d2a493018510d78243e69cca46759ea",
+      "reviewer": "ses_d87637211ffek3mcDJTVOkEmN1",
+      "notes": "Actual reviewer read all eight current definitions and docs/readability rules; identified legacy audience, missing attribution prose and report-only bundle conflict. Targeted re-review confirmed audience and attribution and report-only mode; coordinator then limited slide anchors to publication mode in both languages. No unresolved substantive difference claimed by coordinator; agent review is not formal/human certification.",
       "sections": {
         "Context": {
           "sha256": "5f2469dac0156f075c5789048c9de09f4f2f0b4e3f53b104f73ab3e3b76ba47c",
           "verdict": "aligned",
-          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Role": {
           "sha256": "d855ee9b90cb32bd2c3ae1f890e23532a06d31d6c75b4bd61842ff18185a07bc",
           "verdict": "aligned",
-          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Instruction": {
-          "sha256": "e5c97cf9153eea101d82c35a618a0b06ca83eb534de83022adf12dcb4e4705dc",
+          "sha256": "a9aeb4b326c3c273f6b16679d17c3f556e5095397c8b5443168938b69e67ac74",
           "verdict": "aligned",
-          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Specification": {
           "sha256": "3b89ee519e8e74ea4bb44ac7fa0bf98bd8007401e5a3135d83bb47061af7a7d7",
           "verdict": "aligned",
-          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Performance": {
           "sha256": "ae77ee304ac8951a6bcd6a96f9c01d19c1d4ee9c38355c67c4f20f7bbccd3b3b",
           "verdict": "aligned",
-          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Example": {
-          "sha256": "bbc0df49c2cb1f2b220e7e371ddb91927ed00187b2b30561023532f4854434f8",
+          "sha256": "0e8c037dfb6c0e26c6134f0ee35e8d58aedb0ec5c7553850860b7a1adcbd399e",
           "verdict": "aligned",
-          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         }
       },
-      "risk_review": {}
+      "risk_review": {
+        "350790cfb18dd536fea0110765e130c1385d284a0d67a4b630f955d99ffdbbe0": "Reviewed in whole-file context: numbered English steps versus unnumbered Chinese or Chinese-number representations are not mismatched quantities; role negations and conditions checked explicitly. Actual added default audience is overridable by established context in both languages. Excerpt: 1. Reuse supplied goals, approved sources, locale, outputs and prior checkpoints. Deduplicate mirrors/translations; count independent substantive works only. Ask one focused question only if ambiguity changes route, scope or acceptance. Metadata iden"
+      }
     },
     "crispe-reading-site-writer": {
-      "sha256": "90796df1f502093092a22646ad021c62c8c2c8e90cc96d69b27b697d936e0fe2",
-      "reviewer": "ses_d9b83c46cffeUTYyrvZEKujntV",
-      "notes": "Actual read-only reviewer inspected full skill including preamble and six CRISPE sections, then re-read corrected definitions. Coordinator reviewed subsequent narrowly scoped corrections: evidence examples, explicit initial-document scope, measured-time claim constraint and structure-check instruction. Remaining heuristic findings individually explained; no formal/human certification.",
+      "sha256": "e5fc33c550e1014a8273dd4d82439202a67dabc101680c6d3f3f8fa2db472e73",
+      "reviewer": "ses_d87637211ffek3mcDJTVOkEmN1",
+      "notes": "Actual reviewer read all eight current definitions and docs/readability rules; identified legacy audience, missing attribution prose and report-only bundle conflict. Targeted re-review confirmed audience and attribution and report-only mode; coordinator then limited slide anchors to publication mode in both languages. No unresolved substantive difference claimed by coordinator; agent review is not formal/human certification.",
       "sections": {
         "Context": {
           "sha256": "94d4d4b4370d809145a7916578daa9c847bbf0e77e26f9fea65f67146531973a",
           "verdict": "aligned",
-          "reason": "Compared source type, scope and purpose; no paper/document substitution or unsupported completion."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Role": {
           "sha256": "b987bf218a0723d3816bc875479ece535680b929c0ca1cbe1e65e0f9468b9dd3",
           "verdict": "aligned",
-          "reason": "Compared ownership and exclusions; lead/reviewer/writer responsibilities remain distinct."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Instruction": {
-          "sha256": "79dce1918210a5b3a83b399100a9ad507d95810d260e42d61cdea39ecb781e25",
+          "sha256": "ab27d3d114f2aee7439e731b0812c4d960654ba698c5e148f6f19f1ccff848e4",
           "verdict": "aligned",
-          "reason": "Compared actions, dependencies, approvals, prohibitions, exception/fallback boundaries and new-source coverage rules after corrections."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Specification": {
           "sha256": "d6b4e782788793b426f9ff1be1c1f8971967e2096f80d2cf6be3e1bf1b324126",
           "verdict": "aligned",
-          "reason": "Compared outputs, score/field definitions, optional versus mandatory handoffs and examples/numbering contracts."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Performance": {
           "sha256": "eda09bf870aac6b7c9f96e76d5e4a48cbfc8a1cb43c84e0952c1aa7625a92cd3",
           "verdict": "aligned",
-          "reason": "Compared completion gates, worker quotas and limits of execution/evidence/efficiency claims."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         },
         "Example": {
-          "sha256": "a647bc031ca8f403ecf983b89f4bf509c656d7a8e079c6c33faee044ef66972a",
+          "sha256": "d64dfd7e08813356c9db66c5ceeb83b0a41ac244d13d757fb044312d5fc2bf24",
           "verdict": "aligned",
-          "reason": "Compared localized examples, quantitative conclusions, source labels and action order; corrected fictional paper positioning and AMU conclusion preserved."
+          "reason": "Whole-suite actual reviewer checked six-section obligations. New audience override, credit and report-only C2 corrections targeted-reviewed; final anchor applicability sentence checked directly in both languages by coordinator."
         }
       },
-      "risk_review": {}
+      "risk_review": {
+        "857b06f78b94820ec7e842492c561f95ffdef59dd98cf8b7908f4f8594282a29": "Actual whole-file reviewer confirmed the affected bilingual obligations: English numbered step labels and shared identifiers are not quantities omitted from unnumbered Chinese; negation is expressed with Chinese role/permission wording. Source-pool caps and strict automatic-advance <8s match. Excerpt: 1. Use the [task loading map](references/efficient-validation.md) before loading references. Read the contract for bundle edits, design for new/layout-changing decks, integration only for external authoring setup, and figure guidance only when visual"
+      }
     }
   }
 }

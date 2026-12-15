@@ -409,7 +409,9 @@ class AttributionChecks(unittest.TestCase):
     def test_chinese_only_entry(self):
         page = builder.render_entry(["zh-CN"])
         self.assertIn('由 ', page)
-        self.assertIn('crispe-deep-reading-plugin</a> 生成', page)
+        self.assertIn('crispe-deep-reading</a> 生成', page)
+        self.assertEqual(builder.SKILL_URL, 'https://github.com/alexxyjiang/custom-agent-skills/tree/master/plugins/crispe-deep-reading-plugin')
+        self.assertNotIn('crispe-deep-paper-reading</a>',page)
         self.assertEqual(page.count('href="' + builder.SKILL_URL + '"'), 1)
         self.assertNotIn('Generated with', page)
         self.assertIn(builder.SKILL_URL, page)

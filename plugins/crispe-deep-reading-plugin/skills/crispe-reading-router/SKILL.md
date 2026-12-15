@@ -6,9 +6,9 @@ description: >-
   to the proper analyst or reading orchestrator. 阅读分流入口：区分单篇论文、论文集合、简单/复杂非论文及混合材料，
   C0 前选分析师或编排器；不自行重复编排、阅读或生成网站，不用于窄事实查询或仅呈现修改。
   Only route; do not repeat orchestration, reading or generation. Not for narrow factual lookups or presentation-only edits.
-version: "3.0.1"
+version: 3.1.0
 metadata:
-  version: "3.0.1"
+  version: "3.1.0"
 compatibility: "Claude Code and OpenCode; host skill loading and supplied source metadata. / 宿主技能加载及已提供来源元数据。"
 ---
 
@@ -25,6 +25,9 @@ Do not recursively route downstream roles back to this entry. The current lead m
 不把下游角色递归送回入口；当前主控加载另一角色不等于新增 Agent 或重启来源授权。
 
 ## [Instruction] / 执行步骤
+Forward explicit audience knowledge or established context; otherwise default to developers unfamiliar with the framework. The router selects the knowledge level for explanation only, not a weaker reading route or extra scope approval.
+递交明确受众知识或已建立上下文，否则默认不熟悉框架的开发人员；此选择只调解释深度，不降低阅读标准或增加范围授权。
+
 1. Reuse supplied goals, approved sources, locale, outputs and prior checkpoints. Deduplicate mirrors/translations; count independent substantive works only. Ask one focused question only if ambiguity changes route, scope or acceptance. Metadata identification does not authorize full-text discovery.
    复用目标、获批来源、语言、产物及检查点；镜像/翻译去重，只数实质独立来源。歧义改变路线/范围/验收才一次问一题，识别元数据不授权全文发现。
 2. Apply [the five-scenario routes](references/scenarios.md). A simple single paper goes directly to `crispe-paper-analyst`; a simple single document goes to `crispe-document-analyst`. Two or more substantive sources, substantial industry comparison or independent complexity go to `crispe-reading-orchestrator`. One paper/document may therefore take the complex route. Mere requests for a site or PDF do not by themselves require research subagents.

@@ -6,10 +6,10 @@ description: >-
   阅读站点写作者：依据已完成论文、文档或混合研究生成集合首页、阅读网页与精读演示，支持中英文及教学示例；
   use for reading sites, analysis-to-slides or supplied reading templates, not generic UI, source analysis or PPT conversion.
   不代替来源分析，不用于普通 UI 或 PPT 转换。
-version: "3.0.1"
+version: 3.1.0
 argument-hint: "[project.<locale>.json路径 / project.<locale>.json-path] (可选/optional) -- 指定论文分析项目；可附模板路径、输出目录及中英文要求 / specify an analyzed-paper project, optional template path, output directory and Chinese/English preference"
 metadata:
-  version: "3.0.1"
+  version: "3.1.0"
 compatibility: "Claude Code and OpenCode; Python 3.9+ for the stdlib builder; reviewed local html-slides definition for generation; Chrome/Chromium and Playwright for browser checks. / 标准库构建器需Python 3.9+，生成需已审本地html-slides定义，浏览器检查需Chrome/Chromium及Playwright。"
 ---
 
@@ -32,6 +32,12 @@ Act as a paper-reading presentation author. Own the question/case → mechanism 
 担任论文精读演示作者，负责问题/实例→机制→代码状态→结果反例→局限的故事，单次调用html-slides写HTML。分析师负责理解评分、互链负责关系、PDF技能负责可选导出；不扩全文、不用美化补证据。
 
 ## [Instruction] / 执行步骤
+Default to developers unfamiliar with the source framework. Explicit audience requirements or a clearly established triggering context override this default; carry the actual knowledge level to the report/site, reduce already-known onboarding and retain relevant evidence and caveats. Do not assume expertise just because technical identifiers appear in the request.
+默认受众为不熟悉来源框架的开发人员；明确受众要求或已清楚建立的触发上下文可覆盖默认，报告/站点沿用真实知识水平，减少已知入门但保留证据局限。不因请求含技术标识就假定熟悉框架。
+
+For unfamiliar developers, use [readable source states](references/readable-source-states.md): start from a concrete task and screen changes, explain terms before architecture/adoption judgments, and pair incremental source diagrams with experience examples. Screenshot assistance applies as needed only to quasi-static slides with stable readable states and an automatic advance interval strictly <8 seconds; inherent animation/GIF/video and unchanged/manual pages are excluded from this threshold, not prohibited from separately requested evidence capture. Inspect actual timing and pause behavior, retain source/state/selector provenance, and never equate mocks with product evidence.
+面向不熟悉框架的开发人员，用[清晰来源状态](references/readable-source-states.md)：先具体任务及屏幕变化，术语先于架构/采用判断，增量原结构图与体验配讲。仅稳定准静态slides自动换页严格<8秒时按需截图；本身动画/GIF/视频和不变/手动页不适用该阈值，不禁止另行请求的证据捕获。查实际计时/暂停，保留来源/状态/selector溯源，不把mock当产品证据。
+
 1. Use the [task loading map](references/efficient-validation.md) before loading references. Read the contract for bundle edits, design for new/layout-changing decks, integration only for external authoring setup, and figure guidance only when visuals change. Load each required reference once per unchanged revision. Resolve/load html-slides for authoring; missing dependencies leave an explicit pending handoff.
    先按任务加载表选参考：改项目读契约，新建/改版读设计，外部配置才读集成，改图才读图表；同版本所需参考只加载一次。写作加载html-slides，缺依赖明确待交接。
 2. Inspect reports, exact source versions, claims, numeric 1–4 scores, examples and figures. Build substantive reading-first slides from actual analysis. Preserve approved scope, scientific caveats, original source metadata and stable ids; use [figure guidance](references/paper-figures.md) for all cited original graphics.

@@ -435,7 +435,7 @@ def render_attribution(locales):
     for locale in LOCALES:
         if locale not in locales:
             continue
-        link = f'<a href="{SKILL_URL}" target="_blank" rel="noopener noreferrer">crispe-deep-reading-plugin</a>'
+        link = f'<a href="{SKILL_URL}" target="_blank" rel="noopener noreferrer">crispe-deep-reading</a>'
         message = f'由 {link} 生成' if locale == "zh-CN" else f'Generated with {link}'
         messages.append(f'<p lang="{locale}">{message}</p>')
     return '<footer class="generator-credit">' + "".join(messages) + '</footer>'

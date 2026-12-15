@@ -7,9 +7,9 @@ description: >-
   评论员/多角度评审：针对已提供的论文、设计文档或获批业界资料，从指定角度据证说理、回应异议，供主 Agent 综合。
   Reviews existing evidence; does not replace full reading, cross-linking, orchestration or site writing.
   不代替全文分析、关系构建、编排或网站生成。
-version: "3.0.1"
+version: 3.1.0
 metadata:
-  version: "3.0.1"
+  version: "3.1.0"
 compatibility: "Claude Code and OpenCode; supplied evidence/report reading; optional host subagents managed by the caller. / 读取给定证据与报告；真实子 Agent 由调用方管理。"
 ---
 

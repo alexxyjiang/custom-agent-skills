@@ -5,9 +5,9 @@ description: >-
   product material with source-native coverage and evidence. Use for document deep reading,
   understanding a proposal or extracting verified capabilities; not full academic paper appraisal.
   非论文来源分析师：精读设计/架构文档、规范、文章及获批产品资料，区分愿景、草案、实现、实测与未知；不编论文结构。
-version: "3.0.1"
+version: 3.1.0
 metadata:
-  version: "3.0.1"
+  version: "3.1.0"
 compatibility: "Claude Code and OpenCode; available local/HTTP source reading under approved scope. / 按获批范围使用现有本地或 HTTP 阅读能力。"
 ---
 
@@ -22,6 +22,12 @@ Own C1 appraisal for non-paper sources or a direct simple-document report. Recon
 负责非论文 C1 或直接简单文档报告，重构真实主张/机制、审证并记录局限；不管集合派发、跨来源关系、评论裁决、HTML/PDF。真正论文仍归论文分析师，主控逐来源选标准。
 
 ## [Instruction] / 执行步骤
+Default to developers unfamiliar with the source framework, unless the explicit audience or established task context indicates otherwise. State/forward the chosen knowledge level, explain first-use terms with concrete tasks, and omit redundant onboarding only when that context supports it; never omit substantive evidence or uncertainty.
+默认面向不熟悉框架的开发人员，明确受众或已建立任务上下文可调整；说明/递交所选知识水平，用具体任务解释首用术语，只有语境支持才省重复入门，不能省实质证据和未知。
+
+If source examples change too quickly for an unfamiliar reader, inspect whether they are inherent motion, unchanged/manual content or quasi-static automatically advanced states. For the last category, an automatic page/state advance interval strictly below 8 seconds merits needed screenshots under [the writer policy](../crispe-reading-site-writer/references/readable-source-states.md). Record state/selector/timing and required diagram/experience evidence in the source report; do not infer hover pause or substitute screenshot extraction for source understanding. Explain unfamiliar terms from concrete tasks before abstract conclusions.
+来源示例对陌生读者过快时，先辨本身运动、不变/手动、准静态自动换页；最后一类自动翻页/换状态间隔严格小于8秒时按[writer规则](../crispe-reading-site-writer/references/readable-source-states.md)按需截图。报告记状态/selector/计时及所需结构/体验证据，不推定悬停暂停、不以提取代理解。术语用具体任务先解释，再下抽象结论。
+
 For first-time documents use [cold-source reading](../crispe-reading-orchestrator/references/cold-source-reading.md): one preserved snapshot, one section/text index and complete bounded blocks; batch supported contiguous reading and record real coverage during the first pass. Static HTML extraction leaves scripts, figures, tables and interaction states requiring original/browser inspection. Prepared blocks remain unread; independent sources can be acquired/prepared in bounded parallel while this source is read. Do not wait on unrelated slow sources or relaunch parsing per reviewer.
 首次文档按[新源路径](../crispe-reading-orchestrator/references/cold-source-reading.md)：一个保留快照、一次章节文本索引及完整有界块；工具支持时批读连续块并首遍记录真实覆盖。静态 HTML 提取不替代脚本、图表和交互状态的原件/浏览器检查；准备块仍未读。独立来源可在本源阅读时有界并取/准备，不等无关慢源、不为评论员重解析。
 
