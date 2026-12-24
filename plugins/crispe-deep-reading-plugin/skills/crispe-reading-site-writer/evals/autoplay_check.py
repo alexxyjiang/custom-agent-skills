@@ -25,7 +25,7 @@ def main():
         if args.real_time:
             page.locator("#playback-speed").select_option("5000")
             page.locator("#autoplay").click()
-            assert page.locator("#playback-status").inner_text()
+            assert page.locator("#countdown").is_visible() and page.locator("#countdown").inner_text().startswith("⏱️")
             page.wait_for_function("id=>document.querySelector('.slide.active').id!==id",arg=ids[0],timeout=8000)
             page.locator("#autoplay").click()
             page.evaluate("""() => {const d=document.createElement('details');d.id='dynamic-probe';d.innerHTML='<summary>Probe</summary><p>Details</p>';document.querySelector('.slide.active .slide-body').append(d);d.open=true;}""")

@@ -12,36 +12,54 @@ let current = 0;
 const autoplay = document.querySelector("#autoplay");
 const speed = document.querySelector("#playback-speed");
 const zh = document.documentElement.lang === "zh-CN";
+const ui = JSON.parse(document.querySelector("#ui-labels").textContent);
 let playing = false, timer = null, deadline = 0;
-const playbackStatus = document.createElement("span");
-playbackStatus.id = "playback-status";
-playbackStatus.setAttribute("role", "status");
-playbackStatus.setAttribute("aria-live", "off");
-autoplay.insertAdjacentElement("afterend", playbackStatus);
+const playbackStatus = document.querySelector("#playback-status");
+const countdown = document.querySelector("#countdown");
+function clockText(seconds) {
+  seconds = Math.max(0, Math.floor(seconds));
+  return `⏱️ ${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+}
+let elapsedStart = null, elapsedTotal = 0, elapsedRunning = false;
+const elapsed = document.querySelector("#elapsed");
+let elapsedFrame = null;
+function updateElapsed() {
+  cancelAnimationFrame(elapsedFrame);
+  elapsed.textContent = clockText((elapsedTotal + (elapsedRunning ? performance.now() - elapsedStart : 0)) / 1000);
+  elapsed.setAttribute("aria-pressed", String(elapsedRunning));
+  if (elapsedRunning) elapsedFrame = requestAnimationFrame(updateElapsed);
+}
+function toggleElapsed() {
+  if (!window.paperSlidesReady || printMode) return;
+  if (elapsedRunning) elapsedTotal += performance.now() - elapsedStart;
+  else elapsedStart = performance.now();
+  elapsedRunning = !elapsedRunning;
+  updateElapsed();
+}
+elapsed.addEventListener("click", event => { event.stopPropagation(); toggleElapsed(); });
+document.addEventListener("click", () => {
+  if (!window.paperSlidesReady || printMode || elapsedRunning) return;
+  toggleElapsed();
+});
+addEventListener("pagehide", () => cancelAnimationFrame(elapsedFrame));
+addEventListener("pageshow", updateElapsed);
 function duration() {
   const value = Number(speed.value);
   return [5000, 15000, 30000, 60000].includes(value) ? value : 15000;
 }
 function holdReason() {
-  if (document.hidden) return zh ? "等待返回页面" : "Waiting for visible tab";
-  if (toc.open || viewer.open) return zh ? "等待关闭弹窗" : "Waiting for dialog";
-  if (slides[current]?.querySelector("details[open]")) return zh ? "等待收起详情" : "Waiting for details";
+  if (document.hidden) return ui.waiting_tab;
+  if (toc.open || viewer.open) return ui.waiting_dialog;
+  if (slides[current]?.querySelector("details[open]")) return ui.waiting_details;
   return "";
 }
 function updatePlaybackStatus(reason = holdReason()) {
   autoplay.setAttribute("aria-pressed", String(playing));
-  autoplay.textContent = playing ? (zh ? "暂停播放" : "Pause") : (zh ? "自动播放" : "Autoplay");
-  if (!playing) {
-    playbackStatus.textContent = "";
-    autoplay.dataset.state = "paused";
-  } else if (reason) {
-    playbackStatus.textContent = reason;
-    autoplay.dataset.state = "waiting";
-  } else {
-    const seconds = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
-    playbackStatus.textContent = zh ? `${seconds}s 后翻页` : `Next in ${seconds}s`;
-    autoplay.dataset.state = "playing";
-  }
+  autoplay.textContent = playing ? ui.pause : ui.autoplay;
+  countdown.hidden = !playing;
+  playbackStatus.textContent = playing ? reason : "";
+  countdown.textContent = clockText(deadline ? Math.ceil((deadline - performance.now()) / 1000) : duration() / 1000);
+  autoplay.dataset.state = !playing ? "paused" : reason ? "waiting" : "playing";
 }
 function clearPlaybackTimer() { clearTimeout(timer); timer = null; }
 function pause() {
@@ -99,11 +117,12 @@ function updateReadingUI(index, updateHash = true) {
   const oldFocus = document.activeElement?.closest(".slide");
   current = Math.max(0, Math.min(slides.length - 1, index));
   slides.forEach((s, i) => { const active = i === current; s.classList.toggle("active", active); s.inert = !active; s.setAttribute("aria-hidden", String(!active)); });
+  document.querySelector("#chapter").textContent = slides[current].querySelector("header .badge").textContent;
   document.title = slides[current].dataset.slideHeading || slides[current].getAttribute("aria-label");
   prev.disabled = current === 0; next.disabled = current === slides.length - 1;
   const digits=String(slides.length).length;
   const pageNumber=String(current+1).padStart(digits,"0"), total=String(slides.length);
-  document.querySelector("#page").textContent = `${pageNumber} / ${total}`;
+  document.querySelector("#page").textContent = `${pageNumber}/${total}`;
   slides[current].querySelector("header > span:last-child").textContent = `${pageNumber} / ${total}`;
   const progress = document.querySelector("#progress"); progress.max = slides.length; progress.value = current + 1;
   if (updateHash) { try { history.replaceState(null, "", "#" + slides[current].id); } catch (_) {} }
@@ -203,8 +222,73 @@ document.querySelectorAll(".zoom").forEach(button => button.addEventListener("cl
   enlargedImage.src = source.currentSrc || source.src; enlargedImage.alt = source.alt;
   viewer.showModal(); setImageScale(); schedule();
 }));
+const themeButton = document.querySelector("#theme");
+function updateTheme() {
+  themeButton.setAttribute("aria-label", `${ui.theme}: ${ui[document.body.dataset.theme]}`);
+}
+themeButton.addEventListener("click", () => {
+  document.body.dataset.theme = document.body.dataset.theme === "blue" ? "yellow" : "blue";
+  updateTheme();
+});
+updateTheme();
+const laser = document.querySelector("#laser"), laserDot = document.querySelector("#laser-dot");
+let lastLaserPointer = null;
+function hideLaser() { laserDot.hidden = true; }
+function positionLaser(event) {
+  lastLaserPointer = {x:event.clientX, y:event.clientY, target:event.target, type:event.pointerType};
+  const content = event.target.closest?.("section.slide.active");
+  const showDot = !printMode && laser.getAttribute("aria-pressed") === "true" && content && !event.target.closest("header, #top-bar, #bottom-bar, dialog") && !toc.open && !viewer.open && event.pointerType !== "touch";
+  laserDot.hidden = !showDot;
+  if (showDot) laserDot.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+}
+function refreshLaser() {
+  document.body.classList.toggle("laser-enabled", laser.getAttribute("aria-pressed") === "true");
+  if (!lastLaserPointer) { hideLaser(); return; }
+  const point = lastLaserPointer;
+  positionLaser({clientX:point.x, clientY:point.y, target:document.elementFromPoint(point.x, point.y) || document.body, pointerType:point.type});
+}
+laser.addEventListener("click", () => {
+  laser.setAttribute("aria-pressed", String(laser.getAttribute("aria-pressed") !== "true"));
+  refreshLaser();
+});
+// Direct compositor translation, no easing, per-move layout reads or delayed animation loop.
+addEventListener("pointermove", positionLaser, {passive:true});
+if ("onpointerrawupdate" in window) addEventListener("pointerrawupdate", positionLaser, {passive:true});
+addEventListener("pointerout", event => { if (!event.relatedTarget) { lastLaserPointer = null; hideLaser(); } });
+addEventListener("blur", hideLaser);
+addEventListener("resize", refreshLaser);
+new MutationObserver(refreshLaser).observe(toc, {attributes:true, attributeFilter:["open"]});
+new MutationObserver(refreshLaser).observe(viewer, {attributes:true, attributeFilter:["open"]});
+const fullscreen = document.querySelector("#fullscreen");
+function updateFullscreen() {
+  const enabled = !!document.fullscreenElement;
+  fullscreen.setAttribute("aria-pressed", String(enabled));
+  fullscreen.setAttribute("aria-label", enabled ? ui.exit_fullscreen : ui.fullscreen);
+}
+fullscreen.addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch (_) { playbackStatus.textContent = ui.fullscreen_error; }
+});
+document.addEventListener("fullscreenchange", updateFullscreen);
+updateFullscreen();
+function readingNext(delta) {
+  if (revealReady) { if (delta > 0) Reveal.next(); else Reveal.prev(); }
+  else show(current + delta);
+}
 addEventListener("keydown", e => {
   if (toc.open || viewer.open || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT|PRE|CODE/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (printMode || e.repeat) return;
+  const action = {o:"contents",p:"prev",n:"next",s:"laser",d:"pdf-export",f:"fullscreen",a:"autoplay",t:"theme",l:"language"}[e.key.toLowerCase()];
+  if (action) {
+    const control = action === "language" ? document.querySelector("#top-bar .language-switch") : document.getElementById(action);
+    if (control) { e.preventDefault(); if(action === "next") show(current + 1); else if(action === "prev") show(current - 1); else control.click(); }
+    return;
+  }
+  if (["ArrowLeft", "ArrowRight"].includes(e.key) || (e.key === " " && !/BUTTON|A|SUMMARY/.test(e.target.tagName))) {
+    e.preventDefault(); readingNext(e.key === "ArrowLeft" ? -1 : 1); return;
+  }
   if (e.key === "Home" || e.key === "End") { e.preventDefault(); show(e.key === "Home" ? 0 : slides.length - 1); }
 });
 addEventListener("hashchange", () => show(hashIndex(), false));
@@ -214,7 +298,7 @@ Reveal.initialize({
   transition:"none",backgroundTransition:"none",navigationMode:"linear",touch:true,scrollActivationWidth:0,
   autoSlide:0,loop:false,overview:false,help:false,pause:false,
   pdfSeparateFragments:false,pdfMaxPagesPerSlide:1,pdfPageHeightOffset:0,
-  keyboardCondition: event => !toc.open && !viewer.open && !/INPUT|TEXTAREA|SELECT|PRE|CODE/.test(event.target.tagName),
+  keyboard:false, // One keyboard owner prevents duplicate Reveal navigation/fullscreen shortcuts.
   plugins:[] // Prism and KaTeX are deliberately independent of RevealHighlight.
 }).then(async () => {
   revealReady = true;

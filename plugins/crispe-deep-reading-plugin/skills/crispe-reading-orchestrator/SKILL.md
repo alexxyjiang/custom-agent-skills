@@ -5,10 +5,10 @@ description: >-
   scope, source appraisal, evidence linking and optional site handoffs. Own global budgets,
   bounded real analysis/review agents and one reasoned synthesis. 阅读编排器：统一复杂论文、文档及混合集合的范围预算、
   纯来源最多5个、混合双池总计最多10个真实分析/评论 Agent、证据关联、主控综合与按需建站；不用于简单单来源或窄事实查询。
-version: 3.1.0
+version: 3.2.0
 argument-hint: "[论文ID/链接/PDF路径或研究问题 / paper-ids|URLs|PDF-paths|research-question] (可选/optional) -- 指定精读目标或主题、阅读范围及输出语言 / specify reading targets or topic, scope and output language"
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 compatibility: "Claude Code and OpenCode; paper/PDF reading and local file access; web lookup when in scope; reviewed local companion skills for selected phases. / 需要论文/PDF阅读及本地文件能力，按范围使用网页检索及已审本地协作技能。"
 ---
 

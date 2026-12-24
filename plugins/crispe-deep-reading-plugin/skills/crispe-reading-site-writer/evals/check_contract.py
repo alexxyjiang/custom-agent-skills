@@ -27,10 +27,10 @@ class ContractChecks(unittest.TestCase):
     def test_contextual_home_label(self):
         paper=self.data["papers"][0]
         default=builder.render_paper(paper,self.data,BASE)
-        self.assertIn('href="index.html">阅读首页</a>',default)
+        self.assertIn('href="index.html" aria-label="阅读首页"',default)
         self.assertNotIn('href="index.html">论文集合</a>',default)
         self.data["collection_label"]="研究首页"
-        self.assertIn('href="index.html">研究首页</a>',builder.render_paper(paper,self.data,BASE))
+        self.assertIn('href="index.html" aria-label="研究首页"',builder.render_paper(paper,self.data,BASE))
 
     def test_paper_tagline_is_fixed(self):
         self.assertIn('>READ・THINK・PRESENTATION</p>',builder.render_index(self.data))

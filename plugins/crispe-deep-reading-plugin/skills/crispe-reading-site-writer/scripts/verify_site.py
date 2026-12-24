@@ -81,6 +81,7 @@ def main():
     from playwright.sync_api import sync_playwright
     bounds=load_module("bounds",SKILL/"evals/browser_check.py").BOUNDS
     check_image_view=load_module("image_view",SKILL/"evals/image_view_check.py").check_image_view
+    validate_navigation=load_module("navigation_locale",SKILL/"scripts/navigation_locale.py").validate_navigation
     entries=dict(previous.get("entries",{}));results=[];started=time.perf_counter()
     with sync_playwright() as pw:
         browser=None
@@ -126,7 +127,7 @@ def main():
                                 if target.fragment and ('id="'+target.fragment+'"') not in documents.get(str(destination.relative_to(site)),""):raise ValueError("Missing canonical link anchor")
                         if page.locator("section.slide.active .figure-layout[data-layout-status=overflow],section.slide.active[data-math-layout-status=overflow]").count():raise ValueError("Layout no-fit status")
                     if level!="content":
-                        home=page.locator('#bottom-bar a[href="index.html"]')
+                        home=page.locator('#top-bar a[href="index.html"]')
                         assert home.inner_text().strip() and home.inner_text().strip()!="论文集合", "Use context-appropriate home navigation"
                         page.locator("#contents").click();assert page.locator("#toc").evaluate("e=>e.open")
                         for item in page.locator("#toc .source-outline li").all():

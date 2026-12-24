@@ -55,3 +55,6 @@ For independent frozen decks/locales, dispatch bounded verification workers with
 ## Efficiency target and measured scope / 效率目标与实测范围
 Use the role-specific strategies in the orchestrator handoff/efficiency contract. `evals/efficiency_check.py` measures repeated frozen rendering and `evals/optimization_check.py` measures/checks verification reuse and invalidation. The local measurements and limitations are in `evals/efficiency-results.md`; do not generalize those cache-specific ratios to new-source reading or end-to-end worker performance. Necessary source/figure/semantic gates cannot be removed to reach T1≤T0/10.
 按编排交接/提效契约逐角色优化；两个效率脚本分别实测重复冻结渲染、验证复用及失效，结果和限制见 `evals/efficiency-results.md`。缓存比率不外推新来源阅读或 worker 端到端，必要来源/原图/语义门槛不能为十分之一删掉。
+
+Shared navigation/runtime changes require navigation_locale.py and evals/navigation_check.py across both generated locales, both themes and desktop/phone stage sizes. Check every button/key, single-locale language omission, post-click elapsed and independent autoplay countdown; retain applicable autoplay/layout regressions.
+共享导航/运行改动须运行语言校验及navigation_check.py，覆盖生成中英、双主题和桌面/手机画布；逐按钮/快捷键、单语省略语言、首次点击计时及独立自动播放倒计时，保留相关播放/布局回归。

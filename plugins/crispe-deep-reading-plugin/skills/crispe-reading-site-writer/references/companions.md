@@ -61,3 +61,6 @@ Record `available`, `missing`, or `installed-but-unusable` with the actual limit
 
 Example: `<skill> | missing | <repository and definition links above> | <affected subtask>`. Explain that installation is optional and has not occurred; an explicit setup request requires review of an immutable source revision, required files, installer version and destination before providing a concrete local-checkout command. Never auto-install or update global copies.
 提示示例同上，说明安装可选且尚未进行；明确配置请求先审固定版本、文件、安装器及目标，才给本地检出实际命令；不自动安装或更新全局。
+
+Presentation chrome follows [navigation.md](navigation.md); hand off the exact localized label/shortcut and theme/clock contract to html-slides without adopting its default controls.
+演示框架按导航契约，将准确本地化标签/快捷键及主题/计时约定交html-slides，不采用默认控件。

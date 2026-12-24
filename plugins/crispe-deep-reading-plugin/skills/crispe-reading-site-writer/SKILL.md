@@ -6,10 +6,10 @@ description: >-
   阅读站点写作者：依据已完成论文、文档或混合研究生成集合首页、阅读网页与精读演示，支持中英文及教学示例；
   use for reading sites, analysis-to-slides or supplied reading templates, not generic UI, source analysis or PPT conversion.
   不代替来源分析，不用于普通 UI 或 PPT 转换。
-version: 3.1.0
+version: 3.2.0
 argument-hint: "[project.<locale>.json路径 / project.<locale>.json-path] (可选/optional) -- 指定论文分析项目；可附模板路径、输出目录及中英文要求 / specify an analyzed-paper project, optional template path, output directory and Chinese/English preference"
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 compatibility: "Claude Code and OpenCode; Python 3.9+ for the stdlib builder; reviewed local html-slides definition for generation; Chrome/Chromium and Playwright for browser checks. / 标准库构建器需Python 3.9+，生成需已审本地html-slides定义，浏览器检查需Chrome/Chromium及Playwright。"
 ---
 
@@ -66,6 +66,10 @@ figures最多组合三张有关联的原图，figure_group_context说明共同�
 
 Independent per-paper/locale authoring or checks may run concurrently from a frozen merged bundle and anchor plan, using distinct staging/cache/report paths. Reuse passed checks first; final collection/links are integrated by one coordinator only after workers finish.
 固定合并项目和锚点计划后，独立论文/语言写作验证可并行，暂存/缓存/报告路径分离；先复用通过检查，worker完成后单主控集成最终集合与链接。
+
+## Presentation controls / 演示控件
+Follow [the navigation contract](references/navigation.md) for the reference-inspired top/bottom bars, exact localized labels, shortcut-only footer legend, blue/yellow themes, laser, fullscreen and independent clocks. Validate static and post-interaction navigation against the page locale; never introduce unapproved controls.
+按[导航契约](references/navigation.md)实现参考风格上下工具栏、准确本地化文案、仅底部快捷键说明、蓝黄主题、激光笔、全屏与独立时钟；校验静态及交互后导航与页面语言一致，不添加未获准控件。
 
 ## [Specification] / 输出规范
 Maintain paired Chinese/English skill/reference prose with supported presentation locales limited to zh-CN/en-US. Explicit output language wins; otherwise mirror the user. Deliver locale-qualified project bundles, reports/assets, root index.html (single-locale redirect with fallback or multilingual chooser), locale/index.html and locale/paper-id.html. Language switching retains the current slide. The collection requires evidence-backed numeric scores; TOC reuses paper.summary.

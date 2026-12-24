@@ -12,6 +12,27 @@ from urllib.parse import urlparse
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 ROOT = Path(__file__).resolve().parents[1]
 LOCALES = {"zh-CN": "中文", "en-US": "English"}
+UI_LABELS = {
+    "zh-CN": {"autoplay":"自动播放", "pause":"暂停播放", "overview":"总览", "prev":"上一页", "next":"下一页", "laser":"激光笔", "theme":"主题", "language":"语言", "pdf":"PDF", "fullscreen":"全屏", "exit_fullscreen":"退出全屏", "speed":"每页时长", "elapsed":"经过时间", "countdown":"自动播放倒计时", "tools":"演示工具", "navigation":"阅读导航", "progress":"阅读进度", "blue":"蓝色主题", "yellow":"黄色主题", "waiting_tab":"等待返回页面", "waiting_dialog":"等待关闭弹窗", "waiting_details":"等待收起详情", "fullscreen_error":"无法切换全屏，请使用浏览器全屏功能", "keys":"快捷键", "close":"关闭", "home":"阅读首页"},
+    "en-US": {"autoplay":"Autoplay", "pause":"Pause", "overview":"Overview", "prev":"Prev", "next":"Next", "laser":"Laser", "theme":"Theme", "language":"Language", "pdf":"PDF", "fullscreen":"Fullscreen", "exit_fullscreen":"Exit fullscreen", "speed":"Time per slide", "elapsed":"Elapsed time", "countdown":"Autoplay countdown", "tools":"Presentation tools", "navigation":"Reading navigation", "progress":"Reading progress", "blue":"Blue theme", "yellow":"Yellow theme", "waiting_tab":"Waiting for visible tab", "waiting_dialog":"Waiting for dialog", "waiting_details":"Waiting for details", "fullscreen_error":"Unable to switch fullscreen; use browser fullscreen", "keys":"Keys", "close":"Close", "home":"Reading home"},
+}
+
+
+def deck_language_link(alternate, paper_id, locale):
+    if not alternate:
+        return ""
+    target = str(Path(alternate).parent / f"{paper_id}.html")
+    destination_locale = Path(alternate).parent.name
+    require(destination_locale in LOCALES, "Unknown alternate locale")
+    return f'<a class="language-switch" data-ui="language" href="{text(target)}" hreflang="{destination_locale}">{UI_LABELS[locale]["language"]}</a>'
+
+
+def keyboard_help(locale, multilingual):
+    labels = UI_LABELS[locale]
+    keys = [("overview","O"),("prev","P / ←"),("next","Space / N / →"),("laser","S"),("pdf","D"),("fullscreen","F"),("autoplay","A"),("theme","T")]
+    if multilingual: keys.append(("language","L"))
+    return labels["keys"] + ": " + " · ".join(f'{labels[name]} ({key})' for name,key in keys)
+
 SKILL_URL = "https://github.com/alexxyjiang/custom-agent-skills/tree/master/plugins/crispe-deep-reading-plugin"
 
 def require(condition, message):
@@ -425,10 +446,19 @@ def render_paper(paper, data, base, alternate=None):
         targets = " / ".join(f'<a href="#slide-{text(sid)}">{text(item["title"])}</a>' for sid in item["slide_ids"])
         outline_items.append(f'<li data-source-id="{text(item["id"])}" data-coverage="{text(item["coverage"])}">{targets} {text(item.get("note", ""))}</li>')
     outline_html = f'<aside class="source-outline"><p>{text(outline["label"])}</p><ul>{"".join(outline_items)}</ul></aside>' if outline_items else ""
-    replacements = {"LANG": data["language"], "TITLE": text(paper["title"]), "SLIDES": "".join(sections), "TOC": "".join(toc), "OUTLINE": outline_html, "CSS": presentation_css(), "JS": (ROOT / "assets/deck.js").read_text(), "SUMMARY": text(paper["summary"]), "HOME": text(data.get("collection_label", "阅读首页" if zh else "Reading home")), "CONTENTS": "目录" if zh else "Contents", "CLOSE": "关闭" if zh else "Close", "PREV": "上一页" if zh else "Previous", "NEXT": "下一页" if zh else "Next", "PLAY": "自动播放" if zh else "Autoplay", "SPEED": "每页时长" if zh else "Time per slide", "IMAGEVIEW": "原图查看" if zh else "Original image viewer", "IMAGESIZE": "显示" if zh else "View", "IMAGEFIT": "完整适配" if zh else "Fit entire image", "LANGUAGE": language_link(alternate, paper["id"])}
+    labels = UI_LABELS[data["language"]]
+    replacements = {"LANG": data["language"], "TITLE": text(paper["title"]), "SLIDES": "".join(sections), "TOC": "".join(toc), "OUTLINE": outline_html, "CSS": presentation_css(), "JS": (ROOT / "assets/deck.js").read_text(), "SUMMARY": text(paper["summary"]), "HOME": text(data.get("collection_label", labels["home"])), "CONTENTS": labels["overview"], "CLOSE": labels["close"], "PREV": labels["prev"], "NEXT": labels["next"], "PLAY": labels["autoplay"], "SPEED": labels["speed"], "IMAGEVIEW": "原图查看" if zh else "Original image viewer", "IMAGESIZE": "显示" if zh else "View", "IMAGEFIT": "完整适配" if zh else "Fit entire image", "LANGUAGE": deck_language_link(alternate, paper["id"], data["language"]), "UI": json.dumps(labels, ensure_ascii=True), "KEYS": text(keyboard_help(data["language"], bool(alternate)))}
+    for name in ["theme", "laser", "fullscreen", "elapsed", "countdown", "tools", "navigation", "progress"]:
+        replacements[name.upper()] = labels[name]
     replacements["JS"] = presentation_js() + "\n" + (ROOT / "assets/figure-layout.js").read_text() + "\n" + (ROOT / "assets/math-layout.js").read_text() + "\n" + replacements["JS"]
     # Single pass: inserted research text cannot turn into template directives.
-    return re.sub(r"@@([A-Z]+)@@", lambda m: replacements[m[1]], template)
+    rendered = re.sub(r"@@([A-Z]+)@@", lambda m: replacements[m[1]], template)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("navigation_locale", ROOT / "scripts/navigation_locale.py")
+    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    validate_navigation = module.validate_navigation
+    validate_navigation(rendered, data["language"])
+    return rendered
 
 def render_attribution(locales):
     messages = []

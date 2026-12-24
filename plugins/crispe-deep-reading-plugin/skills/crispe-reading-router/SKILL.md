@@ -6,9 +6,9 @@ description: >-
   to the proper analyst or reading orchestrator. 阅读分流入口：区分单篇论文、论文集合、简单/复杂非论文及混合材料，
   C0 前选分析师或编排器；不自行重复编排、阅读或生成网站，不用于窄事实查询或仅呈现修改。
   Only route; do not repeat orchestration, reading or generation. Not for narrow factual lookups or presentation-only edits.
-version: 3.1.0
+version: 3.2.0
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 compatibility: "Claude Code and OpenCode; host skill loading and supplied source metadata. / 宿主技能加载及已提供来源元数据。"
 ---
 

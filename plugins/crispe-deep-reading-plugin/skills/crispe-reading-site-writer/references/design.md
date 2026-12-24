@@ -102,3 +102,9 @@ When related originals share a slide, place their shared context and per-figure 
 ## Generation attribution / 生成署名
 Use the localized credit “由 crispe-deep-reading 生成” / “Generated with crispe-deep-reading”, linking the name to `https://github.com/alexxyjiang/custom-agent-skills/tree/master/plugins/crispe-deep-reading-plugin`. Preserve it in root/locale collections and custom continuous-reading pages, not the former paper-only name/link. Attribution is provenance, not proof every optional skill or product check ran.
 阅读站点用上述中英文署名，名称链接至指定插件地址；根/语言首页和自定义连续阅读页均保留，不用旧论文专用名/链接。署名仅标来源，不证明所有可选skill或产品检查均已运行。
+
+## Yellow family and presentation chrome / 黄色系与演示框架
+The approved optional yellow family has the same selection status as blue: DarkKhaki #bdb76b, Gold #ffd700, Khaki #f0e68c, PeachPuff #ffdab9, Yellow #ffff00, PaleGoldenrod #eee8aa, Moccasin #ffe4b5, PapayaWhip #ffefd5, LightGoldenrodYellow #fafad2, LemonChiffon #fffacd and LightYellow #ffffe0. Select by purpose/legibility; do not require every color or change evidence semantics. App hex stays lowercase, vendor/original colors unchanged. Mermaid uses its own approved named-color contract.
+上述11种黄色作为与蓝色同级的获准备选，按用途/可读性选用，不强制全用或改变证据语义；应用hex小写，第三方和原图不染色，Mermaid遵循自身命名色契约。
+For generated presentation chrome and themes, [navigation.md](navigation.md) supersedes the former dark bottom bar: light top/bottom controls, yellow optional theme, Gold/RoyalBlue laser and FireBrick #b22222 countdown. This override is scoped to navigation/theme surfaces; preserve original figures, Prism and KaTeX.
+生成演示框架/主题按导航契约替代旧深色底栏：浅色上下栏、可选黄主题、Gold/RoyalBlue激光及FireBrick #b22222倒计时；覆盖只针对导航/主题，不改原图、Prism和KaTeX。
