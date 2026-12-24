@@ -3,7 +3,7 @@ name: crispe-mermaid-author
 description: >-
   Generate, revise and diagnose Mermaid diagrams with shared fonts, layout, approved lowercase web colors and honest rendering checks. Use for Mermaid authoring, architecture/call/change diagrams, diagram clipping or reusable diagram styling; other skills may invoke it for their diagram step. 中文：生成、修改和诊断 Mermaid 图，统一字体、布局、获准小写网页颜色及渲染验证；支持架构图、调用图、修改图、裁切排查和其他技能共享调用。 Does not replace source analysis, original paper figures or document publishing.
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 compatibility: "Claude Code and OpenCode; Mermaid-capable viewer; optional existing Mermaid/browser runtime for actual rendering. / 支持 Mermaid 查看器，实际渲染可选使用已有 Mermaid 与浏览器运行时。"
 ---
 

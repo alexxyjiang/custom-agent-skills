@@ -11,8 +11,8 @@ Optional means available when useful, not required in each diagram. Preserve the
 Inspect text/background/line contrast in the actual target view. Do not use color as the only way to communicate a semantic state: labels/legend preserve its meaning. Mermaid-generated default colors are renderer-owned until explicitly configured; disclose that distinction instead of claiming every generated CSS color was palette-audited.
 在实际目标视图核对文字/背景/连线对比度；语义状态同时用标签/图例说明，不只靠色。未显式配置的 Mermaid 默认色属于渲染器，区分说明，不声称所有生成 CSS 色已审计。
 
-List palettes in this order: predefined, blue, white, other available. Within each palette sort by lowercase web name alphabetically. Keep each color's lookup row only in its first palette; later palettes omit duplicates. Semantic role mappings may reference a color without duplicating its lookup row.
-色表按预定义、蓝色、白色、其他可用顺序排列；各表内按小写 web 名称字母序排序。每个颜色查值行仅在首次出现的表保留，后表去重；语义角色映射可引用颜色，不重复查值行。
+List palettes in this order: predefined, blue, yellow, white, other available. Within each palette sort by lowercase web name alphabetically. Keep each color's lookup row only in its first palette; later palettes omit duplicates. Semantic role mappings may reference a color without duplicating its lookup row.
+色表按预定义、蓝色、黄色、白色、其他可用顺序排列；各表内按小写 web 名称字母序排序。每个颜色查值行仅在首次出现的表保留，后表去重；语义角色映射可引用颜色，不重复查值行。
 
 When adjusting colors, require a contrast ratio of at least **1.1459:1** for each foreground/background pair whose visual distinction matters: text against fill, lines/borders against their background, and adjacent fills intended to be distinguishable. This is a pairing constraint, not a requirement that every two palette colors contrast. Compute WCAG sRGB relative luminance: normalize each channel to c in [0,1]; linearize with c/12.92 when c <= 0.04045, otherwise ((c+0.055)/1.055)^2. L = 0.2126 R + 0.7152 G + 0.0722 B; ratio = (max(L1,L2)+0.05)/(min(L1,L2)+0.05). Compare the unrounded value to 1.1459. For transparency use the final composited colors on the actual background. If the background is unknown, resolve it before claiming a pass; choose another approved pairing for failures or discuss a required mapping change.
 调色时，需要视觉区分的每组前景/背景对比度不得低于 **1.1459:1**，包括文字与填充、线条/边框与背景、需区分的相邻填充。这是配对约束，不要求色表任意两色均达标。按 WCAG sRGB 相对亮度计算：通道归一为 [0,1] 的 c；c <= 0.04045 时用 c/12.92，否则 ((c+0.055)/1.055)^2 线性化；L = 0.2126 R + 0.7152 G + 0.0722 B；比值 = (max(L1,L2)+0.05)/(min(L1,L2)+0.05)。用未四舍五入值比较 1.1459；有透明度时使用实际背景上的最终合成色。背景未知先查清再声称通过；不达标时换获准配对，必需映射的调整先讨论。
@@ -64,6 +64,25 @@ Auxiliary edge-label background: plum. Pale groups/backgrounds: azure. These do 
 | `skyblue` | `87CEEB` | `135, 206, 235` |
 | `steelblue` | `4682B4` | `70, 130, 180` |
 
+## Yellow palette / 黄色色表
+
+Yellow is an optional peer of blue, using the same selection, naming, contrast and semantic-preservation rules.
+黄色是与蓝色同级的备选，遵循相同选择、命名、对比度及语义保留规则。
+
+| Web name / 网页名称 | HEX (lookup only / 仅查值) | RGB (lookup only / 仅查值) |
+| --- | --- | --- |
+| `darkkhaki` | `BDB76B` | `189, 183, 107` |
+| `gold` | `FFD700` | `255, 215, 0` |
+| `khaki` | `F0E68C` | `240, 230, 140` |
+| `lemonchiffon` | `FFFACD` | `255, 250, 205` |
+| `lightgoldenrodyellow` | `FAFAD2` | `250, 250, 210` |
+| `lightyellow` | `FFFFE0` | `255, 255, 224` |
+| `moccasin` | `FFE4B5` | `255, 228, 181` |
+| `palegoldenrod` | `EEE8AA` | `238, 232, 170` |
+| `papayawhip` | `FFEFD5` | `255, 239, 213` |
+| `peachpuff` | `FFDAB9` | `255, 218, 185` |
+| `yellow` | `FFFF00` | `255, 255, 0` |
+
 ## White palette / 白色色表
 
 | Web name / 网页名称 | HEX (lookup only / 仅查值) | RGB (lookup only / 仅查值) |
@@ -93,5 +112,5 @@ Auxiliary edge-label background: plum. Pale groups/backgrounds: azure. These do 
 | `silver` | `C0C0C0` | `192, 192, 192` |
 | `violet` | `EE82EE` | `238, 130, 238` |
 
-All extensions are optional. The union now contains 43 unique names. These tables do not establish a universal background or replace original paper figure colors.
-扩展全部为备选。并集现共 43 个唯一名称，不设统一背景，不替换论文原图色彩。
+All extensions are optional. The union now contains 54 unique names. These tables do not establish a universal background or replace original paper figure colors.
+扩展全部为备选。并集现共 54 个唯一名称，不设统一背景，不替换论文原图色彩。
