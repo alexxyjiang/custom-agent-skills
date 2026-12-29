@@ -166,3 +166,26 @@ html.print-pdf #top-bar,html.print-pdf #laser-dot{display:none!important}@media 
 #laser-dot{left:0;top:0;will-change:transform;transition:none!important;animation:none!important}
 body.laser-enabled section.slide.active,body.laser-enabled section.slide.active *{cursor:none!important}
 body.laser-enabled section.slide.active header,body.laser-enabled section.slide.active header *{cursor:auto!important}
+
+/* Site-wide uniform typography hierarchy (>=12pt = 16px floor) & anti-overlap flex layout. */
+:root{--font-size-body:20px;--font-size-link:16px;--font-size-citation:16px}
+.reveal .slides>section.slide>header{display:none}
+html.print-pdf .reveal .slides>section.slide>header{display:flex}
+@media print{.reveal .slides>section.slide>header{display:flex}}
+.slide-body{justify-content:safe center;gap:14px}
+.lead,.card p,.takeaway,.figure-layout .card p,.cards.math-stacked>.card p{font-size:var(--font-size-body);line-height:1.5;overflow-wrap:anywhere}
+.card{padding:20px 22px}.card h3{font-size:22px;margin:0 0 10px}
+.cross-links{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;flex-shrink:0}
+.cross-link{display:inline-block;font-size:var(--font-size-link);line-height:1.35}
+.slide-footnotes{display:flex;flex-wrap:wrap;gap:4px 16px;flex-shrink:0;font-family:var(--font-ui);font-size:var(--font-size-citation);line-height:1.35;color:var(--muted);margin-bottom:-6px}
+.slide-footnotes .footnote-item strong{font-weight:700;color:var(--ink)}
+.slide footer{font-size:var(--font-size-citation);line-height:1.35;gap:4px 12px}
+.route-nav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.route-pill{display:inline-flex;align-items:center;padding:8px 14px;border:1px solid var(--border);border-radius:99px;background:#ffffff;color:var(--ink);text-decoration:none;font:600 16px/1.3 var(--font-ui)}
+.route-pill:hover{border-color:var(--indigo);background:#f0f8ff}
+.concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+.concept-card{display:flex;flex-direction:column;gap:8px;background:#ffffff;border:1px solid var(--border);border-left:4px solid var(--indigo);border-radius:12px;padding:18px 20px}
+.concept-card h3{margin:0;font:700 20px/1.3 var(--font-ui);color:var(--ink)}
+.concept-card p{margin:0;font:16px/1.6 var(--font-body);color:var(--body)}
+.concept-refs{font:14px/1.5 var(--font-ui);color:var(--muted)}
+@media(max-width:720px){.concept-grid{grid-template-columns:1fr}}

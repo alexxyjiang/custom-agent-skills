@@ -126,7 +126,55 @@ def main():
                                 if not destination.is_relative_to(site) or not destination.is_file():raise ValueError("Missing/out-of-scope link target")
                                 if target.fragment and ('id="'+target.fragment+'"') not in documents.get(str(destination.relative_to(site)),""):raise ValueError("Missing canonical link anchor")
                         if page.locator("section.slide.active .figure-layout[data-layout-status=overflow],section.slide.active[data-math-layout-status=overflow]").count():raise ValueError("Layout no-fit status")
+                        typo=page.evaluate("""() => {
+                            const s=document.querySelector('section.slide.active');
+                            const hdr=s.querySelector(':scope > header');
+                            const dupHeader=Boolean(hdr && getComputedStyle(hdr).display!=='none');
+                            const badLinks=[], small=[];
+                            const roles={body:new Set(),link:new Set(),citation:new Set()};
+                            for (const p of s.querySelectorAll('.card p, .lead, .takeaway')) if (p.textContent.trim()) { const sz=parseFloat(getComputedStyle(p).fontSize); roles.body.add(sz); }
+                            for (const a of s.querySelectorAll('.cross-link')) {
+                                const sz=parseFloat(getComputedStyle(a).fontSize); roles.link.add(sz);
+                                if (sz < 16) small.push('link:'+sz);
+                                if (/已核实|暂定对照|\\bverified\\b|\\bprovisional\\b/i.test(a.textContent)) badLinks.push(a.textContent.trim());
+                            }
+                            const f=s.querySelector(':scope > footer');
+                            if (f && f.textContent.trim()) { const sz=parseFloat(getComputedStyle(f).fontSize); roles.citation.add(sz); if (sz < 16) small.push('citation:'+sz); }
+                            const fn=s.querySelector(':scope > .slide-footnotes');
+                            let fnMisplaced=false;
+                            if (fn && fn.textContent.trim()) {
+                                const sz=parseFloat(getComputedStyle(fn).fontSize); roles.citation.add(sz);
+                                if (sz < 16) small.push('footnote:'+sz);
+                                const tk=s.querySelector(':scope > .takeaway');
+                                if (tk && tk.textContent.trim() && fn.getBoundingClientRect().bottom > tk.getBoundingClientRect().top + 1) fnMisplaced=true;
+                            }
+                            return {dupHeader,badLinks,small,fnMisplaced,inconsistent:Object.values(roles).some(v=>v.size>1)};
+                        }""")
+                        if typo["dupHeader"]:failures.append({"slide":sid,"viewport":[width,height],"state":"chrome","issues":["visible duplicate in-slide header on screen"]})
+                        if typo["badLinks"]:failures.append({"slide":sid,"viewport":[width,height],"state":"links","issues":typo["badLinks"]})
+                        if typo["fnMisplaced"]:failures.append({"slide":sid,"viewport":[width,height],"state":"footnotes","issues":["footnotes must sit directly above takeaway without overlap"]})
+                        if typo["small"] or typo["inconsistent"]:failures.append({"slide":sid,"viewport":[width,height],"state":"typography","issues":{"below_12pt":typo["small"],"inconsistent_roles":typo["inconsistent"]}})
                     if level!="content":
+                        if (site/"index.html").is_file() and width>=1600:
+                            idx_page=context.new_page()
+                            idx_page.goto((site/"index.html").as_uri(),wait_until="load")
+                            card_count=idx_page.locator(".paper-card").count()
+                            group_count=idx_page.locator("section[id^='topic-']").count()
+                            concept_terms=idx_page.locator("#key-concepts .concept-card").evaluate_all("es=>es.map(e=>e.getAttribute('data-term')||'')")
+                            order_ok=idx_page.evaluate("""() => {
+                                const kc=document.querySelector('#key-concepts');
+                                if (!kc) return true;
+                                const topics=[...document.querySelectorAll("section[id^='topic-']")];
+                                const conn=document.querySelector('#connections');
+                                const lastTopic=topics[topics.length-1];
+                                const afterTopics=!lastTopic || Boolean(lastTopic.compareDocumentPosition(kc) & Node.DOCUMENT_POSITION_FOLLOWING);
+                                const beforeConn=!conn || Boolean(kc.compareDocumentPosition(conn) & Node.DOCUMENT_POSITION_FOLLOWING);
+                                return afterTopics && beforeConn;
+                            }""")
+                            idx_page.close()
+                            if card_count>5 and group_count>5:raise ValueError(f"Index has {group_count} topic groups for {card_count} papers; compress to <=5")
+                            if concept_terms and [t.lower() for t in concept_terms]!=sorted(t.lower() for t in concept_terms):raise ValueError("Key concepts section must be sorted alphabetically")
+                            if not order_ok:raise ValueError("Key concepts section must follow topic groups and precede connections")
                         home=page.locator('#top-bar a[href="index.html"]')
                         assert home.inner_text().strip() and home.inner_text().strip()!="论文集合", "Use context-appropriate home navigation"
                         page.locator("#contents").click();assert page.locator("#toc").evaluate("e=>e.open")

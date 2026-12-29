@@ -126,6 +126,9 @@ def validate(data, base):
     require(bool(papers), "At least one paper is required")
     require(set(scope["approved_full_text"]) <= set(papers), "Unknown approved paper id")
     require("index" not in papers, "Paper id index conflicts with collection index.html")
+    if len(papers) > 5:
+        topics = {p.get("topic", "").strip() for p in papers.values() if p.get("topic", "").strip()}
+        require(len(topics) <= 5, f"Collection has {len(topics)} topic groups; compress into <=5 groups")
     for pid, paper in papers.items():
         for field in ["title", "source_url", "version", "topic", "summary", "score", "read_coverage", "claims", "examples", "slides"]:
             require(field in paper, f"{pid}: missing {field}")
@@ -194,6 +197,30 @@ def validate(data, base):
                 require(slide["example_id"] in examples, f"Unknown example: {pid}/{slide['example_id']}")
             if "text_scroll_reason" in slide:
                 require(isinstance(slide["text_scroll_reason"],str) and bool(slide["text_scroll_reason"].strip()), "Text scrolling exception requires a reason")
+            slide_text = " ".join([
+                slide.get("title", ""),
+                slide.get("lead", ""),
+                *[c.get("title", "") + " " + c.get("text", "") for c in slide.get("cards", [])],
+                *[n.get("title", "") + " " + n.get("text", "") for n in slide.get("figure_notes", [])],
+                *[f.get("caption", "") for f in slide_figures(slide)],
+                slide.get("takeaway", ""),
+            ])
+            if "footnotes" in slide:
+                require(isinstance(slide["footnotes"], list), "slide.footnotes must be a list")
+                seen_fn_terms = set()
+                for fn in slide["footnotes"]:
+                    require(isinstance(fn, dict) and isinstance(fn.get("term"), str) and bool(fn["term"].strip()) and isinstance(fn.get("note"), str) and bool(fn["note"].strip()), "Each footnote needs nonempty term and note")
+                    term_key = fn["term"].strip().lower()
+                    require(term_key not in seen_fn_terms, f"{pid}/{slide['id']}: duplicate footnote term on same slide: {fn['term']}")
+                    seen_fn_terms.add(term_key)
+                    require(term_key in slide_text.lower(), f"{pid}/{slide['id']}: footnote term must appear on the slide: {fn['term']}")
+                    sentences = [seg for seg in re.split(r"[。！？!?]+|\.\s+", fn["note"].strip()) if seg.strip()]
+                    require(len(sentences) <= 1, f"{pid}/{slide['id']}: same-slide footnote must be a single concise sentence: {fn['term']}")
+            uncommon_tokens = set(re.findall(r"\b(?:Union|pass|Maj|Best-of|Recall|Hit)@[a-zA-Z0-9]+\b", slide_text))
+            if uncommon_tokens:
+                defined_terms = {fn["term"].strip().lower() for fn in slide.get("footnotes", [])}
+                missing_terms = sorted(t for t in uncommon_tokens if t.lower() not in defined_terms)
+                require(not missing_terms, f"{pid}/{slide['id']}: uncommon notation requires slide.footnotes explanation: {', '.join(missing_terms)}")
             for card in slide.get("cards", []):
                 require(card.get("tone", "indigo") in {"indigo", "emerald", "amber", "rose"}, "Invalid card tone")
             if "figure_role" in slide:
@@ -315,6 +342,22 @@ def format_locator(value):
     value = re.sub(r"\s*[,，]\s*", ", ", value)
     return value.strip()
 
+REL_LABELS = {
+    "zh-CN": {"cites": "引用脉络", "extends": "扩展自", "supports": "相互印证", "contradicts": "张力/反证", "similar": "平行对照", "replicates": "复现对照"},
+    "en-US": {"cites": "Cites", "extends": "Extends", "supports": "Supports", "contradicts": "Tension", "similar": "Parallel", "replicates": "Replicates"},
+}
+
+
+def compact_link_label(label, max_chars=46):
+    """Strip verification status tags from slide link copy and trim to fit."""
+    cleaned = re.sub(r"[（(]\s*(?:已核实|暂定对照|暂定|未决|待核|verified|provisional|unresolved)\s*[）)]", "", str(label), flags=re.I)
+    cleaned = re.sub(r"\s*·\s*(?:verified|provisional|unresolved|已核实|暂定对照|暂定|未决)\b", "", cleaned, flags=re.I)
+    cleaned = re.sub(r"\s*→\s*", " → ", cleaned).strip()
+    if len(cleaned) > max_chars:
+        cleaned = cleaned[:max_chars - 1].rstrip(" ，,;；:：") + "…"
+    return cleaned
+
+
 def figure_link_label(link, data):
     label = link["label"]
     if label.startswith(("查看图表：", "View figure: ")):
@@ -323,7 +366,7 @@ def figure_link_label(link, data):
         if target and slide_figures(target):
             prefix = "查看图表：" if label.startswith("查看图表：") else "View figure: "
             return prefix + "; ".join(format_locator(f["locator"]) for f in slide_figures(target))
-    return label
+    return compact_link_label(label)
 
 def render_reference(label, source, paper, limits=""):
     escaped = text(label)
@@ -431,14 +474,24 @@ def render_paper(paper, data, base, alternate=None):
                 reference_items.append((locator, claim["url"], claim["kind"] + ": " + claim["limits"]))
         refs = "".join(render_reference(label, source, paper, limits) for label, source, limits in reference_items)
         links = list(slide.get("links", []))
+        seen_targets = {(l["paper_id"], l["slide_id"]) for l in links}
+        papers_by_id = {p["id"]: p for p in data["papers"]}
+        rel_map = REL_LABELS[data["language"]]
         for rel in data.get("relations", []):
             if rel["from"] == paper["id"] and rel["navigation"]["from_slide"] == sid:
-                links.append({"paper_id": rel["to"], "slide_id": rel["navigation"]["to_slide"], "label": f'{rel["type"]} · {rel["status"]}: {rel["statement"]}'})
-        nav = "".join(f'<a class="cross-link" href="{text(l["paper_id"])}.html#slide-{text(l["slide_id"])}">{text(figure_link_label(l, data))}</a>' for l in links)
+                target_key = (rel["to"], rel["navigation"]["to_slide"])
+                if target_key not in seen_targets:
+                    seen_targets.add(target_key)
+                    target_title = papers_by_id[rel["to"]]["title"]
+                    links.append({"paper_id": rel["to"], "slide_id": rel["navigation"]["to_slide"], "label": f'{rel_map.get(rel["type"], rel["type"])} → {target_title}'})
+        nav_items = "".join(f'<a class="cross-link" href="{text(l["paper_id"])}.html#slide-{text(l["slide_id"])}">{text(figure_link_label(l, data))}</a>' for l in links)
+        nav = f'<nav class="cross-links" aria-label="{"关联跳转" if zh else "Related slides"}">{nav_items}</nav>' if nav_items else ""
+        fn_items = "".join(f'<span class="footnote-item"><strong>{text(fn["term"])}</strong>：{text(fn["note"])}</span>' if zh else f'<span class="footnote-item"><strong>{text(fn["term"])}</strong>: {text(fn["note"])}</span>' for fn in slide.get("footnotes", []))
+        footnotes_html = f'<aside class="slide-footnotes" aria-label="{"术语脚注" if zh else "Term footnotes"}">{fn_items}</aside>' if fn_items else ""
         tag = ("附录 · " if zh else "Appendix · ") if slide["appendix"] else ""
         heading = f'{tag}{slide.get("chapter", "")}・{slide_source(paper)}'
         scroll_exception = ' data-text-scroll-exception="true"' if slide.get("text_scroll_reason") else ""
-        sections.append(f'<section class="slide"{scroll_exception} data-slide-heading="{text(heading)}" data-slide-aliases="{text(json.dumps(slide.get('aliases', [])))}" id="slide-{sid}" aria-label="{text(slide["title"])}"><header><span class="badge">{text(heading)}</span><span>{str(number).zfill(len(str(len(paper["slides"]))))} / {len(paper["slides"])}</span></header><h1>{text(slide["title"])}</h1><p class="lead">{text(slide.get("lead", ""))}</p><div class="slide-body">{body}{nav}</div><p class="takeaway">{text(slide.get("takeaway", ""))}</p><footer>{refs}</footer></section>')
+        sections.append(f'<section class="slide"{scroll_exception} data-slide-heading="{text(heading)}" data-slide-aliases="{text(json.dumps(slide.get('aliases', [])))}" id="slide-{sid}" aria-label="{text(slide["title"])}"><header><span class="badge">{text(heading)}</span><span>{str(number).zfill(len(str(len(paper["slides"]))))} / {len(paper["slides"])}</span></header><h1>{text(slide["title"])}</h1><p class="lead">{text(slide.get("lead", ""))}</p><div class="slide-body">{body}{nav}</div>{footnotes_html}<p class="takeaway">{text(slide.get("takeaway", ""))}</p><footer>{refs}</footer></section>')
     template = (ROOT / "assets/deck.html").read_text()
     outline = paper.get("source_outline", {})
     outline_items = []
@@ -475,10 +528,34 @@ def render_index(data, alternate=None):
     groups = {}
     for p in data["papers"]:
         groups.setdefault(p["topic"], []).append(p)
-    sections = []
+    sections, route_links = [], []
     for i, (topic, papers) in enumerate(groups.items(), 1):
+        route_links.append(f'<a class="route-pill" href="#topic-{i}">{i:02} · {text(topic)} ({len(papers)})</a>')
         cards = "".join(f'<a class="paper-card" href="{text(p["id"])}.html"><span>{text(p["version"])}</span><h3>{text(p["title"])}</h3><strong class="paper-score" title="{text(p["score"]["rationale"])}">{"深读评分" if zh else "Reading score"} {p["score"]["value"]}/4</strong><p>{text(p["summary"])}</p><small>{text(p["read_coverage"]["status"])}</small></a>' for p in papers)
         sections.append(f'<section id="topic-{i}"><h2>{i:02} · {text(topic)}</h2><div class="paper-grid">{cards}</div></section>')
+    route_nav = f'<nav class="route-nav" aria-label="{"主题分组" if zh else "Topic groups"}">{"".join(route_links)}</nav>' if len(groups) > 1 else ""
+    concept_details = {k.strip().lower(): v for k, v in data.get("concepts", {}).items()} if isinstance(data.get("concepts"), dict) else {}
+    term_records = {}
+    for p in data["papers"]:
+        is_bench = bool(p.get("benchmark"))
+        for s in p["slides"]:
+            for fn in s.get("footnotes", []):
+                key = fn["term"].strip().lower()
+                rec = term_records.setdefault(key, {"term": fn["term"].strip(), "note": fn["note"].strip(), "detail": fn.get("detail", "").strip(), "papers": set(), "benchmark": False, "refs": []})
+                rec["papers"].add(p["id"])
+                rec["benchmark"] = rec["benchmark"] or is_bench
+                if fn.get("detail", "").strip() and not rec["detail"]:
+                    rec["detail"] = fn["detail"].strip()
+                if p["id"] not in {r[0] for r in rec["refs"]}:
+                    rec["refs"].append((p["id"], s["id"], p["title"]))
+    selected_concepts = [rec for key, rec in term_records.items() if len(rec["papers"]) >= 2 or rec["benchmark"]]
+    selected_concepts.sort(key=lambda item: item["term"].lower())
+    concept_cards = []
+    for rec in selected_concepts:
+        detail_text = concept_details.get(rec["term"].lower()) or rec["detail"] or rec["note"]
+        source_links = " · ".join(f'<a href="{text(pid)}.html#slide-{text(sid)}">{text(ptitle)}</a>' for pid, sid, ptitle in rec["refs"])
+        concept_cards.append(f'<article class="concept-card" data-term="{text(rec["term"])}"><h3>{text(rec["term"])}</h3><p>{text(detail_text)}</p><div class="concept-refs">{source_links}</div></article>')
+    concepts_section = f'<section id="key-concepts"><h2>{"重要概念" if zh else "Key concepts"}</h2><div class="concept-grid">{"".join(concept_cards)}</div></section>' if concept_cards else ""
     relations = []
     for rel in data.get("relations", []):
         refs = []
@@ -492,7 +569,7 @@ def render_index(data, alternate=None):
     script = presentation_js()
     item_label = ("篇论文" if zh else "papers") if data.get("content_kind", "papers") == "papers" else ("个研究主题" if zh else "study topics")
     relation_label = ("论文关系与证据" if zh else "Connections and evidence") if data.get("content_kind", "papers") == "papers" else ("研究关联与证据" if zh else "Study connections and evidence")
-    return f'<!doctype html><html lang="{data["language"]}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{text(data["title"])}</title><style>{css}</style><body class="collection"><main>{language_link(alternate)}<p class="eyebrow">{text(collection_tagline(data))}</p><h1>{text(data["title"])}</h1><p class="intro">{text(data["scope"]["question"])}</p><p>{len(data["papers"])} {item_label} · {len(groups)} {"条阅读路线" if zh else "reading routes"}</p>{"".join(sections)}<section><h2>{relation_label}</h2>{"".join(relations)}</section><details><summary>{"阅读范围" if zh else "Reading scope"}</summary>{scope}</details>{render_attribution([data["language"]])}</main><script>{script}</script></body></html>'
+    return f'<!doctype html><html lang="{data["language"]}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{text(data["title"])}</title><style>{css}</style><body class="collection"><main>{language_link(alternate)}<p class="eyebrow">{text(collection_tagline(data))}</p><h1>{text(data["title"])}</h1><p class="intro">{text(data["scope"]["question"])}</p><p>{len(data["papers"])} {item_label} · {len(groups)} {"个主题分组" if zh else "topic groups"}</p>{route_nav}{"".join(sections)}{concepts_section}<section id="connections"><h2>{relation_label}</h2>{"".join(relations)}</section><details><summary>{"阅读范围" if zh else "Reading scope"}</summary>{scope}</details>{render_attribution([data["language"]])}</main><script>{script}</script></body></html>'
 
 def render_entry(locales, data=None):
     """Use exactly the generated languages, including the entry and credit."""
