@@ -72,6 +72,33 @@ def visual_labels(value):
     return {(kind.lower().replace("fig.", "figure"), number) for kind, number in re.findall(r"\b(Figure|Fig\.|Table)\s*(\d+)\b", str(value), re.I)}
 
 
+def canonical_footnote_key(term):
+    t = term.strip().lower()
+    return re.sub(r"@(?:\d+|[a-z])$", "@k", t)
+
+
+def slide_reading_text(slide):
+    return "\n".join([
+        slide.get("title", ""),
+        slide.get("lead", ""),
+        *[c.get("title", "") + "\n" + c.get("text", "") for c in slide.get("cards", [])],
+        *[n.get("title", "") + "\n" + n.get("text", "") for n in slide.get("figure_notes", [])],
+        *[f.get("caption", "") for f in slide_figures(slide)],
+        slide.get("takeaway", ""),
+    ])
+
+
+def footnote_reading_pos(term, reading_text):
+    low = reading_text.lower()
+    t = term.strip().lower()
+    idx = low.find(t)
+    if idx != -1:
+        return idx
+    norm_low = re.sub(r"@(?:\d+|[a-z])(?![a-z0-9_])", "@k", low)
+    idx = norm_low.find(canonical_footnote_key(t))
+    return idx if idx != -1 else 10**9
+
+
 def validate_visuals(paper):
     slides=keyed(paper["slides"], "slide")
     claims=keyed(paper["claims"], "claim")
@@ -186,6 +213,7 @@ def validate(data, base):
             for step in example["steps"]:
                 require(bool(step.get("explanation")) and "state" in step and bool(step.get("lines")), "Step needs lines, explanation and state")
                 require(all(type(n) is int and 1 <= n <= len(example["code"].splitlines()) for n in step["lines"]), "Code line mapping out of range")
+        seen_deck_fn_keys = set()
         for slide in slides.values():
             require(bool(slide.get("title")), "Missing slide title")
             for field in ["chapter", "lead", "cards", "claim_ids", "links"]:
@@ -205,22 +233,21 @@ def validate(data, base):
                 *[f.get("caption", "") for f in slide_figures(slide)],
                 slide.get("takeaway", ""),
             ])
+            slide_text_norm = re.sub(r"@(?:\d+|[a-z])(?![a-z0-9_])", "@k", slide_text.lower())
             if "footnotes" in slide:
                 require(isinstance(slide["footnotes"], list), "slide.footnotes must be a list")
-                seen_fn_terms = set()
                 for fn in slide["footnotes"]:
                     require(isinstance(fn, dict) and isinstance(fn.get("term"), str) and bool(fn["term"].strip()) and isinstance(fn.get("note"), str) and bool(fn["note"].strip()), "Each footnote needs nonempty term and note")
-                    term_key = fn["term"].strip().lower()
-                    require(term_key not in seen_fn_terms, f"{pid}/{slide['id']}: duplicate footnote term on same slide: {fn['term']}")
-                    seen_fn_terms.add(term_key)
-                    require(term_key in slide_text.lower(), f"{pid}/{slide['id']}: footnote term must appear on the slide: {fn['term']}")
+                    term_key = canonical_footnote_key(fn["term"])
+                    require(term_key not in seen_deck_fn_keys, f"{pid}/{slide['id']}: duplicate footnote across same deck (or specialized @N instance): {fn['term']}")
+                    seen_deck_fn_keys.add(term_key)
+                    require(fn["term"].strip().lower() in slide_text.lower() or term_key in slide_text_norm, f"{pid}/{slide['id']}: footnote term must appear on the slide: {fn['term']}")
                     sentences = [seg for seg in re.split(r"[。！？!?]+|\.\s+", fn["note"].strip()) if seg.strip()]
                     require(len(sentences) <= 1, f"{pid}/{slide['id']}: same-slide footnote must be a single concise sentence: {fn['term']}")
             uncommon_tokens = set(re.findall(r"\b(?:Union|pass|Maj|Best-of|Recall|Hit)@[a-zA-Z0-9]+\b", slide_text))
             if uncommon_tokens:
-                defined_terms = {fn["term"].strip().lower() for fn in slide.get("footnotes", [])}
-                missing_terms = sorted(t for t in uncommon_tokens if t.lower() not in defined_terms)
-                require(not missing_terms, f"{pid}/{slide['id']}: uncommon notation requires slide.footnotes explanation: {', '.join(missing_terms)}")
+                missing_terms = sorted(t for t in uncommon_tokens if canonical_footnote_key(t) not in seen_deck_fn_keys)
+                require(not missing_terms, f"{pid}/{slide['id']}: uncommon notation requires first-occurrence footnote in deck: {', '.join(missing_terms)}")
             for card in slide.get("cards", []):
                 require(card.get("tone", "indigo") in {"indigo", "emerald", "amber", "rose"}, "Invalid card tone")
             if "figure_role" in slide:
@@ -486,7 +513,9 @@ def render_paper(paper, data, base, alternate=None):
                     links.append({"paper_id": rel["to"], "slide_id": rel["navigation"]["to_slide"], "label": f'{rel_map.get(rel["type"], rel["type"])} → {target_title}'})
         nav_items = "".join(f'<a class="cross-link" href="{text(l["paper_id"])}.html#slide-{text(l["slide_id"])}">{text(figure_link_label(l, data))}</a>' for l in links)
         nav = f'<nav class="cross-links" aria-label="{"关联跳转" if zh else "Related slides"}">{nav_items}</nav>' if nav_items else ""
-        fn_items = "".join(f'<span class="footnote-item"><strong>{text(fn["term"])}</strong>：{text(fn["note"])}</span>' if zh else f'<span class="footnote-item"><strong>{text(fn["term"])}</strong>: {text(fn["note"])}</span>' for fn in slide.get("footnotes", []))
+        reading_text = slide_reading_text(slide)
+        ordered_fns = sorted(slide.get("footnotes", []), key=lambda fn: footnote_reading_pos(fn["term"], reading_text))
+        fn_items = "".join(f'<span class="footnote-item"><strong>{text(fn["term"])}</strong>：{text(fn["note"])}</span>' if zh else f'<span class="footnote-item"><strong>{text(fn["term"])}</strong>: {text(fn["note"])}</span>' for fn in ordered_fns)
         footnotes_html = f'<aside class="slide-footnotes" aria-label="{"术语脚注" if zh else "Term footnotes"}">{fn_items}</aside>' if fn_items else ""
         tag = ("附录 · " if zh else "Appendix · ") if slide["appendix"] else ""
         heading = f'{tag}{slide.get("chapter", "")}・{slide_source(paper)}'
@@ -540,8 +569,9 @@ def render_index(data, alternate=None):
         is_bench = bool(p.get("benchmark"))
         for s in p["slides"]:
             for fn in s.get("footnotes", []):
-                key = fn["term"].strip().lower()
-                rec = term_records.setdefault(key, {"term": fn["term"].strip(), "note": fn["note"].strip(), "detail": fn.get("detail", "").strip(), "papers": set(), "benchmark": False, "refs": []})
+                key = canonical_footnote_key(fn["term"])
+                canonical_display = re.sub(r"@\d+$", "@k", fn["term"].strip())
+                rec = term_records.setdefault(key, {"term": canonical_display, "note": fn["note"].strip(), "detail": fn.get("detail", "").strip(), "papers": set(), "benchmark": False, "refs": []})
                 rec["papers"].add(p["id"])
                 rec["benchmark"] = rec["benchmark"] or is_bench
                 if fn.get("detail", "").strip() and not rec["detail"]:

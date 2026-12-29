@@ -141,19 +141,38 @@ def main():
                             const f=s.querySelector(':scope > footer');
                             if (f && f.textContent.trim()) { const sz=parseFloat(getComputedStyle(f).fontSize); roles.citation.add(sz); if (sz < 16) small.push('citation:'+sz); }
                             const fn=s.querySelector(':scope > .slide-footnotes');
-                            let fnMisplaced=false;
+                            let fnMisplaced=false, fnOutOfOrder=false;
                             if (fn && fn.textContent.trim()) {
                                 const sz=parseFloat(getComputedStyle(fn).fontSize); roles.citation.add(sz);
                                 if (sz < 16) small.push('footnote:'+sz);
                                 const tk=s.querySelector(':scope > .takeaway');
                                 if (tk && tk.textContent.trim() && fn.getBoundingClientRect().bottom > tk.getBoundingClientRect().top + 1) fnMisplaced=true;
+                                const terms=[...fn.querySelectorAll('strong')].map(e=>(e.textContent||'').replace(/[：:]+$/,'').trim().toLowerCase());
+                                if (terms.length > 1) {
+                                    const bodyText=[...s.querySelectorAll('h1,.lead,.card,figcaption,.takeaway')].map(e=>e.textContent||'').join(' ').toLowerCase();
+                                    const normText=bodyText.replace(/@(?:[0-9]+|[a-z])(?![a-z0-9_])/g,'@k');
+                                    const pos=terms.map(t=>{const i=bodyText.indexOf(t); return i!==-1 ? i : normText.indexOf(t.replace(/@(?:[0-9]+|[a-z])$/,'@k'));});
+                                    for (let i=1;i<pos.length;i++) if (pos[i] < pos[i-1]) fnOutOfOrder=true;
+                                }
                             }
-                            return {dupHeader,badLinks,small,fnMisplaced,inconsistent:Object.values(roles).some(v=>v.size>1)};
+                            return {dupHeader,badLinks,small,fnMisplaced,fnOutOfOrder,inconsistent:Object.values(roles).some(v=>v.size>1)};
                         }""")
                         if typo["dupHeader"]:failures.append({"slide":sid,"viewport":[width,height],"state":"chrome","issues":["visible duplicate in-slide header on screen"]})
                         if typo["badLinks"]:failures.append({"slide":sid,"viewport":[width,height],"state":"links","issues":typo["badLinks"]})
                         if typo["fnMisplaced"]:failures.append({"slide":sid,"viewport":[width,height],"state":"footnotes","issues":["footnotes must sit directly above takeaway without overlap"]})
+                        if typo["fnOutOfOrder"]:failures.append({"slide":sid,"viewport":[width,height],"state":"footnotes","issues":["footnotes must follow top-to-bottom, left-to-right reading order of terms on the slide"]})
                         if typo["small"] or typo["inconsistent"]:failures.append({"slide":sid,"viewport":[width,height],"state":"typography","issues":{"below_12pt":typo["small"],"inconsistent_roles":typo["inconsistent"]}})
+                    dup_deck_fns=page.evaluate("""() => {
+                        const seen=new Set(), dups=[];
+                        for (const el of document.querySelectorAll('.slide-footnotes strong')) {
+                            const raw=(el.textContent||'').replace(/[：:]+$/,'').trim().toLowerCase();
+                            const key=raw.replace(/@(?:[0-9]+|[a-z])$/,'@k');
+                            if (seen.has(key)) dups.push(raw);
+                            seen.add(key);
+                        }
+                        return dups;
+                    }""")
+                    if dup_deck_fns:failures.append({"viewport":[width,height],"state":"footnotes","issues":[f"duplicate footnotes across deck: {', '.join(dup_deck_fns)}"]})
                     if level!="content":
                         if (site/"index.html").is_file() and width>=1600:
                             idx_page=context.new_page()
