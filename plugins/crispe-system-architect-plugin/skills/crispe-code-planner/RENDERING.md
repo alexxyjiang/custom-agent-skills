@@ -5,11 +5,8 @@
 Always generate matching HTML, including diagram-free plans. Markdown remains the source; regenerate HTML after edits. This caller owns plan naming, Markdown-to-HTML, body layout, file writing and whole-document offline checks. Mermaid generation is delegated to `crispe-mermaid-author`; load it through the host or pass its confirmed installed directory. Missing extension/runtime decisions require confirmation before proceeding.
 始终生成同名 HTML，包括无图计划；Markdown 为源，修改后同步生成 HTML。本技能负责计划命名、Markdown 转 HTML、正文排版、文件写入及整页离线检查；Mermaid 生成委派外延技能，通过宿主加载或传已确认安装目录。缺外延/运行时先确认。
 
-Installation reference only / 仅供安装参考：
-
-```bash
-npx skills add alexxyjiang/custom-agent-skills --skill crispe-mermaid-author
-```
+Use an already installed, reviewed `crispe-mermaid-author` through the host loader or a confirmed local path. If unavailable, report the blocked diagram step and continue feasible work. Installation/activation is outside this workflow; companion source links are provenance only.
+仅通过宿主加载器或已确认本地路径使用已安装并审查的 `crispe-mermaid-author`；不可用则报告图表阻塞，继续可做工作。安装/激活不在本流程内，协作来源链接仅标出处。
 
 The local document runtime requires marked and playwright plus an installed approved Chromium browser. The extension defines its own runtime requirements; consult its rendering reference and use a compatible existing combined runtime. Do not install dependencies without approval.
 文档运行时需 marked、playwright 和已安装获准 Chromium；外延定义自身运行时要求，读取其渲染参考并复用兼容联合运行时；安装须有授权。

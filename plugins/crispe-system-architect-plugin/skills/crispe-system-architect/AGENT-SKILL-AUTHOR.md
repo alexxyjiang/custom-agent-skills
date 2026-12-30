@@ -93,8 +93,8 @@ After Coordinator confirms every selected module verified, read all selected ski
 不得从缺失 skill 推测排除范围，或混入其他运行的同名旧模块。仅发布所需验证摘要，原始考试／评分材料保持私有。
 Do not infer exclusions from missing skills or include stale same-name modules from other runs. Publish required verification summaries only; keep raw exam/grading material private.
 
-按 [DEPLOYMENT.md](./DEPLOYMENT.md) 部署；仅明确选择方式 2 才全局存放索引。全局路径不授权外部项目访问，也不使知识脱离仓库。
-Deploy through DEPLOYMENT.md; only explicit option 2 places the index globally. Global paths grant neither external project access nor repo-independent knowledge.
+按 [DEPLOYMENT.md](./DEPLOYMENT.md) 交付非激活包；模块与索引均存获批项目输出树，不写全局目录。包路径不授权外部项目访问。
+Deliver inactive packages through DEPLOYMENT.md; modules and indexes stay in the approved project output tree, with no global writes or external access.
 
 ## 交付检查 / Delivery Checks
 

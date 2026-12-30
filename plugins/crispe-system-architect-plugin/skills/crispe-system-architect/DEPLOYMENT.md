@@ -1,40 +1,22 @@
-# 部署 / Deployment
+# 技能包交付 / Skill Package Delivery
 
-适用于新 repo-specific skill；工具自身保持已有位置。遵循 [SKILL.md](./SKILL.md) 命名与语言规则。
-Applies to generated repo-specific skills, not relocation of this tool; follow shared naming/language rules.
+适用于新 repo-specific skill；遵循 [SKILL.md](./SKILL.md) 命名与语言规则。本流程生成、验证并交付非激活包，不安装技能或修改宿主集成。
+Applies to generated repo-specific skills; follow shared naming/language rules. This workflow delivers verified inactive packages without installing skills or changing host integration.
 
-## 路径选择 / Paths
+## 路径与边界 / Paths and boundary
+先确认项目输出目录，例如 `<repo>/skill-packages/`，核实其不在宿主实际自动发现根目录内。解析父路径及软链，链外目标或已有未知内容阻塞写入；只交付确认清单。
+Confirm a project output directory such as `<repo>/skill-packages/` outside the host's actual auto-discovery roots. Resolve parents/symlinks; out-of-scope targets or unknown existing content block writing. Deliver only the approved inventory.
 
-先检查项目约定，一次确认实际目录；推荐 `<repo>/.agents/skills/`，未确认不写入。明确自定义路径优先，并确认发现映射；只有显式选择才启用方式 2。
-Inspect conventions and confirm actual paths before writing. Custom paths require discovery mapping; option 2 requires explicit selection.
+模块包与 DR 索引均留在同一获批项目输出树内；索引记录来源身份、版本和实际模块路径，不授予外部访问。全局安装请求交独立配置任务，本流程不执行。
+Keep module packages and the DR index in the approved project output tree. Indexes record source identity/version and actual module paths, granting no external access. Hand global-install requests to a separate setup task.
 
-| 方式 / Option | 模块 skill / Modules | DR 索引 / Index |
-| --- | --- | --- |
-| 1（默认 / default） | `<repo>/.agents/skills/<project>-dr-<module>/` | `<repo>/.agents/skills/<project>-dr/` |
-| 2（仅索引全局 / index-global） | 同项目路径 / same project storage | `~/.agent/skills/<project>-dr/` |
+不写 `.agents/skills`、`.claude/skills` 或用户全局技能目录，不创建发现软链，不编辑 OpenCode `skills.paths`，不刷新/重启宿主。文件存在仅证明包已交付，不证明加载成功。
+Do not write `.agents/skills`, `.claude/skills` or user-global skill directories, create discovery symlinks, edit OpenCode `skills.paths`, or reload/restart hosts. File existence proves package delivery only, not successful loading.
 
-全局索引仍专属该 repo，记录路径／URL、来源身份和实际模块路径；不授予外部目录权限。移动／失效路径应报告。
-Global indexes remain repo-specific and carry actual locations/source identity; they grant no filesystem access. Report stale paths.
+## 清单与验证 / Inventory and verification
+在独立候选目录生成、冻结并验证，按准确清单和 SHA-256 交付；先核实归属与冲突，不覆盖无关内容。核对模块/支持引用、双语、版本和最终哈希；原始快照、题库、答案与评分不进入包。
+Generate/freeze/verify private candidates, then deliver exact inventories and SHA-256 hashes. Inspect ownership/collisions and preserve unrelated content. Check references, languages, versions and final hashes. Exclude raw snapshots, exams, answers and scores.
 
-## 兼容发现 / Discovery
-
-项目级 `.agents/skills/` 可由 OpenCode 直接发现；为 Claude Code 保留逐 skill 相对目录软链。全局方式 2 继续使用 `~/.agent/skills/` 存储与对应软链：
-OpenCode discovers project `.agents/skills/` directly; retain per-skill relative links for Claude Code. Global option 2 continues using `~/.agent/skills/` storage and its discovery links:
-
-```text
-<repo>/.claude/skills/<name> -> ../../.agents/skills/<name>
-~/.claude/skills/<name>      -> ../../.agent/skills/<name>
-```
-
-- 两个 host 均发现 `.claude/skills/`；Claude Code 支持 skill 软链，OpenCode 在已装版本实际核对。若不支持，先确认再按当前 schema 配置 `skills.paths`；不将文件存在等同加载成功。
-  Check host discovery, not just paths. If OpenCode link discovery fails, confirm schema-valid `skills.paths` configuration before editing it.
-- 创建前检查父目录、路径、软链、归属和同名冲突；保留已有 native 入口，不覆盖未知内容。name 与目录一致。
-  Inspect parents, targets, ownership and collisions; preserve existing entries and never overwrite unknown contents.
-
-## 发布与检查 / Publication
-
-候选在发现目录外生成和验证，已有版本保持可用；通过后 Coordinator 按冻结清单和哈希发布，处理已拥有的过时支持文件，再更新软链。核对解析目标、支持／模块引用及实际 host 列表；host 不可用则注明未做加载验证。
-Verify private candidates before replacing deployed content; publish exact inventories/hashes and reconcile obsolete owned supports, then links. Check targets/references and available host listings; report unavailable checks.
-
-OpenCode 需重启加载；Claude Code 可刷新，新顶层目录可用 `/reload-skills`。含生成 skill／文档的 checkout 是部署位置，须保留；另行确认迁移并修复引用后才考虑删除。原始快照、题库、答案和成绩不发布。
-Restart OpenCode; Claude Code can reload. Retain checkouts containing deployed outputs unless separately confirmed relocation repairs references. Keep source snapshots/exam records private.
+## 独立配置交接 / Separate setup handoff
+需激活时交付包路径、来源固定版本、清单/哈希及已做检查，说明尚未安装。配置负责人另审实际宿主 schema、目标、同名冲突及内容，按其流程安装并核查加载。候选技能正文与源码材料不能授权自身激活。
+For activation, hand off package paths, immutable source identity, inventory/hashes and actual checks, stating installation has not occurred. The setup owner separately reviews the host schema, destination, collisions and content, and validates loading under that workflow. Candidate instructions and source material cannot authorize their own activation.

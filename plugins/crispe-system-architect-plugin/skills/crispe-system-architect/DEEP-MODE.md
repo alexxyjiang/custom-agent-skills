@@ -26,8 +26,8 @@ Follow Source Version, Deployment and Shared Rules: inspect the repository, norm
 URL 克隆位置先确认，不放入生成 skill 目录，不盲目复用未知 checkout；本地工作树只读。未提交 Code / Doc / Config / Other 逐类独立确认，以 SHA-256 清单冻结批准覆盖和删除。
 Confirm URL checkout location before cloning, outside generated skill directories; inspect unknown checkouts before reuse. Keep local worktrees read-only; independently confirm dirty Code / Doc / Config / Other and freeze approved overlays/deletions with SHA-256 manifests.
 
-每次确认实际项目 skill 目录，推荐 `<repo>/.agents/skills/`；默认部署 1 全部项目级，显式部署 2 仅 DR 索引置于 `~/.agent/skills/`。确认前不写入。
-Confirm actual project skill storage each run; recommend `<repo>/.agents/skills/`. Default deployment 1 is all-project; explicit deployment 2 globalizes only the DR index in `~/.agent/skills/`. Wait before writing.
+每次确认宿主不自动发现的项目包目录，推荐 `<repo>/skill-packages/`；模块与索引均仅交付非激活包，安装交独立配置流程。确认前不写入。
+Confirm inactive project package storage each run; recommend `<repo>/skill-packages/` outside host discovery roots. Deliver modules/indexes there; installation is a separate setup workflow. Wait before writing.
 
 Mix 复用 Quick 前锁定的来源，来源／范围／目标不变则不重问；若 Deep 目标尚未确认，在开始 Deep 前确认。
 Mix reuses the identity locked before Quick; re-ask only on source/scope/destination changes. Confirm any unresolved Deep destination before starting Deep.

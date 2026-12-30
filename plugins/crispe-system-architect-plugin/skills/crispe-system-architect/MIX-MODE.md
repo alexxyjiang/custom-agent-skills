@@ -28,8 +28,8 @@ Complete the entire Quick task before starting Deep; save a private uppercase-ba
 
 ## 3. 确认范围并深化 / Confirm Scope and Deepen
 
-Quick 完成后列主要源码模块及独立 Config/Doc 目录；默认全选仍须用户确认全选或纳入／排除清单。排除项不做 Deep 阅读／编写／考试，索引记录排除范围。未确认时确认实际项目 skill 目录；部署默认 1，仅明确选择启用 2。
-After Quick, list major source-code modules and independent Config/Doc directories; default-all still requires user confirmation or inclusions/exclusions. Excluded modules skip Deep reading/authoring/exams and appear as excluded scope in the index. Confirm actual project skill directory if needed; deployment defaults to 1, with 2 only by explicit choice.
+Quick 完成后列主要源码模块及独立 Config/Doc 目录；默认全选仍须用户确认全选或纳入／排除清单。排除项不做 Deep 阅读／编写／考试，索引记录排除范围。未确认时确认非自动发现的项目技能包目录；仅交付包，激活交独立配置流程。
+After Quick, list major source-code modules and independent Config/Doc directories; default-all still requires user confirmation or inclusions/exclusions. Excluded modules skip Deep reading/authoring/exams and appear as excluded scope in the index. Confirm an inactive project package directory if needed; hand activation to a separate setup workflow.
 
 Reader 以 Quick 产物／图谱定位，对同一来源核查每个复用事实并全面阅读已选模块；Quick 文本不是独立源码证据，也不应无必要重复相同扫描。
 Reader uses Quick artifacts/map for orientation, verifies every reused fact against the same source and thoroughly reads selected modules; Quick text is not independent evidence, and identical scans should not be repeated needlessly.
