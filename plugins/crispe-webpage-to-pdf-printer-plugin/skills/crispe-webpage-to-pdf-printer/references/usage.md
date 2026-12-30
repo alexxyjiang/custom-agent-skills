@@ -81,3 +81,23 @@ when exact cleanup matters.
 按设计优先网页样式：网页主动指定黑字白底时保留，因此可能不出现默认蓝色主题；
 只有缺失的配色才由用户 CSS/默认值补充。网站可能将推广嵌入正文；需精确清理时检查
 阅读 HTML 或使用正文选择器。
+
+## QR codes / 二维码
+
+QR images are decoded (jsQR), their error-correction level is read from the format
+information, and they are regenerated (`qrcode`) at the mapped level `L→M, M→M, Q→Q, H→H`.
+Colors come from the resolved reader theme (heading color on paper background), so author
+colors win over defaults. The decoded text is printed centered below (after the whole paragraph if the QR shares one with other text). An image that cannot be decoded is treated as an ordinary image; one that decodes
+but has no readable level stays as-is with a warning; `assets.qr` in the report lists text, version, detected and rendered levels, colors.
+A page that only has text such as "(二维码自动识别)" and no image gives nothing to decode, and
+the level cannot be detected; no QR is invented. Scan the PDF with a real reader to confirm.
+对二维码图片解码（jsQR），从格式信息读取纠错级别，并按 `L→M, M→M, Q→Q, H→H` 用 `qrcode`
+重新生成；颜色取自最终阅读主题（标题色 + 阅读底色），网页作者配色优先。解码文字居中印在下方（二维码与其他文字同段时，印在整段之后）；
+无法解码的图片按普通图片处理；能解码但读不出级别的原样保留并警告。页面只有“（二维码自动识别）”文字、没有图片时无可解码内容，也无法检测
+级别，不会凭空生成二维码。请用真实扫码工具确认 PDF 中的二维码可识别。
+
+## Saved pages and Zhihu / 本地保存页与知乎
+
+Sites such as Zhihu may answer automated browsers with HTTP 403; give a locally saved HTML
+(`file://`) instead. File inputs print no source line.
+知乎等站点可能对自动化浏览器返回 HTTP 403，可改用本地保存的 HTML（`file://`）；文件输入不显示来源行。

@@ -8,7 +8,7 @@ description: >-
   内置独立 CLI，保留图片、代码、表格、参考文献及网页配色，使用固定 Iosevka/Noto 字体栈。
   Excludes slide/presentation export and PDF summarization. 不用于幻灯片导出或 PDF 摘要。
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 compatibility: "Node.js >=22, npm, Playwright Chromium; POSIX sh entry supports sh/bash/zsh; optional Poppler for verification. / Node.js >=22、npm 与 Playwright Chromium；入口兼容 sh/bash/zsh，Poppler 为可选验证工具。"
 ---
 
@@ -60,6 +60,10 @@ Act as an article-extraction and PDF-publishing engineer: preserve content faith
   保留标题、可获取的作者/日期、来源 URL、完整段落、标题层级、列表、图片/图注、行内代码、代码/diff 空白、表格、引文、链接和参考文献；不摘要、不改写、不主动遗漏正文章节。
 - Remove site navigation, sidebars, ads, related articles, forms, comments, sharing/subscription controls and recognizable unrelated widgets. Heuristic removal is not proof of perfect cleanup: inspect retained in-article promotions when relevant.
   去除站点导航、侧栏、广告、推荐文章、表单、评论、分享/订阅控件及可识别的无关组件。启发式删除不保证完全清理，必要时检查正文内推广。
+- Print the source URL only for HTTP(S) inputs; omit the source line for `file://` inputs.
+  仅 HTTP(S) 输入打印来源 URL；`file://` 本地文件输入不显示来源行。
+- Links split into parts marked with the `invisible` class (hidden text such as a leading `https://`, as on Zhihu) and visible parts keep only the visible text, and empty `ellipsis` parts are dropped; decorative inline SVG icons inside text, links and headings (small rendered box, or unsized `currentColor` glyph) are removed so they cannot print as oversized shapes. Figure/picture SVG is content and is kept. The size rule is heuristic: a small content graphic placed inside a paragraph may be removed by mistake, so check the report and output when such graphics matter.
+  链接被拆成带 `invisible` 类的隐藏部分（如知乎链接开头的 `https://`）与可见部分时，只保留可见文字，空的 `ellipsis` 部分一并去除；文字、链接、标题中的装饰性行内 SVG 图标（渲染尺寸很小，或无尺寸的 `currentColor` 图形）一律移除，避免被放大打印；figure/picture 内的 SVG 属于内容，予以保留。尺寸规则是启发式的：段落内的小型内容图形可能被误删，此类图形重要时请检查报告和输出。
 - Rebuild a single-column reader layout, discarding source layout CSS while transferring source color properties. Apply readable spacing, margins and pagination; preserve code indentation and diff symbols and avoid horizontal clipping of code/tables. User CSS may adjust layout but cannot change the fixed font contract.
   重建单栏阅读布局，丢弃原网页布局 CSS、转移原配色属性；设置易读间距、页边距及分页，保留代码缩进/diff 符号并避免代码或表格横向裁切。用户 CSS 可调布局，但不得改变固定字体规范。
 
@@ -84,7 +88,7 @@ Transfer non-inherited backgrounds/borders on their originating nodes; use the n
 
 | Role / 用途 | Default / 默认值 |
 |---|---|
-| Outer background / 外围背景 | `#fffff0` |
+| Outer background / 外围背景（打印时与阅读区域背景一致，不露出外围色带；网页指定了阅读区底色时，屏幕上也随之改用该底色） | `#fffff0` |
 | Reader paper / 阅读区域背景 | `#f8f8ff` |
 | Headings / 标题 | `#191970` |
 | Body and secondary text / 正文与次要文字 | `#000080` |
@@ -99,6 +103,8 @@ Transfer non-inherited backgrounds/borders on their originating nodes; use the n
   优先链接原图、原图元数据、维基原图及最大响应式图，不优先显示缩略图。候选下载/解码失败则回退并记录原因；HTML 嵌入源文件字节、不重新编码，不宣称 Chromium 的 PDF 编码器保留原文件字节。
 - Center every retained image, preserve aspect ratio, and measure against the **printable page area after margins**, at 96 CSS px/in. Keep width at least 50% and at most 100% of that area, and prefer height no greater than 100%. If intrinsic size already satisfies both, do not scale it. Otherwise resize proportionally only as needed.
   所有保留图片居中、保持比例，按 **扣除页边距后的可打印区域**、96 CSS px/in 计量。宽度至少 50%、不超过 100%，高度尽量不超过 100%。原尺寸已同时满足要求时不缩放，否则仅按需等比调整。
+- **QR codes / 二维码.** Keep every QR image present in the article; do not drop it. Decode it, detect its error-correction level, and re-render it with the image contract above (centered, same width/height rules) in the reader's heading color on the reader paper background, taken from the resolved theme (author colors first), never hard-coded. Level mapping: `L→M`, `M→M`, `Q→Q`, `H→H`. Print the decoded text (a link when it is a URL) centered directly below the QR, unless the same text already follows it. When the QR sits in a paragraph with other text, the decoded text follows that whole paragraph rather than touching the QR. An image that cannot be decoded is treated as an ordinary image; if it decodes but its level cannot be read, keep the original image unchanged and add a warning. Report decoded text, version, detected/rendered level and colors per QR in `assets.qr`.
+  保留正文中的每个二维码，不得丢弃。解码并检测纠错级别，按上方图片规范（居中、同样的宽高规则）重新生成：前景用阅读器标题色、底色用阅读区底色，取自最终主题（网页作者配色优先），不写死颜色。级别映射：`L→M`、`M→M`、`Q→Q`、`H→H`。解码结果（URL 则为链接）居中印在二维码正下方；其后已有相同文字则不重复；二维码与其他文字同处一个段落时，解码文字置于整段之后，不紧贴二维码。无法解码的图片按普通图片处理；能解码但读不出级别时，保留原图并给出警告。每个二维码的解码文字、版本、检测/重排级别和颜色记录在 `assets.qr`。
 - When minimum width conflicts with the height target, prioritize width and print consecutive clipped views across pages without losing source content. Captions follow the final slice; report intrinsic/rendered geometry, scale and slice count.
   最小宽度与高度目标冲突时优先宽度，使用连续裁片跨页打印且不丢失源内容。图注置于末片之后；报告原始/渲染尺寸、比例与分段数。
 
@@ -106,6 +112,8 @@ Transfer non-inherited backgrounds/borders on their originating nodes; use the n
 
 - Check complete sections, code/diff indentation, references, non-repeated title and absence of known peripheral text. A nonempty extractor result alone is not evidence of full fidelity.
   检查完整章节、代码/diff 缩进、参考文献、标题不重复及已知外围文字已删除；提取器非空结果本身不能证明完整保真。
+- Verify each QR image decodes to the same text after re-rendering, its level follows `L→M / M→M / Q→Q / H→H`, and its colors come from the resolved theme; confirm with a real scanner when one is available and say so when not.
+  核对每个二维码重排后解码文字不变、级别符合 `L→M / M→M / Q→Q / H→H`、颜色取自最终主题；有扫码工具时实测，没有则如实说明。
 - Verify image counts, loading, source selection/fallbacks, centering, intrinsic-size preservation and width-first multi-page behavior. Check for distortion, clipping and abnormal page gaps.
   核对图片数量、加载、原图选择/回退、居中、原尺寸保留及宽度优先跨页行为，检查变形、裁切和异常空白。
 - Verify actual fonts, missing-font reports, PDF embedding, searchable/copyable Chinese/English text and clickable links. Confirm each color-priority layer with fixtures and browser computed styles.

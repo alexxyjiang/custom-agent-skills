@@ -38,6 +38,7 @@ th, td { border: 1px solid var(--border); padding: 7px; overflow-wrap: anywhere;
 th { background-color: var(--highlight); }
 thead { display: table-header-group; }
 tr { break-inside: avoid; }
+.webpdf-qr-text { text-align: center; }
 /* Font contract is intentionally independent of source and user color priority. */
 body, main * {
   font-family: "Iosevka Etoile", "Noto Serif CJK SC", serif !important;
@@ -49,6 +50,7 @@ pre, code, kbd, samp, pre * {
   font-family: "IosevkaAlexJiang", "Noto Sans Mono CJK SC", monospace !important;
 }
 @media print {
+  html { background-color: var(--paper); } /* no outer-color bands around the page */
   html, body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   main { max-width: none; padding: 0; }
   pre { overflow: visible; }

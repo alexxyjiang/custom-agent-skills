@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { parseArgs } from 'node:util';
 import { captureImageCandidates, layoutImages } from './images.mjs';
+import { decodeQRImages, targetLevel, toHex } from './qr.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -118,6 +119,14 @@ async function main(opts) {
     await page.addScriptTag({ path: require.resolve('@mozilla/readability/Readability.js') });
     const extraction = await page.evaluate(({ selector }) => {
       let i = 0;
+      // Decorative inline icons (small rendered box, or currentColor glyph without size) are not content.
+      document.querySelectorAll('svg').forEach(svg => {
+        if (svg.closest('figure, picture')) return;
+        const box = svg.getBoundingClientRect();
+        const textLevel = svg.closest('a, span, b, strong, em, i, li, p, h1, h2, h3, h4, h5, h6');
+        const unsized = !svg.hasAttribute('width') && !svg.hasAttribute('height') && svg.getAttribute('fill') === 'currentColor';
+        if (textLevel && ((box.width > 0 && box.height > 0 && box.width <= 48 && box.height <= 48) || unsized)) svg.setAttribute('data-webpdf-icon', '');
+      });
       document.querySelectorAll('*').forEach(el => el.setAttribute('data-webpdf-id', String(++i)));
       const h1 = document.querySelector('#firstHeading, h1');
       const cleanTitle = h1?.cloneNode(true);
@@ -217,6 +226,9 @@ async function main(opts) {
     const cleaned = await page.evaluate(({ extraction, palette, paper }) => {
       const article = extraction.article;
       const box = document.createElement('div'); box.innerHTML = article.content;
+      // Links split into hidden (transparent) and visible parts: keep the visible text only.
+      box.querySelectorAll('a .invisible, a .ellipsis:empty').forEach(el => el.remove());
+      box.querySelectorAll('svg[data-webpdf-icon]').forEach(el => el.remove());
       box.querySelectorAll('*').forEach(el => {
         // Remove original layout and executable HTML, but transfer only author colors.
         const id = el.getAttribute('data-webpdf-id');
@@ -233,14 +245,14 @@ async function main(opts) {
       const bodyColor = extraction.ancestors.map(id => palette[id]?.color).find(Boolean);
       const titleStyle = titleColor ? ` style="color:${titleColor} !important"` : '';
       const bodyStyle = [paper ? `background-color:${paper} !important` : '', bodyColor ? `color:${bodyColor} !important` : ''].filter(Boolean).join(';');
-      return { body: `<main><header><h1${titleStyle}>${escape(article.title)}</h1><div class="webpdf-meta">${[article.byline, article.publishedTime].filter(Boolean).map(escape).join(' · ')}<br><a href="${escape(extraction.source)}">${escape(extraction.source)}</a></div></header><article>${safe}</article></main>`, bodyStyle };
+      return { body: `<main><header><h1${titleStyle}>${escape(article.title)}</h1><div class="webpdf-meta">${[article.byline, article.publishedTime].filter(Boolean).map(escape).join(' · ')}${/^file:/i.test(extraction.source) ? '' : `<br><a href="${escape(extraction.source)}">${escape(extraction.source)}</a>`}</div></header><article>${safe}</article></main>`, bodyStyle };
     }, { extraction, palette, paper });
     const css = await readFile(join(root, 'assets/reader.css'), 'utf8');
     const userCSS = opts.css ? await readFile(resolve(opts.css), 'utf8') : '';
     const escapeAttr = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
     const escapeStyle = s => s.replace(/<\/style/gi, '<\\/style');
     const fontCSS = css.slice(css.indexOf('/* Font contract'));
-    let html = `<!doctype html><html lang="${escapeAttr(extraction.lang)}"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'"><title>${escapeAttr(report.title)}</title><style>${css}</style><style>${escapeStyle(userCSS)}</style><style>${fontCSS}</style></head><body style="${escapeAttr(cleaned.bodyStyle)}">${cleaned.body}</body></html>`;
+    let html = `<!doctype html><html lang="${escapeAttr(extraction.lang)}"${paper ? ` style="background-color:${escapeAttr(paper)} !important"` : ''}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'"><title>${escapeAttr(report.title)}</title><style>${css}</style><style>${escapeStyle(userCSS)}</style><style>${fontCSS}</style></head><body style="${escapeAttr(cleaned.bodyStyle)}">${cleaned.body}</body></html>`;
     // New inert page: no source JS, forms or original layout styles.
     const reader = await context.newPage();
     await reader.setContent(html, { waitUntil: 'load', timeout: opts.timeout * 1000 });
@@ -289,12 +301,50 @@ async function main(opts) {
       if (embedded[index]) el.src = embedded[index];
       el.removeAttribute('data-webpdf-candidates');
     }), embedded);
+    // QR images: decode, re-render with reader colors at the mapped level, print decoded text below.
+    const qrReport = [];
+    {
+      const QRCode = require('qrcode');
+      await page.addScriptTag({ path: require.resolve('jsqr') });
+      const uris = images.map((_, index) => embedded[index] || '');
+      const decoded = await page.evaluate(decodeQRImages, uris);
+      const theme = await reader.evaluate(() => {
+        const heading = document.querySelector('h1') || document.body;
+        const solid = value => value && !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(value);
+        const paper = [document.querySelector('article'), document.body, document.documentElement]
+          .map(el => el && getComputedStyle(el).backgroundColor).find(solid);
+        return { dark: getComputedStyle(heading).color, light: paper || 'rgb(255, 255, 255)' };
+      });
+      const replacements = [];
+      for (const [index, item] of decoded.entries()) {
+        if (!item) continue;
+        const entry = { index, text: item.text, version: item.version, detectedLevel: item.level };
+        qrReport.push(entry);
+        if (!item.level) { entry.rendered = false; entry.note = 'Error-correction level unreadable; original image kept.'; report.warnings.push(`QR image ${index}: level not detected, original kept.`); continue; }
+        entry.renderedLevel = targetLevel(item.level);
+        const svg = await QRCode.toString(item.text, { type: 'svg', errorCorrectionLevel: entry.renderedLevel,
+          margin: 2, width: Math.max(item.width, 1), color: { dark: toHex(theme.dark), light: toHex(theme.light) } });
+        entry.rendered = true; entry.colors = theme;
+        replacements.push({ index, text: item.text, src: `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}` });
+      }
+      await reader.locator('article img').evaluateAll((els, replacements) => replacements.forEach(({ index, text, src }) => {
+        const img = els[index]; img.src = src; img.alt = `QR code: ${text}`;
+        const block = img.closest('figure') || img.closest('p') || img;
+        const next = block.nextElementSibling;
+        if (next && next.textContent.includes(text)) return; // decoded text already follows the image
+        const line = document.createElement('p'); line.className = 'webpdf-qr-text';
+        if (/^https?:\/\//i.test(text)) { const a = document.createElement('a'); a.href = text; a.textContent = text; line.append(a); }
+        else line.textContent = text;
+        block.after(line);
+      }), replacements);
+    }
     await reader.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all([...document.images].map(img => img.decode().catch(() => {})));
     });
     report.assets = await reader.locator('img').evaluateAll(els => ({ total: els.length,
       loaded: els.filter(img => img.complete && img.naturalWidth > 0).length }));
+    report.assets.qr = qrReport;
     report.assets.failedFetches = missing;
     report.assets.sources = sourceChoices;
     report.assets.layout = await layoutImages(reader, opts.paper);
