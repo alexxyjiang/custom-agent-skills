@@ -182,18 +182,24 @@ def main():
                             concept_terms=idx_page.locator("#key-concepts .concept-card").evaluate_all("es=>es.map(e=>e.getAttribute('data-term')||'')")
                             order_ok=idx_page.evaluate("""() => {
                                 const kc=document.querySelector('#key-concepts');
-                                if (!kc) return true;
                                 const topics=[...document.querySelectorAll("section[id^='topic-']")];
                                 const conn=document.querySelector('#connections');
+                                const pi=document.querySelector('#paper-index');
                                 const lastTopic=topics[topics.length-1];
-                                const afterTopics=!lastTopic || Boolean(lastTopic.compareDocumentPosition(kc) & Node.DOCUMENT_POSITION_FOLLOWING);
-                                const beforeConn=!conn || Boolean(kc.compareDocumentPosition(conn) & Node.DOCUMENT_POSITION_FOLLOWING);
-                                return afterTopics && beforeConn;
+                                const kcOk=!kc || ((!lastTopic || Boolean(lastTopic.compareDocumentPosition(kc) & Node.DOCUMENT_POSITION_FOLLOWING)) && (!conn || Boolean(kc.compareDocumentPosition(conn) & Node.DOCUMENT_POSITION_FOLLOWING)));
+                                const piOk=!pi || !conn || Boolean(conn.compareDocumentPosition(pi) & Node.DOCUMENT_POSITION_FOLLOWING);
+                                return kcOk && piOk;
                             }""")
+                            paper_codes=idx_page.locator("#paper-index li[data-paper-code]").evaluate_all("es=>es.map(e=>e.getAttribute('data-paper-code')||'')")
                             idx_page.close()
                             if card_count>5 and group_count>5:raise ValueError(f"Index has {group_count} topic groups for {card_count} papers; compress to <=5")
                             if concept_terms and [t.lower() for t in concept_terms]!=sorted(t.lower() for t in concept_terms):raise ValueError("Key concepts section must be sorted alphabetically")
-                            if not order_ok:raise ValueError("Key concepts section must follow topic groups and precede connections")
+                            if paper_codes:
+                                grp={}
+                                for c in paper_codes:grp.setdefault(c[0],[]).append(int(c[1:]))
+                                for k,v in grp.items():
+                                    if sorted(v)!=list(range(1,len(v)+1)):raise ValueError(f"Paper index group {k} has non-continuous numbering: {v}")
+                            if not order_ok:raise ValueError("Index sections out of order: expected topics -> key concepts -> connections -> paper index")
                         home=page.locator('#top-bar a[href="index.html"]')
                         assert home.inner_text().strip() and home.inner_text().strip()!="论文集合", "Use context-appropriate home navigation"
                         page.locator("#contents").click();assert page.locator("#toc").evaluate("e=>e.open")

@@ -62,6 +62,12 @@ def local_link(local, uri):
 
 
 def export(args):
+    # Reject remote/missing sources before importing browser dependencies.
+    local = Path(args.source).expanduser()
+    if urlparse(args.source).scheme in {"http", "https"} or not local.is_file():
+        raise ValueError("Source must be an existing verified self-contained local HTML deck; remote URLs are not supported")
+    if local.is_symlink() or local.suffix.lower() != ".html":
+        raise ValueError("Source must be a regular local .html deck, not a symlink")
     from playwright.sync_api import sync_playwright
     from pypdf import PdfReader, PdfWriter
     from pypdf.generic import TextStringObject
@@ -71,18 +77,9 @@ def export(args):
     server = None
     thread = None
     source = args.source
-    local = Path(source).expanduser()
-    if local.is_file():
-        if args.output.resolve()==local.resolve() or args.output.with_suffix(".export.json").resolve()==local.resolve():raise ValueError("Output must not overwrite source HTML")
-        local = local.resolve()
-        server, thread, url = deck_server(local)
-    else:
-        parsed = urlparse(source)
-        if parsed.scheme not in {"http","https"}: raise ValueError("Source must be an existing deck HTML or HTTP(S) URL")
-        if not getattr(args, "allow_remote", False):
-            raise ValueError("Remote HTML executes scripts; use a verified offline deck or explicitly pass --allow-remote")
-        if parsed.username or parsed.password:raise ValueError("Do not embed credentials in a deck URL")
-        url = source
+    if args.output.resolve()==local.resolve() or args.output.with_suffix(".export.json").resolve()==local.resolve():raise ValueError("Output must not overwrite source HTML")
+    local = local.resolve()
+    server, thread, url = deck_server(local)
     parsed = urlparse(url)
     query = dict(parse_qsl(parsed.query,keep_blank_values=True));query["print-pdf"]=""
     url = urlunparse(parsed._replace(query=urlencode(query),fragment=""))
@@ -100,7 +97,7 @@ def export(args):
             origin = urlparse(url)
             def restrict(route):
                 requested=urlparse(route.request.url)
-                allowed = requested.scheme in {"data", "blob"} or (requested.scheme==origin.scheme and requested.netloc==origin.netloc and (not server or requested.path==origin.path))
+                allowed = requested.scheme in {"data", "blob"} or (requested.scheme==origin.scheme and requested.netloc==origin.netloc and requested.path==origin.path and route.request.method=="GET")
                 if allowed:route.continue_()
                 else:route.abort("blockedbyclient")
             context.route("**/*", restrict)
@@ -166,7 +163,7 @@ def export(args):
                 if annotation.get("/Subtype")=="/Link":
                     action=annotation.get("/A",{})
                     links.append({"page":number,"uri":str(action.get("/URI","")),"destination":str(annotation.get("/Dest",action.get("/D","")))})
-        report["resource_policy"]="Exact tokenized deck endpoint; embedded assets only" if server else "Explicit remote opt-in; same-origin requests only; no persistent browser profile"
+        report["resource_policy"]="Exact tokenized local deck endpoint; GET only; embedded assets only; remote decks rejected"
         report["links"]=links
         report["link_validation"]="Local HTML targets/anchors verified and relative to PDF; remote reachability and cross-deck PDF remapping not inferred"
         candidate_pdf.replace(args.output)
@@ -184,7 +181,6 @@ def main():
     parser.add_argument("--chrome")
     parser.add_argument("--timeout",type=int,default=30000)
     parser.add_argument("--overwrite",action="store_true")
-    parser.add_argument("--allow-remote",action="store_true",help="Explicitly allow executing a user-selected remote deck in an isolated same-origin context")
     args=parser.parse_args()
     try:print(json.dumps(export(args),ensure_ascii=False,indent=2))
     except (ValueError,OSError) as exc:parser.exit(1,str(exc)+"\n")

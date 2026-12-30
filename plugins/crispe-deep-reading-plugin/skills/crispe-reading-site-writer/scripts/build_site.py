@@ -72,6 +72,51 @@ def visual_labels(value):
     return {(kind.lower().replace("fig.", "figure"), number) for kind, number in re.findall(r"\b(Figure|Fig\.|Table)\s*(\d+)\b", str(value), re.I)}
 
 
+def canonical_archive_ref(paper):
+    if paper.get("archive_id"):
+        return paper["archive_id"].strip()
+    u = paper.get("source_url", "")
+    m = re.search(r"arxiv\.org/(?:abs|pdf|html)/([0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?|[a-z-]+/[0-9]{7}(?:v[0-9]+)?)", u, re.I)
+    if m:
+        return f"arXiv:{m.group(1)}"
+    patterns = [
+        (r"openreview\.net/(?:forum|pdf)\?id=([^&#]+)", "OpenReview"),
+        (r"aclanthology\.org/([^/?#]+?)(?:\.pdf)?/?$", "ACL"),
+        (r"proceedings\.mlr\.press/([^?#]+?)(?:\.html|\.pdf)?$", "PMLR"),
+        (r"proceedings\.neurips\.cc/paper_files/paper/([0-9]{4})/[^?#]*/([^/?#]+?)(?:-Paper|-Abstract)?\.(?:html|pdf)$", "NeurIPS"),
+        (r"ojs\.aaai\.org/index\.php/AAAI/article/view/([0-9]+)", "AAAI"),
+        (r"openaccess\.thecvf\.com/content/([^/?#]+)/[^?#]*/([^/?#]+?)\.(?:html|pdf)$", "CVF"),
+        (r"dl\.acm\.org/doi/(?:abs/|pdf/)?(10\.[^?#]+)", "DOI"),
+        (r"ieeexplore\.ieee\.org/document/([0-9]+)", "IEEE"),
+        (r"usenix\.org/conference/([^/?#]+)/presentation/([^/?#]+)", "USENIX"),
+        (r"doi\.org/(10\.[^?#]+)", "DOI"),
+        (r"biorxiv\.org/content/(10\.[^?#v]+(?:v[0-9]+)?)", "bioRxiv"),
+        (r"medrxiv\.org/content/(10\.[^?#v]+(?:v[0-9]+)?)", "medRxiv"),
+        (r"pubmed\.ncbi\.nlm\.nih\.gov/([0-9]+)", "PMID"),
+        (r"pmc\.ncbi\.nlm\.nih\.gov/articles/(PMC[0-9]+)", "PMC"),
+        (r"zenodo\.org/(?:records?|doi)/([^/?#]+)", "Zenodo"),
+        (r"papers\.ssrn\.com/sol3/papers\.cfm\?abstract_id=([0-9]+)", "SSRN"),
+        (r"hal\.science/(hal-[0-9]+(?:v[0-9]+)?)", "HAL"),
+        (r"osf\.io/(?:preprints/[^/]+/)?([a-z0-9]+)", "OSF"),
+        (r"semanticscholar\.org/paper/(?:[^/]+/)?([0-9a-f]{40})", "S2"),
+    ]
+    for pat, prefix in patterns:
+        hit = re.search(pat, u, re.I)
+        if hit:
+            val = "/".join(g for g in hit.groups() if g)
+            return val if prefix == "PMC" else f"{prefix}:{val}"
+    return paper.get("archive_source") or paper.get("publication_source") or paper["id"]
+
+
+def paper_code_sort_key(code):
+    m = re.fullmatch(r"([A-Z])([1-9][0-9]*)", code)
+    if not m:
+        return (99, code, 0)
+    letter, num = m.group(1), int(m.group(2))
+    order = 0 if letter == "A" else (1 if letter == "L" else 2 + ord(letter) - ord("B"))
+    return (order, letter, num)
+
+
 def canonical_footnote_key(term):
     t = term.strip().lower()
     return re.sub(r"@(?:\d+|[a-z])$", "@k", t)
@@ -179,6 +224,14 @@ def validate(data, base):
         require(isinstance(score.get("rationale"), str) and bool(score["rationale"].strip()), f"{pid}: score requires a rationale")
         require(isinstance(score.get("claim_ids"), list) and bool(score["claim_ids"]) and all(c in claims for c in score["claim_ids"]), f"{pid}: score requires existing evidence claim_ids")
         require(cov["status"] != "metadata-only", f"{pid}: analyze the paper before assigning a collection score")
+        if "paper_code" in paper:
+            require(isinstance(paper["paper_code"], str) and bool(re.fullmatch(r"[A-Z][1-9][0-9]*", paper["paper_code"])), f"{pid}: paper_code must match [A-Z][1-9][0-9]*")
+            if paper["paper_code"].startswith("L"):
+                require(score["value"] == 4, f"{pid}: L-group paper_code requires 4/4 score")
+        if "short_title" in paper:
+            require(isinstance(paper["short_title"], str) and bool(paper["short_title"].strip()), f"{pid}: short_title must be nonempty")
+        if "archive_id" in paper:
+            require(isinstance(paper["archive_id"], str) and bool(paper["archive_id"].strip()), f"{pid}: archive_id must be nonempty")
         examples = keyed(paper["examples"], f"{pid} example")
         slides = keyed(paper["slides"], f"{pid} slide")
         require(bool(slides), f"{pid}: no slides")
@@ -293,6 +346,18 @@ def validate(data, base):
         nav = relation.get("navigation", {})
         for end, field in [("from", "from_slide"), ("to", "to_slide")]:
             require(nav.get(field) in keyed(papers[relation[end]]["slides"], "slide"), "Invalid relation navigation")
+    coded_papers = [p for p in data["papers"] if "paper_code" in p]
+    if coded_papers:
+        require(len(coded_papers) == len(data["papers"]), "If paper_code is used, every paper in the collection must have a paper_code")
+        code_groups = {}
+        seen_codes = set()
+        for p in coded_papers:
+            code = p["paper_code"]
+            require(code not in seen_codes, f"Duplicate paper_code: {code}")
+            seen_codes.add(code)
+            code_groups.setdefault(code[0], []).append(int(code[1:]))
+        for letter, nums in code_groups.items():
+            require(sorted(nums) == list(range(1, len(nums) + 1)), f"Paper code group {letter} must be numbered continuously from 1 without gaps: {sorted(nums)}")
     return papers
 
 def highlighted_lines(source, language):
@@ -594,12 +659,21 @@ def render_index(data, alternate=None):
             claim = next(c for c in paper["claims"] if c["id"] == evidence["claim_id"])
             refs.append(render_reference(f'{evidence["paper_id"]}: {claim["locator"]}', claim["url"], paper, claim["limits"]))
         relations.append(f'<article class="relation"><strong>{text(rel["from"])} → {text(rel["to"])} · {text(rel["type"])} · {text(rel["status"])}</strong><p>{text(rel["statement"])}</p><p>{text(rel["comparability"]["status"])}: {text(rel["comparability"]["reason"])}</p>{" · ".join(refs)}</article>')
+    coded_list = [p for p in data["papers"] if p.get("paper_code")]
+    paper_index_section = ""
+    if coded_list:
+        coded_list.sort(key=lambda p: paper_code_sort_key(p["paper_code"]))
+        code_rows = []
+        for p in coded_list:
+            label = f'{p["paper_code"]}: {canonical_archive_ref(p)} - {p.get("short_title") or p["title"]}'
+            code_rows.append(f'<li data-paper-code="{text(p["paper_code"])}"><a href="{text(p["id"])}.html">{text(label)}</a></li>')
+        paper_index_section = f'<section id="paper-index"><h2>{"论文编号" if zh else "Paper index"}</h2><ul class="paper-code-list">{"".join(code_rows)}</ul></section>'
     css = presentation_css()
     scope = code_block(json.dumps(data["scope"], ensure_ascii=False, indent=2), "json", "阅读范围 · JSON" if zh else "Reading scope · JSON", zh)
     script = presentation_js()
     item_label = ("篇论文" if zh else "papers") if data.get("content_kind", "papers") == "papers" else ("个研究主题" if zh else "study topics")
     relation_label = ("论文关系与证据" if zh else "Connections and evidence") if data.get("content_kind", "papers") == "papers" else ("研究关联与证据" if zh else "Study connections and evidence")
-    return f'<!doctype html><html lang="{data["language"]}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{text(data["title"])}</title><style>{css}</style><body class="collection"><main>{language_link(alternate)}<p class="eyebrow">{text(collection_tagline(data))}</p><h1>{text(data["title"])}</h1><p class="intro">{text(data["scope"]["question"])}</p><p>{len(data["papers"])} {item_label} · {len(groups)} {"个主题分组" if zh else "topic groups"}</p>{route_nav}{"".join(sections)}{concepts_section}<section id="connections"><h2>{relation_label}</h2>{"".join(relations)}</section><details><summary>{"阅读范围" if zh else "Reading scope"}</summary>{scope}</details>{render_attribution([data["language"]])}</main><script>{script}</script></body></html>'
+    return f'<!doctype html><html lang="{data["language"]}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{text(data["title"])}</title><style>{css}</style><body class="collection"><main>{language_link(alternate)}<p class="eyebrow">{text(collection_tagline(data))}</p><h1>{text(data["title"])}</h1><p class="intro">{text(data["scope"]["question"])}</p><p>{len(data["papers"])} {item_label} · {len(groups)} {"个主题分组" if zh else "topic groups"}</p>{route_nav}{"".join(sections)}{concepts_section}<section id="connections"><h2>{relation_label}</h2>{"".join(relations)}</section>{paper_index_section}<details><summary>{"阅读范围" if zh else "Reading scope"}</summary>{scope}</details>{render_attribution([data["language"]])}</main><script>{script}</script></body></html>'
 
 def render_entry(locales, data=None):
     """Use exactly the generated languages, including the entry and credit."""
